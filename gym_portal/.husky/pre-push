@@ -1,0 +1,3 @@
+cd gym_portal
+npm run type-check
+npm run test

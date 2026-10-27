@@ -1,0 +1,2 @@
+cd gym_portal
+npx lint-staged
