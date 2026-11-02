@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:17
+    pull_policy: never
+    container_name: gym_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - gym_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    pull_policy: never
+    container_name: gym_rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - '5673:5672'   # AMQP protocol (5673 on host to avoid conflict with eflix-rabbitmq)
+      - '15673:15672' # Management Web UI (15673 on host)
+    volumes:
+      - gym_rabbitmq_data:/var/lib/rabbitmq
+
+  redis:
+    image: redis:7-alpine
+    pull_policy: never
+    container_name: gym_redis
+    restart: always
+    ports:
+      - '6379:6379'
+    volumes:
+      - gym_redis_data:/data
+
+volumes:
+  gym_postgres_data:
+  gym_rabbitmq_data:
+  gym_redis_data:

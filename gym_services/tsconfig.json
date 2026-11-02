@@ -1,0 +1,97 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "types": [
+      "vitest/globals",
+      "node"
+    ],
+    "paths": {
+      "@app/auth": [
+        "./libs/auth/src/index.ts"
+      ],
+      "@app/auth/*": [
+        "./libs/auth/src/*"
+      ],
+      "@app/common": [
+        "./libs/common/src/index.ts"
+      ],
+      "@app/common/*": [
+        "./libs/common/src/*"
+      ],
+      "@app/config": [
+        "./libs/config/src/index.ts"
+      ],
+      "@app/config/*": [
+        "./libs/config/src/*"
+      ],
+      "@app/contracts": [
+        "./libs/contracts/src/index.ts"
+      ],
+      "@app/contracts/*": [
+        "./libs/contracts/src/*"
+      ],
+      "@app/database": [
+        "./libs/database/src/index.ts"
+      ],
+      "@app/database/*": [
+        "./libs/database/src/*"
+      ],
+      "@app/logging": [
+        "./libs/logging/src/index.ts"
+      ],
+      "@app/logging/*": [
+        "./libs/logging/src/*"
+      ],
+      "@app/messaging": [
+        "./libs/messaging/src/index.ts"
+      ],
+      "@app/messaging/*": [
+        "./libs/messaging/src/*"
+      ],
+      "@app/tenancy": [
+        "./libs/tenancy/src/index.ts"
+      ],
+      "@app/tenancy/*": [
+        "./libs/tenancy/src/*"
+      ],
+      "@app/validation": [
+        "./libs/validation/src/index.ts"
+      ],
+      "@app/validation/*": [
+        "./libs/validation/src/*"
+      ]
+    }
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/gateway/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/identity/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/tenant/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/membership/tsconfig.app.json"
+    }
+  ]
+}

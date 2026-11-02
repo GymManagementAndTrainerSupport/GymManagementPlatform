@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package membership;
+
+service MembershipService {
+  rpc GetMemberStatus (GetMemberStatusRequest) returns (GetMemberStatusResponse);
+}
+
+message GetMemberStatusRequest {
+  string member_id = 1;
+  string gym_id = 2;
+}
+
+message GetMemberStatusResponse {
+  string member_id = 1;
+  string status = 2;
+  string expiry_date = 3;
+}
