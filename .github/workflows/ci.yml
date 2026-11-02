@@ -27,7 +27,7 @@ jobs:
           cache-dependency-path: gym_portal/package-lock.json
 
       - name: Install Dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Format Check (Prettier)
         run: npm run format:check
@@ -69,7 +69,7 @@ jobs:
           cache-dependency-path: gym_services/pnpm-lock.yaml
 
       - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Build All Microservices
         run: pnpm run build:all
