@@ -1,0 +1,71 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Gym {
+  id          String       @id @default(uuid())
+  name        String
+  slug        String       @unique
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  branches    Branch[]
+  users       User[]
+  memberships Membership[]
+
+  @@map("gyms")
+}
+
+model Branch {
+  id        String   @id @default(uuid())
+  gymId     String   @map("gym_id")
+  name      String
+  location  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  gym       Gym      @relation(fields: [gymId], references: [id], onDelete: Cascade)
+
+  @@index([gymId])
+  @@map("branches")
+}
+
+model User {
+  id           String       @id @default(uuid())
+  gymId        String?      @map("gym_id")
+  email        String       @unique
+  passwordHash String?      @map("password_hash")
+  firstName    String?      @map("first_name")
+  lastName     String?      @map("last_name")
+  role         String       @default("MEMBER")
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  gym          Gym?         @relation(fields: [gymId], references: [id], onDelete: SetNull)
+  memberships  Membership[]
+
+  @@index([gymId])
+  @@map("users")
+}
+
+model Membership {
+  id        String    @id @default(uuid())
+  gymId     String    @map("gym_id")
+  userId    String    @map("user_id")
+  planName  String    @map("plan_name")
+  status    String    @default("ACTIVE")
+  startDate DateTime  @default(now()) @map("start_date")
+  endDate   DateTime? @map("end_date")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  gym       Gym       @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([gymId])
+  @@index([userId])
+  @@map("memberships")
+}
+

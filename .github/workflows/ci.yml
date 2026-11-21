@@ -71,8 +71,8 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - name: Build All Microservices
-        run: pnpm run build:all
+      - name: Build Monolith Service
+        run: pnpm run build
 
       - name: Run Unit Tests
         run: pnpm test
