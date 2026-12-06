@@ -18,6 +18,16 @@ import trainersImage from '../assets/trainers-group-session.jpg';
 
 type Role = { title: string; lead: string; imageAlt: string; points: string[] };
 
+// The points drop in one after another, 60ms apart (one entry per point).
+const pointDelays = [
+  '[animation-delay:0ms]',
+  '[animation-delay:60ms]',
+  '[animation-delay:120ms]',
+  '[animation-delay:180ms]',
+  '[animation-delay:240ms]',
+  '[animation-delay:300ms]',
+];
+
 // One icon per point, in dictionary order.
 const roles: {
   key: 'trainers' | 'members';
@@ -87,8 +97,7 @@ export function RoleSwitch({
       >
         <span
           aria-hidden="true"
-          style={{ transform: `translateX(${active * 100}%)` }}
-          className="bg-brand-400 absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+          className={`bg-brand-400 ${active === 0 ? 'translate-x-0' : 'translate-x-full'} absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]`}
         />
         {roles.map(({ key }, index) => {
           const selected = active === index;
@@ -152,8 +161,7 @@ export function RoleSwitch({
             return (
               <li
                 key={point}
-                style={{ animationDelay: `${index * 60}ms` }}
-                className="animate-feature-in flex items-center gap-4 border-b border-white/10 py-3 sm:py-4"
+                className={`animate-feature-in ${pointDelays[index] ?? ''} flex items-center gap-4 border-b border-white/10 py-3 sm:py-4`}
               >
                 <span className="text-brand-400 grid size-10 shrink-0 place-items-center border border-white/15 sm:size-11">
                   <Icon className="size-5" />

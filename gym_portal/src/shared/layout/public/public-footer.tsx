@@ -134,11 +134,11 @@ export async function PublicFooter({
         </div>
 
         {/* Outlined wordmark; a green copy is wiped in from the left as the footer scrolls into
-            view (`.footer-wordmark-fill` in globals.css). Without support it is simply green. */}
+            view (`animate-wordmark-wipe`). Without support it is simply green. */}
         <div className="pt-2 pb-8 sm:pb-10">
           <div className="relative mx-auto select-none sm:w-[85%] lg:w-[70%]">
             <Wordmark className="fill-transparent stroke-white/15 [stroke-width:1px] [vector-effect:non-scaling-stroke]" />
-            <div className="footer-wordmark-fill absolute inset-0">
+            <div className="scroll-driven:animate-wordmark-wipe scroll-driven:[animation-timeline:view()] scroll-driven:[animation-range:entry_0%_entry_90%] absolute inset-0">
               <Wordmark className="fill-brand-400" />
             </div>
           </div>

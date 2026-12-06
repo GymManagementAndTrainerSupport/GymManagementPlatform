@@ -118,7 +118,7 @@ export function FinalCTA({ locale, t }: { locale: Locale; t: FinalCtaDictionary 
             image={membersImage}
             position="object-[50%_30%]"
             shape={doorShapes.first}
-            slide="cta-door-left"
+            slide="scroll-driven:animate-door-left scroll-driven:[animation-timeline:view()] scroll-driven:[animation-range:entry_5%_cover_35%]"
             contentClassName="lg:pr-24"
           />
           <CtaDoor
@@ -127,7 +127,7 @@ export function FinalCTA({ locale, t }: { locale: Locale; t: FinalCtaDictionary 
             image={gymInteriorImage}
             position="object-[50%_50%]"
             shape={doorShapes.second}
-            slide="cta-door-right"
+            slide="scroll-driven:animate-door-right scroll-driven:[animation-timeline:view()] scroll-driven:[animation-range:entry_5%_cover_35%]"
             contentClassName="pt-10 lg:pt-0 lg:pl-24"
           />
         </div>

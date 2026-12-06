@@ -28,6 +28,8 @@ const FAN = [
   'translate(-14px, 12px) rotate(-5deg) scale(0.9)',
 ];
 const LEAVE_MS = 450;
+// Time per card. Must match the 5s of `--animate-deck-progress` in globals.css (the progress line).
+const INTERVAL_MS = 5000;
 
 // Below `lg`: the cards sit in one stack. The front card flies off to the left and drops to
 // the back; the cards behind peek out underneath. Swipe the front card (touch), use the
@@ -37,11 +39,9 @@ const LEAVE_MS = 450;
 export function StackedDeck({
   children,
   labels,
-  interval = 5000,
 }: {
   children: React.ReactNode;
   labels: StackedDeckLabels;
-  interval?: number;
 }) {
   const slides = Children.toArray(children);
   const total = slides.length;
@@ -86,9 +86,9 @@ export function StackedDeck({
   // One timer per card, so the progress line and the advance always restart together.
   useEffect(() => {
     if (!running) return;
-    const id = window.setTimeout(() => go(1), interval);
+    const id = window.setTimeout(() => go(1), INTERVAL_MS);
     return () => window.clearTimeout(id);
-  }, [running, active, interval, go]);
+  }, [running, active, go]);
 
   const endDrag = () => {
     if (dragStart.current === null) return;
@@ -173,7 +173,6 @@ export function StackedDeck({
             {running ? (
               <span
                 key={active}
-                style={{ animationDuration: `${interval}ms` }}
                 className="bg-brand-400 animate-deck-progress absolute inset-0 origin-left"
               />
             ) : (

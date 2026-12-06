@@ -18,10 +18,13 @@ type PricingDictionary = PublicDictionary['home']['pricing'];
 
 // Below `lg` the cards sit in one swipeable row, centred one at a time. Where the browser
 // supports scroll-driven animations, the centred card is full size and its neighbours shrink
-// and dim as they move away (`.coverflow-item` in globals.css). From `lg` up: three columns.
+// and dim as they move away (`animate-coverflow`, tracking the row's own scroll). From `lg` up:
+// three columns.
 const rowClassName =
   '-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[11vw] pt-2 pb-4 [scrollbar-width:none] sm:-mx-6 sm:px-[20vw] md:px-[25vw] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:p-0 [&::-webkit-scrollbar]:hidden';
 const itemClassName = 'w-[78vw] shrink-0 snap-center sm:w-[60vw] md:w-[50vw] lg:w-auto';
+const coverflowClassName =
+  'max-lg:scroll-driven:animate-coverflow max-lg:scroll-driven:[animation-timeline:view(inline)]';
 
 async function PackageList({ locale, t }: { locale: Locale; t: PricingDictionary }) {
   const { packages } = await getActivePlatformPackages(3);
@@ -40,7 +43,7 @@ async function PackageList({ locale, t }: { locale: Locale; t: PricingDictionary
     <>
       <ul aria-label={t.listLabel} className={rowClassName}>
         {packages.map((pkg) => (
-          <li key={pkg.id} className={`coverflow-item ${itemClassName}`}>
+          <li key={pkg.id} className={`${itemClassName} ${coverflowClassName}`}>
             <PackageCard pkg={pkg} locale={locale} t={t.card} periods={t.periods} />
           </li>
         ))}
