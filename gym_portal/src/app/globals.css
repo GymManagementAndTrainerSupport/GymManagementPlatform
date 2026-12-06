@@ -10,7 +10,62 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Display face for the public website; the variable is only defined inside the public layout. */
+  --font-display: var(--font-mulish), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Condensed uppercase headings on the public website (Oswald). */
+  --font-heading: var(--font-oswald), var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Platform accent colour (emerald). Used by the public website. */
+@theme {
+  --color-brand-200: #b4f0d3;
+  --color-brand-300: #7fe3b6;
+  --color-brand-400: #3ecf8e;
+  --color-brand-500: #23b574;
+  --color-brand-600: #17945d;
+  --color-brand-700: #13764b;
+  --color-brand-800: #0f5a3a;
+  --color-brand-950: #04140d;
+
+  /* Countdown line of the stacked card deck (shared/ui/stacked-deck.tsx). */
+  --animate-deck-progress: deck-progress 5s linear forwards;
+  /* Endless ticker (landing image strip): the content is doubled and slides by half. */
+  --animate-marquee: marquee 28s linear infinite;
+  /* Feature panel content entering (landing platform features). */
+  --animate-feature-in: feature-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes feature-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes deck-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Public header states (see shared/layout/public/public-header-frame.tsx).
+   header-solid: page scrolled and mobile menu closed -> white bar, dark text.
+   header-open:  mobile menu open -> solid black bar. */
+@custom-variant header-solid (&:where([data-public-header][data-scrolled="true"]:not(:has([aria-expanded="true"])), [data-public-header][data-scrolled="true"]:not(:has([aria-expanded="true"])) *));
+@custom-variant header-open (&:where([data-public-header]:has([aria-expanded="true"]), [data-public-header]:has([aria-expanded="true"]) *));
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -23,4 +78,77 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Pricing cards below `lg` (landing pricing preview): the card centred in the swipe row is full
+   size; its neighbours shrink and dim as they move off-centre. Scroll-driven, so browsers
+   without support (or with reduced motion) simply show a plain swipe row. */
+@keyframes coverflow-focus {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .coverflow-item {
+      animation: coverflow-focus linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+/* Final CTA doors (landing final-cta.tsx): as the section scrolls into view the two doors slide
+   in from opposite sides and meet at the seam. Same fallback as above: no support or reduced
+   motion means they are simply there. */
+@keyframes cta-door-left {
+  from {
+    transform: translateX(-12%);
+    opacity: 0;
+  }
+}
+@keyframes cta-door-right {
+  from {
+    transform: translateX(12%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cta-door-left,
+    .cta-door-right {
+      animation: cta-door-left ease-out both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 35%;
+    }
+    .cta-door-right {
+      animation-name: cta-door-right;
+    }
+  }
+}
+
+/* Footer wordmark (shared/layout/public/public-footer.tsx): the green copy is wiped in from the
+   left over the outlined one while the footer scrolls into view. Without support or with
+   reduced motion it is simply shown filled. */
+@keyframes footer-wordmark-fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .footer-wordmark-fill {
+      animation: footer-wordmark-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
 }

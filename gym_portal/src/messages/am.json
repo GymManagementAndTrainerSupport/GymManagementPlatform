@@ -2,5 +2,317 @@
   "app": {
     "name": "የጂም አስተዳደር እና የአሰልጣኝ ድጋፍ መድረክ",
     "tagline": "ጂምዎን፣ አሰልጣኞችን እና አባላትን በአንድ ቦታ ያስተዳድሩ።"
+  },
+  "public": {
+    "skipToContent": "Skip to main content",
+    "nav": {
+      "mainLabel": "Main",
+      "brandHomeLabel": "home page",
+      "home": "Home",
+      "gyms": "Explore Gyms",
+      "trainers": "Trainers",
+      "pricing": "Pricing",
+      "login": "Login",
+      "registerGym": "Register Your Gym",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "mobileMenuLabel": "Mobile"
+    },
+    "footer": {
+      "label": "Footer",
+      "description": "One platform for finding a gym and running one.",
+      "explore": "Explore",
+      "forBusinesses": "For Businesses",
+      "account": "Account",
+      "platformPricing": "Platform Pricing",
+      "rights": "All rights reserved.",
+      "backToTop": "Back to top"
+    },
+    "home": {
+      "meta": {
+        "title": "Discover Gyms, Connect with Trainers & Manage Your Gym",
+        "description": "One connected fitness platform: explore and compare gyms, connect with trainers, and give gym businesses the tools to manage members, memberships, and branches."
+      },
+      "hero": {
+        "titleLead": "Train Better,",
+        "titleAccent": "Together.",
+        "description": "Find a gym, train with your coach, and track your progress, all in one place.",
+        "primaryCta": "Explore Gyms",
+        "secondaryCta": "Register Your Gym",
+        "statement": "One platform connecting gyms, trainers, and members.",
+        "imageAlt": "A trainer guiding a member through a push-up in a gym",
+        "highlightsLabel": "What the platform connects",
+        "highlights": [
+          {
+            "title": "Gym Discovery",
+            "text": "Compare gyms by location and services"
+          },
+          {
+            "title": "Trainer Connections",
+            "text": "Work with trainers at your gym"
+          },
+          {
+            "title": "Workout Tracking",
+            "text": "Log sessions and follow your plan"
+          },
+          {
+            "title": "Memberships",
+            "text": "Plans, payments and renewals"
+          }
+        ]
+      },
+      "imageStrip": {
+        "eyebrow": "Train your way",
+        "title": "Browse by Training Style.",
+        "action": "Find gyms",
+        "pause": "Pause moving images",
+        "styles": ["Strength Training", "Weightlifting", "Functional Training", "Bodybuilding"]
+      },
+      "intro": {
+        "eyebrow": "The platform",
+        "title": "One Platform for the Whole Gym.",
+        "description": "Tools for gym owners, trainers and members, all working together.",
+        "audiences": {
+          "owners": {
+            "label": "Business",
+            "title": "For Gym Owners",
+            "description": "Run daily operations and see how the business is doing.",
+            "points": [
+              "Manage gym operations",
+              "Monitor business performance",
+              "Manage subscriptions and branches",
+              "Access business insights"
+            ],
+            "action": "Register your gym",
+            "imageAlt": "Modern gym floor with dumbbell racks and benches"
+          },
+          "trainers": {
+            "label": "Coaching",
+            "title": "For Trainers",
+            "description": "Coach assigned members with plans, sessions, and records in one place.",
+            "points": [
+              "Manage assigned members",
+              "Create workout and diet plans",
+              "Schedule training sessions",
+              "Track member progress"
+            ],
+            "action": "Sign in to the trainer portal",
+            "imageAlt": "Instructor-led group class training with resistance bands"
+          },
+          "members": {
+            "label": "Training",
+            "title": "For Members",
+            "description": "Keep your membership, plans, and progress within reach.",
+            "points": [
+              "Access memberships and payments",
+              "View workout and diet plans",
+              "Track personal progress",
+              "Connect with trainers"
+            ],
+            "action": "Explore gyms",
+            "imageAlt": "Member training with a dumbbell in a gym"
+          }
+        },
+        "carousel": {
+          "label": "Who the platform is for",
+          "slide": "Card {n} of {total}",
+          "goTo": "Show card {n} of {total}",
+          "pause": "Pause slideshow",
+          "play": "Play slideshow"
+        }
+      },
+      "discovery": {
+        "eyebrow": "Gym discovery",
+        "title": "Find the Right Gym for You.",
+        "description": "Search by name, service or city, then compare facilities and membership prices.",
+        "search": {
+          "formLabel": "Search gyms",
+          "queryLabel": "Gym name or service",
+          "queryPlaceholder": "e.g. yoga, strength",
+          "locationLabel": "City or area",
+          "locationPlaceholder": "Any city",
+          "submit": "Explore Gyms"
+        },
+        "card": {
+          "services": "Services",
+          "facilities": "Facilities",
+          "startingFrom": "From",
+          "viewDetails": "View Details",
+          "noImage": "No photo yet"
+        },
+        "periods": {
+          "day": "/ day",
+          "week": "/ week",
+          "month": "/ month",
+          "quarter": "/ quarter",
+          "year": "/ year"
+        },
+        "browseAll": "Browse all gyms",
+        "deck": {
+          "label": "Featured gyms",
+          "slide": "Gym {n} of {total}",
+          "previous": "Previous gym",
+          "next": "Next gym",
+          "pause": "Pause slideshow",
+          "play": "Play slideshow"
+        },
+        "empty": {
+          "title": "Gym listings are on their way",
+          "description": "Registered gyms will appear here once they publish their public profiles."
+        }
+      },
+      "howItWorks": {
+        "eyebrow": "How it works",
+        "title": "Getting Started Is Simple.",
+        "stepLabel": "Step",
+        "steps": [
+          {
+            "title": "Discover",
+            "description": "Browse gyms near you and compare what each one offers."
+          },
+          {
+            "title": "Connect",
+            "description": "Pick a gym, send a join inquiry and meet its trainers."
+          },
+          {
+            "title": "Progress",
+            "description": "Follow your plans, train with your coach and track your results."
+          }
+        ],
+        "cta": "Find Your Gym",
+        "imageAlt": "Athlete with headphones standing by a dumbbell rack in a dimly lit gym"
+      },
+      "features": {
+        "eyebrow": "Platform features",
+        "title": "Everything Your Gym Runs On.",
+        "note": "Feature availability depends on each gym’s platform package.",
+        "items": {
+          "branches": {
+            "title": "Gym and Branch Management",
+            "description": "Run every branch of your gym from one account."
+          },
+          "memberships": {
+            "title": "Membership Management",
+            "description": "Register members, sell memberships and handle renewals."
+          },
+          "attendance": {
+            "title": "QR Code Attendance",
+            "description": "Members check in with a rotating QR code tied to their membership."
+          },
+          "trainers": {
+            "title": "Trainer Management",
+            "description": "Assign trainers to members and manage their availability."
+          },
+          "plans": {
+            "title": "Workout and Diet Plans",
+            "description": "Trainers build the plans; members always see their active one."
+          },
+          "progress": {
+            "title": "Fitness Progress Tracking",
+            "description": "Log workouts and measurements and watch progress over time."
+          },
+          "appointments": {
+            "title": "Appointments and Messaging",
+            "description": "Book sessions and keep trainers and members in touch."
+          },
+          "ai": {
+            "title": "AI-Powered Assistance",
+            "description": "Smart help for owners, trainers and members, on packages that include it."
+          }
+        }
+      },
+      "owners": {
+        "eyebrow": "For gym owners",
+        "title": "Run Your Gym Smarter.",
+        "description": "Branches, members, payments and staff, managed from one place.",
+        "points": [
+          "Multiple branches",
+          "Memberships and payments",
+          "Trainers and staff",
+          "Attendance tracking",
+          "Business reports",
+          "AI insights on supported packages"
+        ],
+        "primaryCta": "Register Your Gym",
+        "secondaryCta": "View Platform Packages",
+        "imageAlt": "Modern gym floor with cardio machines and strength equipment"
+      },
+      "trainerMember": {
+        "eyebrow": "Trainers & members",
+        "title": "Better Connections. Better Training.",
+        "description": "Trainers and members share the same plans, schedules and progress records.",
+        "tabsLabel": "Show tools for",
+        "portalNote": "Trainer and member tools open after signing in to a gym on the platform.",
+        "loginCta": "Sign in to your portal",
+        "trainers": {
+          "title": "For Trainers",
+          "lead": "Coach every member from one place.",
+          "imageAlt": "Trainer leading a group workout outdoors",
+          "points": [
+            "Manage assigned members",
+            "Build workout and diet plans",
+            "Schedule appointments",
+            "Record progress and follow-ups",
+            "Message your members",
+            "AI drafts and insights on supported packages"
+          ]
+        },
+        "members": {
+          "title": "For Members",
+          "lead": "Your plan, progress and trainer in one place.",
+          "imageAlt": "Woman doing crunches on a mat by a bright window",
+          "points": [
+            "See your active plans",
+            "Log completed workouts",
+            "Track body measurements",
+            "Follow your progress",
+            "Book appointments",
+            "Message your trainer"
+          ]
+        }
+      },
+      "pricing": {
+        "eyebrow": "Platform packages",
+        "title": "Pick a Package for Your Gym.",
+        "description": "Platform subscriptions for gym businesses. Each gym sets its own membership prices.",
+        "card": {
+          "branches": "Branches",
+          "members": "Members",
+          "trainers": "Trainers",
+          "unlimited": "Unlimited",
+          "aiTitle": "AI capabilities",
+          "noAi": "No AI capabilities included",
+          "cta": "Get Started"
+        },
+        "periods": {
+          "month": "/ month",
+          "quarter": "/ quarter",
+          "year": "/ year"
+        },
+        "listLabel": "Platform packages",
+        "swipeHint": "Swipe to compare",
+        "empty": {
+          "title": "Packages will be published soon",
+          "description": "Platform packages for gym businesses will appear here once they are configured."
+        },
+        "viewAll": "View All Packages"
+      },
+      "finalCta": {
+        "eyebrow": "Get started",
+        "titleLead": "Ready When",
+        "titleAccent": "You Are.",
+        "description": "Members find their gym. Owners run theirs. Same platform.",
+        "members": {
+          "label": "For members",
+          "title": "Find a Gym",
+          "text": "Compare gyms, services and membership prices near you."
+        },
+        "owners": {
+          "label": "For gym owners",
+          "title": "Register Your Gym",
+          "text": "Bring your branches, staff and members onto one platform."
+        }
+      }
+    }
   }
 }
