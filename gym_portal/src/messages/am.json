@@ -313,6 +313,206 @@
           "text": "Bring your branches, staff and members onto one platform."
         }
       }
+    },
+    "gyms": {
+      "meta": {
+        "title": "Explore Gyms",
+        "description": "Find gyms on the platform by name, city, distance, equipment, services and membership price, and see them on a map."
+      },
+      "hero": {
+        "eyebrow": "Explore gyms",
+        "title": "Find the Right Gym for Your Fitness Journey.",
+        "description": "Explore gyms around you, compare their facilities and membership prices, and find the one that fits your goals."
+      },
+      "search": {
+        "label": "Search gyms",
+        "name": "Gym name",
+        "namePlaceholder": "Search gyms by name...",
+        "clear": "Clear search",
+        "city": "City",
+        "anyCity": "All cities",
+        "submit": "Search"
+      },
+      "toolbar": {
+        "label": "Filter and sort",
+        "filters": "Filters",
+        "nearMe": "Near me",
+        "locating": "Locating…",
+        "openNow": "Open now",
+        "allBranchPlans": "All-branch plans"
+      },
+      "sort": {
+        "label": "Sort by",
+        "distance": "Distance",
+        "distanceOff": "Distance (needs location)",
+        "price": "Price, lowest first",
+        "name": "Name, A–Z"
+      },
+      "filters": {
+        "title": "Filters",
+        "close": "Close filters",
+        "location": "Location",
+        "city": "City",
+        "anyCity": "All cities",
+        "area": "Area",
+        "anyArea": "All areas",
+        "chooseCity": "Choose a city first",
+        "distance": "Distance",
+        "anyDistance": "Any distance",
+        "withinKm": "Within {km} km",
+        "distanceHint": "Uses your location. Branches without a published map position are left out.",
+        "useLocation": "Use my location",
+        "price": "Membership price",
+        "period": "Price period",
+        "min": "Minimum",
+        "max": "Maximum",
+        "priceHint": "Gym membership prices in {currency}, per {period}. Monthly and yearly plans are never mixed.",
+        "priceError": "The minimum is higher than the maximum.",
+        "equipment": "Equipment",
+        "muscleGroups": "Muscle groups",
+        "muscleHint": "Based on the equipment each branch has.",
+        "services": "Services",
+        "availability": "Availability",
+        "openNow": "Open now",
+        "openNowHint": "Uses each branch's published opening hours.",
+        "allBranchPlans": "Plans valid at all branches",
+        "allBranchPlansHint": "Only membership plans you can use at every branch of the gym.",
+        "clearAll": "Clear all",
+        "showResults": "Show results",
+        "optionsError": "Filter options couldn't be loaded.",
+        "retry": "Try again"
+      },
+      "periods": {
+        "day": "day",
+        "week": "week",
+        "month": "month",
+        "quarter": "quarter",
+        "year": "year"
+      },
+      "periodTabs": {
+        "month": "Monthly",
+        "year": "Yearly"
+      },
+      "chips": {
+        "label": "Active filters",
+        "remove": "Remove filter: {name}",
+        "clearAll": "Clear all",
+        "withinKm": "Within {km} km",
+        "priceRange": "{min}–{max} / {period}",
+        "priceFrom": "From {min} / {period}",
+        "priceUpTo": "Up to {max} / {period}"
+      },
+      "results": {
+        "title": "Gym results",
+        "countOne": "1 gym",
+        "countMany": "{count} gyms",
+        "inPlace": "in {place}",
+        "nearYou": "near you",
+        "filtersOne": "1 filter active",
+        "filtersMany": "{count} filters active",
+        "updating": "Updating results…",
+        "range": "Showing {from}–{to} of {total}"
+      },
+      "view": {
+        "label": "Show results as",
+        "list": "List",
+        "map": "Map"
+      },
+      "location": {
+        "why": "Share your location to see the nearest gyms and sort by distance. It is only used for this search and never saved.",
+        "denied": "Location access is blocked. Allow it in your browser settings and try again, or choose a city instead.",
+        "unavailable": "Your location isn't available right now. Try again, or choose a city instead.",
+        "needed": "Sorting and filtering by distance need your location.",
+        "share": "Use my location",
+        "retry": "Try again",
+        "using": "Using your location",
+        "stop": "Stop using my location"
+      },
+      "card": {
+        "viewGym": "View gym",
+        "noPhoto": "No photo yet",
+        "branchesOne": "1 branch",
+        "branchesMany": "{count} branches",
+        "matching": "{count} of {total} branches match",
+        "from": "From",
+        "noPlan": "No {period} plan published",
+        "openNow": "Open now",
+        "closedNow": "Closed now",
+        "hoursUnknown": "Hours not published",
+        "kmAway": "{km} km away",
+        "atBranch": "At {branch}",
+        "equipment": "Equipment",
+        "services": "Services",
+        "more": "+{count} more",
+        "compare": "Compare",
+        "compareFull": "You can compare up to 3 gyms",
+        "marker": "Map marker {number}",
+        "noLocation": "No map location published"
+      },
+      "map": {
+        "label": "Map of gym locations",
+        "loading": "Loading map…",
+        "missingOne": "1 gym on this page has no published map location.",
+        "missingMany": "{count} gyms on this page have no published map location.",
+        "none": "None of these gyms has published a map location yet.",
+        "you": "Your location",
+        "viewGym": "View gym",
+        "error": "The map couldn't load. The list still shows every result."
+      },
+      "pagination": {
+        "label": "Result pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page}"
+      },
+      "empty": {
+        "title": "No gyms found matching your search.",
+        "description": "Try changing your filters or searching in another location.",
+        "clear": "Clear filters"
+      },
+      "error": {
+        "title": "Gyms couldn't be loaded.",
+        "description": "Something went wrong on our side. Please try again in a moment.",
+        "retry": "Try again"
+      },
+      "compare": {
+        "selected": "{count} of 3 selected",
+        "open": "Compare",
+        "clear": "Clear",
+        "remove": "Remove {name} from comparison",
+        "title": "Compare gyms",
+        "close": "Close comparison",
+        "needTwo": "Select one more gym to compare",
+        "notPublished": "Not published",
+        "locationOff": "Turn on location to see distance",
+        "allBranches": "Valid at all branches",
+        "someBranches": "Selected branches only",
+        "closed": "Closed",
+        "shownBranch": "Branch shown: {name}",
+        "rows": {
+          "distance": "Distance",
+          "hours": "Opening hours",
+          "equipment": "Equipment",
+          "services": "Services",
+          "plans": "Membership plans",
+          "price": "Lowest {period} price"
+        },
+        "days": {
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri",
+          "sat": "Sat",
+          "sun": "Sun"
+        }
+      },
+      "ownerCta": {
+        "eyebrow": "For gym owners",
+        "title": "Own a Gym? Get Discovered.",
+        "description": "Bring your gym to a platform where people can discover your facilities and explore your membership options.",
+        "cta": "Register Your Gym"
+      }
     }
   }
 }
