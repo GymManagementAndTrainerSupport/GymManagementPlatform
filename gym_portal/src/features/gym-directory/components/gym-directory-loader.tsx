@@ -1,3 +1,4 @@
+import { connection } from 'next/server';
 import type { Locale } from '@/shared/i18n/config';
 import { isMockDataEnabled } from '@/shared/lib/mock-data';
 import { Container } from '@/shared/ui/container';
@@ -24,6 +25,9 @@ export async function GymDirectoryLoader({
   t: GymsDictionary;
   searchParams: Promise<SearchParams>;
 }) {
+  // Results depend on the moment of the request ("open now" is evaluated against the current
+  // time), so they are always rendered per request, never prerendered.
+  await connection();
   const raw = await searchParams;
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(raw)) {
