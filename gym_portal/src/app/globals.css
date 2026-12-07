@@ -11,6 +11,21 @@
   --font-heading: var(--font-oswald), var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Gym websites (features/gym-site): each gym's brand colours and its template's fonts arrive as
+   CSS variables on the site wrapper (validated in gym-site/lib/theme.ts), exposed here as
+   utilities such as bg-gym-primary, text-gym-primary-ink and font-site-display. */
+@theme inline {
+  --font-site-display: var(--site-display);
+  --font-site-body: var(--site-body);
+  --color-gym-primary: var(--gym-primary);
+  --color-gym-on-primary: var(--gym-on-primary);
+  --color-gym-secondary: var(--gym-secondary);
+  --color-gym-on-secondary: var(--gym-on-secondary);
+  --color-gym-primary-ink: var(--gym-primary-ink);
+  --color-gym-primary-glow: var(--gym-primary-glow);
+  --color-gym-secondary-ink: var(--gym-secondary-ink);
+}
+
 /* Platform accent colour (emerald). Used by the public website. */
 @theme {
   --color-brand-200: #b4f0d3;

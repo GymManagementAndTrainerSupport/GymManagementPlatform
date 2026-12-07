@@ -514,5 +514,190 @@
         "cta": "Register Your Gym"
       }
     }
+  },
+  "gymSite": {
+    "nav": {
+      "label": "Main",
+      "home": "Home",
+      "about": "About",
+      "branches": "Branches",
+      "membership": "Membership",
+      "trainers": "Trainers",
+      "gallery": "Gallery",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "join": "Join now",
+      "menu": "Menu",
+      "closeMenu": "Close menu",
+      "skip": "Skip to content",
+      "breadcrumb": "Breadcrumb"
+    },
+    "meta": {
+      "homeSuffix": "Gym and fitness training",
+      "pageTitle": "{page} | {gym}",
+      "description": "{gym}: branches, opening hours, membership plans and how to join.",
+      "preview": "Template preview"
+    },
+    "home": {
+      "explore": "Explore the gym",
+      "seeAll": "See all",
+      "join": "Join now",
+      "plans": "See membership plans",
+      "branchesOne": "1 branch",
+      "branchesMany": "{count} branches",
+      "plansFrom": "Plans from {price}",
+      "locations": "Locations",
+      "firstVisit": "Plan your first visit"
+    },
+    "sections": {
+      "about": "About us",
+      "story": "Our story",
+      "services": "Services",
+      "facilities": "Facilities and equipment",
+      "membership": "Membership plans",
+      "branches": "Branches",
+      "trainers": "Trainers",
+      "gallery": "Gallery",
+      "hours": "Opening hours",
+      "faq": "Frequently asked questions",
+      "policies": "Policies",
+      "contact": "Contact",
+      "join": "Join the gym"
+    },
+    "hours": {
+      "closed": "Closed",
+      "allDay": "Open 24 hours",
+      "notPublished": "Opening hours not published.",
+      "openNow": "Open now",
+      "closedNow": "Closed now",
+      "days": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    },
+    "branch": {
+      "view": "View branch",
+      "back": "All branches",
+      "equipment": "Equipment",
+      "services": "Services",
+      "plans": "Plans valid here",
+      "noEquipment": "Equipment not published.",
+      "noServices": "No services listed.",
+      "map": "Map showing {branch}",
+      "directions": "Get directions",
+      "noMap": "Map location not published.",
+      "address": "Address",
+      "phone": "Phone",
+      "location": "Location"
+    },
+    "plans": {
+      "plan": "Plan",
+      "price": "Price",
+      "allBranches": "Valid at all branches",
+      "someBranches": "Valid at: {branches}",
+      "includes": "Includes",
+      "none": "This gym hasn't published membership prices yet.",
+      "ask": "Ask about this plan",
+      "periods": {
+        "day": "day",
+        "week": "week",
+        "month": "month",
+        "quarter": "quarter",
+        "year": "year"
+      }
+    },
+    "trainers": {
+      "specialties": "Specialties",
+      "trainsAt": "Trains at {branches}",
+      "none": "No trainer profiles published yet."
+    },
+    "gallery": {
+      "open": "Open photo {n} of {total}",
+      "close": "Close",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "{n} of {total}",
+      "none": "No photos published yet."
+    },
+    "faq": {
+      "none": "No questions published yet."
+    },
+    "contact": {
+      "intro": "Send your details and the team will get back to you.",
+      "email": "Email",
+      "phone": "Phone",
+      "reach": "Reach us"
+    },
+    "form": {
+      "title": "Join inquiry",
+      "fullName": "Full name",
+      "phone": "Phone number",
+      "email": "Email",
+      "optional": "optional",
+      "branch": "Branch",
+      "anyBranch": "No preference",
+      "message": "Message",
+      "messagePlaceholder": "What would you like to know?",
+      "submit": "Send inquiry",
+      "sending": "Sending…",
+      "successTitle": "Inquiry sent",
+      "success": "Thank you. {gym} will get back to you soon.",
+      "another": "Send another inquiry",
+      "error": "Your inquiry couldn't be sent. Please try again.",
+      "privacy": "Your details are sent only to {gym}.",
+      "errors": {
+        "fullName": "Enter your full name.",
+        "phone": "Enter a valid phone number.",
+        "email": "Enter a valid email address.",
+        "message": "Keep the message under 1,000 characters.",
+        "branch": "Choose a branch from the list."
+      }
+    },
+    "footer": {
+      "rights": "© {year} {gym}. All rights reserved.",
+      "poweredBy": "Website hosted by {platform}"
+    },
+    "empty": {
+      "back": "Back to home"
+    },
+    "notFound": {
+      "title": "This gym website isn't available",
+      "description": "The address may be mistyped, or the gym's website isn't public right now.",
+      "explore": "Explore gyms on {platform}"
+    },
+    "error": {
+      "title": "This website is temporarily unavailable",
+      "description": "Please try again in a moment.",
+      "retry": "Try again"
+    },
+    "templates": {
+      "title": "Website template",
+      "intro": "Each template shows the same gym information in its own design. Changing the template never changes the content.",
+      "preview": "Preview",
+      "select": "Use this template",
+      "current": "Current template",
+      "saving": "Saving…",
+      "saved": "Template saved.",
+      "failed": "The template couldn't be saved.",
+      "open": "Open website",
+      "previewLabel": "Preview of the {name} template",
+      "modern": {
+        "name": "Modern Fitness",
+        "description": "Bold and energetic: full-screen photography, strong type and dark sections."
+      },
+      "classic": {
+        "name": "Classic Fitness Club",
+        "description": "Clean and structured: clear sections, pricing tables and easy-to-find information."
+      },
+      "boutique": {
+        "name": "Minimal / Boutique",
+        "description": "Calm and editorial: generous whitespace, elegant type and photography."
+      }
+    }
   }
 }
