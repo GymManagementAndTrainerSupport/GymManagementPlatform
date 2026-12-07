@@ -12,7 +12,7 @@
       "gyms": "Explore Gyms",
       "trainers": "Trainers",
       "pricing": "Pricing",
-      "login": "Login",
+      "login": "Sign in",
       "registerGym": "Register Your Gym",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
@@ -953,7 +953,8 @@
     },
     "footer": {
       "rights": "© {year} {gym}. All rights reserved.",
-      "poweredBy": "Website hosted by {platform}"
+      "poweredBy": "Website hosted by {platform}",
+      "signIn": "Member sign in"
     },
     "empty": {
       "back": "Back to home"
@@ -1143,5 +1144,132 @@
         "done": "Done"
       }
     }
+  },
+  "auth": {
+    "meta": {
+      "login": "Sign in",
+      "continue": "Continue",
+      "forgot": "Forgot password",
+      "reset": "Reset password",
+      "changePassword": "Set your password"
+    },
+    "brand": {
+      "eyebrow": "Members, trainers and gym teams",
+      "title": "Welcome back",
+      "body": "Sign in to continue your fitness and gym management journey.",
+      "back": "Back to the website",
+      "backToGym": "Back to {gym}"
+    },
+    "fields": {
+      "identifier": "Email or phone number",
+      "identifierPlaceholder": "Enter your email or phone number",
+      "password": "Password",
+      "email": "Email address",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "temporaryPassword": "Temporary password",
+      "passwordHint": "At least 8 characters, with letters and numbers.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "login": {
+      "title": "Sign in",
+      "intro": "Use the email address or phone number on your account.",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "fromGym": "Signing in from the {gym} website.",
+      "newHere": "New here?",
+      "findGym": "Find a gym to join",
+      "registerGym": "Register your gym"
+    },
+    "errors": {
+      "identifierRequired": "Enter your email or phone number.",
+      "identifierFormat": "Enter a valid email address or phone number.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "The email/phone number or password is incorrect.",
+      "deactivated": "This account has been deactivated. Contact your gym if you think this is a mistake.",
+      "tooManyAttempts": "Too many sign-in attempts. Please wait a few minutes and try again.",
+      "tooManyAttemptsFor": "Too many sign-in attempts. Try again in {time}.",
+      "unavailable": "We couldn't sign you in right now. Please try again.",
+      "emailRequired": "Enter your email address.",
+      "emailFormat": "Enter a valid email address.",
+      "passwordRule": "Use at least 8 characters with letters and numbers.",
+      "confirmMismatch": "The passwords don't match.",
+      "wrongTemporaryPassword": "The temporary password is incorrect."
+    },
+    "time": {
+      "seconds": "{n} seconds",
+      "minute": "1 minute",
+      "minutes": "{n} minutes"
+    },
+    "reasons": {
+      "expired": "Your session has ended. Please sign in again.",
+      "signedOut": "You've signed out."
+    },
+    "continue": {
+      "title": "Continue as",
+      "intro": "Your account is linked to more than one gym or role. Choose how you want to continue.",
+      "fromGym": "From the website you came from",
+      "platform": "Platform",
+      "submit": "Continue",
+      "submitting": "Opening…",
+      "loading": "Loading your account…",
+      "noneTitle": "No active gym on this account",
+      "noneBody": "Your account isn't linked to an active gym. If you've just joined one, ask the gym to check your membership.",
+      "noPortalTitle": "This portal isn't available yet",
+      "noPortalBody": "The {role} portal isn't available yet. You can't continue in this role for now.",
+      "chooseAnother": "Choose another gym or role",
+      "unavailableRelationship": "That gym or role is no longer available. Choose another.",
+      "error": "Your account couldn't be loaded. Please try again.",
+      "retry": "Try again",
+      "roles": {
+        "PLATFORM_ADMIN": "Platform administrator",
+        "OWNER": "Owner",
+        "MANAGER": "Manager",
+        "RECEPTIONIST": "Receptionist",
+        "TRAINER": "Trainer",
+        "MEMBER": "Member"
+      }
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "intro": "Enter the email address associated with your account. If an account matches, we will send you a link to reset your password.",
+      "submit": "Send reset link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your inbox",
+      "sent": "If an account exists for that email address, you will receive a password reset link shortly. Please check your inbox.",
+      "another": "Use a different email address",
+      "rateLimited": "Too many requests. Please wait a few minutes and try again.",
+      "unavailable": "The link couldn't be sent right now. Please try again.",
+      "phoneOnly": "Joined with a phone number only? Ask your gym's reception to help you reset your password."
+    },
+    "reset": {
+      "title": "Create a new password",
+      "intro": "Choose a new password for your account. You'll sign in with it afterwards.",
+      "submit": "Reset password",
+      "submitting": "Saving…",
+      "doneTitle": "Password changed",
+      "done": "Your password has been changed. Sign in with your new password.",
+      "invalidTitle": "This link isn't valid",
+      "invalid": "This reset link is invalid. Request a new one.",
+      "expiredTitle": "This link has expired",
+      "expired": "Reset links work for a limited time. Request a new one.",
+      "usedTitle": "This link has already been used",
+      "used": "Each reset link works once. Request a new one if you still need to reset your password.",
+      "requestNew": "Request a new link",
+      "error": "Your password wasn't changed. Please try again.",
+      "checkErrorTitle": "We couldn't check this link",
+      "checkError": "Please try again in a moment. Your password hasn't been changed."
+    },
+    "changePassword": {
+      "title": "Set your password",
+      "intro": "You signed in with a temporary password. Choose your own password to continue.",
+      "submit": "Save and continue",
+      "submitting": "Saving…",
+      "error": "Your password wasn't changed. Please try again."
+    },
+    "backToLogin": "Back to sign in",
+    "signOut": "Sign out"
   }
 }

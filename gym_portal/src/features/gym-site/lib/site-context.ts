@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { getDictionary, type Dictionary } from '@/shared/i18n/get-dictionary';
 import { getGymSite } from '../api/gym-site-api';
 import { isSiteTemplateId, type GymSite, type SitePageKey, type SiteTemplateId } from '../types';
-import { siteOrigin } from './host';
+import { platformOrigin, siteOrigin } from './host';
 
 export type GymSiteDictionary = Dictionary['gymSite'];
 export type NavItem = { key: SitePageKey; label: string; href: string };
@@ -18,6 +18,8 @@ export type SiteContext = {
   href: (path: string) => string;
   /** Pages that have published content, in menu order. */
   nav: NavItem[];
+  /** The platform's shared sign-in page, remembering this gym (`?gym=`). */
+  signInHref: string;
 };
 
 /** Which pages have something to show. Empty pages are left out of the navigation. */
@@ -68,6 +70,7 @@ export const getSiteContext = cache(
       nav: order
         .filter(([key]) => pages[key])
         .map(([key, label, path]) => ({ key, label, href: href(path) })),
+      signInHref: `${platformOrigin}/${site.website.locale}/login?gym=${encodeURIComponent(site.gym.subdomain)}`,
     };
   }
 );

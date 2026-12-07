@@ -205,7 +205,15 @@ async function Footer({ ctx }: { ctx: SiteContext }) {
           className={`${wrap} flex flex-col gap-2 py-5 text-xs text-white/45 sm:flex-row sm:justify-between`}
         >
           <p>{fill(t.footer.rights, { year, gym: site.gym.name })}</p>
-          <p>{fill(t.footer.poweredBy, { platform: siteConfig.name })}</p>
+          <p>
+            <a
+              href={ctx.signInHref}
+              className="hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+            >
+              {t.footer.signIn}
+            </a>{' '}
+            · {fill(t.footer.poweredBy, { platform: siteConfig.name })}
+          </p>
         </div>
       </div>
     </footer>

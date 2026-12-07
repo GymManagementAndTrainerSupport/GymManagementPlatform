@@ -167,7 +167,15 @@ async function Footer({ ctx }: { ctx: SiteContext }) {
       </div>
       <p className="mt-10 flex flex-col gap-1 text-xs text-stone-500 sm:flex-row sm:justify-between">
         <span>{fill(t.footer.rights, { year, gym: site.gym.name })}</span>
-        <span>{fill(t.footer.poweredBy, { platform: siteConfig.name })}</span>
+        <span>
+          <a
+            href={ctx.signInHref}
+            className="hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-stone-900"
+          >
+            {t.footer.signIn}
+          </a>{' '}
+          · {fill(t.footer.poweredBy, { platform: siteConfig.name })}
+        </span>
       </p>
     </footer>
   );

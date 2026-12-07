@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { guardSession } from '@/features/auth/lib/guard';
 import { isValidSubdomain, siteOrigin, subdomainFromHost } from '@/features/gym-site/lib/host';
 import { gymSiteExists } from '@/features/gym-site/lib/site-exists';
 import { trainerProfileExists } from '@/features/trainer-directory/lib/trainer-exists';
@@ -16,8 +17,9 @@ const TRAINER_PROFILE = /^\/(en|am)\/trainers\/([^/]+)\/?$/;
 // 2. The internal /sites/... paths are not served on the platform's own domain.
 // 3. A gym's profile link in the platform directory (/{locale}/gyms/{gym}) opens its website;
 //    trainer profiles that are not public get a 404.
-// 4. Platform pages: every URL starts with a language (/en or /am).
-// Later: redirect logged-out users away from (app) pages and check roles.
+// 4. Portals (owner, trainer, member) need a signed-in session with a gym and role that opens
+//    them; expired access tokens are renewed with the refresh token (features/auth/lib/guard).
+// 5. Platform pages: every URL starts with a language (/en or /am).
 export async function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
@@ -54,6 +56,10 @@ export async function proxy(request: NextRequest) {
   if (trainer && trainer[2] !== 'unavailable' && !(await trainerProfileExists(trainer[2]))) {
     return NextResponse.rewrite(new URL(`/${trainer[1]}/trainers/unavailable`, request.url));
   }
+
+  // Portals and signed-in auth pages: a session is required, renewed here when it has expired.
+  const guarded = await guardSession(request);
+  if (guarded) return guarded;
 
   const firstSegment = pathname.split('/')[1] ?? '';
   if (isLocale(firstSegment)) return;
