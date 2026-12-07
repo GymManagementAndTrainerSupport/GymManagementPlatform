@@ -6,8 +6,14 @@ import { EyeIcon, EyeOffIcon } from '@/shared/ui/icons';
 export const inputClassName =
   'h-12 w-full border border-white/20 bg-black px-4 text-[15px] text-white placeholder:text-white/35 focus-visible:border-brand-400 focus-visible:outline-none aria-[invalid=true]:border-red-400';
 
+// Labelled form inputs on the platform's dark surfaces (registration, sign-in). Hint and error
+// are wired to aria-describedby / aria-invalid; `name` lets them post with a native form.
+
 type FieldProps = {
   id: string;
+  /** Form field name, for forms posted to a server action. */
+  name?: string;
+  placeholder?: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -29,6 +35,8 @@ type FieldProps = {
 /** Labelled input with hint and error wired to aria-describedby / aria-invalid. */
 export function Field({
   id,
+  name,
+  placeholder,
   label,
   value,
   onChange,
@@ -54,6 +62,8 @@ export function Field({
       </label>
       <input
         id={id}
+        name={name}
+        placeholder={placeholder}
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -84,6 +94,8 @@ export function Field({
 /** Password input with an eye toggle to show or hide it. The value never leaves the form state. */
 export function PasswordField({
   id,
+  name,
+  placeholder,
   label,
   value,
   onChange,
@@ -107,6 +119,8 @@ export function PasswordField({
       <div className="relative">
         <input
           id={id}
+          name={name}
+          placeholder={placeholder}
           type={visible ? 'text' : 'password'}
           value={value}
           onChange={(event) => onChange(event.target.value)}

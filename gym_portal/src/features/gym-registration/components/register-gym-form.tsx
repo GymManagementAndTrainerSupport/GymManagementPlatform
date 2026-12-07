@@ -29,7 +29,7 @@ import type {
   RegistrationResponse,
 } from '../types';
 import { BranchesStep } from './branches-step';
-import { Field, PasswordField } from './fields';
+import { Field, PasswordField } from '@/shared/ui/form-fields';
 import { useRegistrationModal } from './register-gym-modal';
 import { PackageStep } from './package-step';
 import { RegistrationSuccess, ReviewStep } from './review-step';

@@ -5,7 +5,7 @@ import type { PlatformPackage } from '@/features/platform-packages';
 import { buttonClassName } from '@/shared/ui/button';
 import { MapPinIcon, PlusIcon } from '@/shared/ui/icons';
 import type { BranchDraft } from '../types';
-import { Field } from './fields';
+import { Field } from '@/shared/ui/form-fields';
 import type { RegisterDictionary } from './register-gym-form';
 
 const fill = (template: string, values: Record<string, string | number>) =>
