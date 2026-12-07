@@ -45,6 +45,9 @@ const heading = 'font-site-display font-bold uppercase italic tracking-tight';
 const button =
   'inline-flex min-h-12 items-center justify-center gap-2 px-7 text-sm font-semibold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:transition';
 const primaryButton = `${button} bg-gym-primary text-gym-on-primary hover:brightness-110`;
+/** The header's join button: one line, compact beside the full menu. Phones use the hero's and the menu's. */
+const headerJoin =
+  'bg-gym-primary text-gym-on-primary inline-flex min-h-10 shrink-0 items-center whitespace-nowrap px-5 text-sm font-semibold uppercase tracking-[0.12em] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:transition max-sm:hidden lg:px-4 lg:text-xs xl:px-5 xl:text-sm';
 const ghostButton = `${button} border border-white/40 text-white hover:border-white hover:bg-white hover:text-black`;
 
 function SectionTitle({
@@ -105,7 +108,7 @@ function Shell({ ctx, current, children }: ShellProps) {
         <div className={`${wrap} flex h-18 items-center justify-between gap-6`}>
           {brand}
           <nav aria-label={t.nav.label} className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-5 xl:gap-7">
               {nav.slice(1).map((item) => (
                 <li key={item.key}>
                   <Link
@@ -120,9 +123,7 @@ function Shell({ ctx, current, children }: ShellProps) {
             </ul>
           </nav>
           <div className="flex items-center gap-3">
-            <JoinGymButton className={`${primaryButton} hidden min-h-10 px-5 sm:inline-flex`}>
-              {t.nav.join}
-            </JoinGymButton>
+            <JoinGymButton className={headerJoin}>{t.nav.join}</JoinGymButton>
             <MobileMenu
               label={t.nav.menu}
               closeLabel={t.nav.closeMenu}

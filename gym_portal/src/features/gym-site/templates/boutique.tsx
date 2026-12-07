@@ -38,6 +38,10 @@ const label = 'text-xs font-medium tracking-[0.24em] uppercase';
 const textLink =
   'text-gym-primary-ink inline-flex min-h-11 items-center border-b border-current pb-0.5 text-sm tracking-[0.14em] uppercase hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current';
 
+/** The header's join link: one line, compact beside the full menu. Phones use the hero's and the menu's. */
+const headerJoin =
+  'text-gym-primary-ink inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border-b border-current pb-0.5 text-sm tracking-[0.14em] uppercase hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current max-sm:hidden';
+
 function Numbered({
   n,
   title,
@@ -83,9 +87,7 @@ function Shell({ ctx, current, children }: ShellProps) {
             textClassName={`${serif} text-3xl italic`}
           />
           <div className="flex items-center gap-6">
-            <JoinGymButton className={`${textLink} hidden sm:inline-flex`}>
-              {t.nav.join}
-            </JoinGymButton>
+            <JoinGymButton className={headerJoin}>{t.nav.join}</JoinGymButton>
             <MobileMenu
               label={t.nav.menu}
               closeLabel={t.nav.closeMenu}
@@ -269,11 +271,12 @@ function PlanList({ ctx }: { ctx: SiteContext }) {
     <ul className="space-y-10">
       {site.plans.map((plan) => (
         <li key={plan.id}>
-          <div className="flex items-baseline gap-4">
-            <h3 className={`${serif} text-3xl`}>{plan.name}</h3>
+          {/* Phones: the price goes under the name; wider screens: a dotted leader between. */}
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+            <h3 className={`${serif} min-w-0 text-3xl`}>{plan.name}</h3>
             <span
               aria-hidden="true"
-              className="min-w-8 flex-1 border-b border-dotted border-stone-400"
+              className="hidden min-w-8 flex-1 border-b border-dotted border-stone-400 sm:block"
             />
             <p className={`${serif} text-3xl whitespace-nowrap`}>
               {planPrice(plan, site.website.locale)}

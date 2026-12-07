@@ -38,6 +38,9 @@ const display = 'font-site-display font-bold tracking-tight text-slate-900';
 const button =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gym-primary-ink motion-safe:transition';
 const primaryButton = `${button} bg-gym-primary text-gym-on-primary hover:brightness-95`;
+/** The header's join button: one line, compact beside the full menu. Phones use the hero's and the menu's. */
+const headerJoin =
+  'bg-gym-primary text-gym-on-primary inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-5 text-[15px] font-semibold hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gym-primary-ink motion-safe:transition max-sm:hidden';
 const outlineButton = `${button} border-2 border-gym-primary-ink text-gym-primary-ink hover:bg-gym-primary hover:border-gym-primary hover:text-gym-on-primary`;
 
 function Section({
@@ -144,9 +147,7 @@ function Shell({ ctx, current, children }: ShellProps) {
             </ul>
           </nav>
           <div className="flex items-center gap-3">
-            <JoinGymButton className={`${primaryButton} hidden min-h-11 sm:inline-flex`}>
-              {t.nav.join}
-            </JoinGymButton>
+            <JoinGymButton className={headerJoin}>{t.nav.join}</JoinGymButton>
             <MobileMenu
               label={t.nav.menu}
               closeLabel={t.nav.closeMenu}
