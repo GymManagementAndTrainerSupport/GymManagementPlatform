@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
+import { JoinGymProvider } from '../join';
 import { fill } from '../lib/content';
 import { getSiteContext } from '../lib/site-context';
 import { brandVariables } from '../lib/theme';
@@ -71,10 +72,24 @@ async function SitePageContent({ params, page }: SitePageProps) {
   if (!ctx) notFound();
   if (page === 'branch' && !ctx.site.branches.some((branch) => branch.id === branchId)) notFound();
   const { Shell, Page } = templates[ctx.template];
+  const { site, t } = ctx;
   return (
-    <Shell ctx={ctx} current={page === 'branch' ? 'branches' : page}>
-      <Page ctx={ctx} page={page} branchId={branchId} />
-    </Shell>
+    // Every "Join" call to action on the page opens the same join modal.
+    <JoinGymProvider
+      template={ctx.template}
+      previewTemplate={ctx.preview ? ctx.template : null}
+      gym={{
+        name: site.gym.name,
+        logo: site.gym.logo,
+        locale: site.website.locale,
+        contactHref: ctx.href('/contact'),
+      }}
+      t={t.join}
+    >
+      <Shell ctx={ctx} current={page === 'branch' ? 'branches' : page}>
+        <Page ctx={ctx} page={page} branchId={branchId} />
+      </Shell>
+    </JoinGymProvider>
   );
 }
 

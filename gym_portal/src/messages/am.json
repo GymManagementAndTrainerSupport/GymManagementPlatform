@@ -819,7 +819,7 @@
       "gallery": "Gallery",
       "faq": "FAQ",
       "contact": "Contact",
-      "join": "Join now",
+      "join": "Join this gym",
       "menu": "Menu",
       "closeMenu": "Close menu",
       "skip": "Skip to content",
@@ -834,7 +834,7 @@
     "home": {
       "explore": "Explore the gym",
       "seeAll": "See all",
-      "join": "Join now",
+      "join": "Join this gym",
       "plans": "See membership plans",
       "branchesOne": "1 branch",
       "branchesMany": "{count} branches",
@@ -855,7 +855,7 @@
       "faq": "Frequently asked questions",
       "policies": "Policies",
       "contact": "Contact",
-      "join": "Join the gym"
+      "join": "Questions before joining?"
     },
     "hours": {
       "closed": "Closed",
@@ -895,7 +895,7 @@
       "someBranches": "Valid at: {branches}",
       "includes": "Includes",
       "none": "This gym hasn't published membership prices yet.",
-      "ask": "Ask about this plan",
+      "ask": "Join with this plan",
       "periods": {
         "day": "day",
         "week": "week",
@@ -985,6 +985,162 @@
       "boutique": {
         "name": "Minimal / Boutique",
         "description": "Calm and editorial: generous whitespace, elegant type and photography."
+      }
+    },
+    "join": {
+      "title": "Join {gym}",
+      "close": "Close",
+      "steps": {
+        "label": "Registration progress",
+        "progress": "Step {n} of {total}",
+        "plan": "Membership",
+        "branch": "Branch",
+        "details": "Your details",
+        "review": "Review & pay",
+        "done": "Confirmation",
+        "completed": "completed",
+        "current": "current step"
+      },
+      "actions": {
+        "back": "Back",
+        "continue": "Continue",
+        "pay": "Continue to payment",
+        "paying": "Opening payment…",
+        "tryAgain": "Try again"
+      },
+      "loading": "Loading membership plans…",
+      "loadError": "Membership plans couldn't be loaded. Please try again.",
+      "unavailable": {
+        "title": "Online registration isn't available",
+        "noPlans": "{gym} hasn't published membership plans for online registration yet.",
+        "noBranches": "{gym} has no branch open for online registration right now.",
+        "contact": "Contact the gym"
+      },
+      "summary": {
+        "selected": "Selected",
+        "total": "Total"
+      },
+      "plan": {
+        "title": "Choose your membership",
+        "intro": "Membership plans sold by {gym}. Prices are set by the gym.",
+        "from": "from {price}",
+        "allBranches": "Valid at all branches",
+        "oneBranch": "Valid at one branch of your choice",
+        "availableAt": "Available at: {branches}",
+        "required": "Choose a membership plan to continue."
+      },
+      "branch": {
+        "title": "Choose your branch",
+        "introOne": "This plan is valid at one branch. Choose the branch you will use.",
+        "introHome": "This plan is valid at all branches. Choose your home branch.",
+        "introAll": "This plan is valid at every branch of {gym}, so there's no branch to choose.",
+        "required": "Choose a branch to continue."
+      },
+      "details": {
+        "title": "Your details",
+        "intro": "These create your member account with {gym}.",
+        "fullName": "Full name",
+        "email": "Email address",
+        "phone": "Phone number",
+        "gender": "Gender",
+        "genderPlaceholder": "Select",
+        "genders": {
+          "female": "Female",
+          "male": "Male"
+        },
+        "dateOfBirth": "Date of birth",
+        "password": "Password",
+        "passwordHint": "At least 8 characters, with letters and numbers.",
+        "confirmPassword": "Confirm password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "existingTitle": "Already have an account?",
+        "existingBody": "Joining with an existing account isn't available online yet. Use a different email address and phone number, or contact {gym}."
+      },
+      "review": {
+        "title": "Review and pay",
+        "intro": "Check your membership before paying. The total comes from {gym}.",
+        "membership": "Membership",
+        "duration": "Billed",
+        "coverage": "Valid at",
+        "branch": "Branch",
+        "member": "Member",
+        "total": "Total",
+        "loading": "Getting your total…",
+        "quoteError": "Your total couldn't be calculated. Please try again.",
+        "chapaNote": "You'll pay on Chapa. Your membership starts only after the payment is confirmed.",
+        "edit": "Edit"
+      },
+      "periods": {
+        "day": "Daily",
+        "week": "Weekly",
+        "month": "Monthly",
+        "quarter": "Quarterly",
+        "year": "Yearly"
+      },
+      "errors": {
+        "fullName": "Enter your full name.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a phone number with 10 to 12 digits.",
+        "gender": "Select your gender.",
+        "dateOfBirth": "Enter a valid date of birth.",
+        "password": "Use at least 8 characters with letters and numbers.",
+        "confirmPassword": "The passwords don't match.",
+        "accountExistsEmail": "An account with this email address already exists.",
+        "accountExistsPhone": "An account with this phone number already exists.",
+        "alreadyMember": "You already have an active membership with {gym}.",
+        "planUnavailable": "This plan is no longer available. Choose another plan.",
+        "branchUnavailable": "This branch is no longer available for this plan. Choose another branch.",
+        "quoteExpired": "Your total was updated. Check it before paying.",
+        "paymentUnavailable": "Payment couldn't be started. Please try again in a moment.",
+        "validation": "Some of your details need attention.",
+        "network": "Something went wrong. Please try again."
+      },
+      "leave": {
+        "title": "Leave the registration?",
+        "body": "What you've entered so far will be lost.",
+        "keep": "Keep going",
+        "leave": "Leave"
+      },
+      "payment": {
+        "checking": "Checking your payment…",
+        "pendingTitle": "Confirming your payment",
+        "pendingBody": "We're confirming your payment with Chapa. This usually takes a few seconds. Your membership starts once it's confirmed.",
+        "slowBody": "Confirmation is taking longer than usual. You can check again; checking never charges you.",
+        "checkAgain": "Check again",
+        "failedTitle": "Payment unsuccessful",
+        "failedBody": "The payment wasn't completed. Your registration is saved, so you can try paying again.",
+        "cancelledTitle": "Payment cancelled",
+        "cancelledBody": "You left the payment page before paying. Your registration is saved, so you can pay now.",
+        "expiredTitle": "This registration has expired",
+        "expiredBody": "Start again to choose your membership.",
+        "notFoundTitle": "Registration not found",
+        "notFoundBody": "This payment link doesn't belong to a registration with {gym}. Start again to join.",
+        "errorTitle": "We couldn't check your payment",
+        "errorBody": "Please check again in a moment.",
+        "payNow": "Pay now",
+        "startOver": "Start again"
+      },
+      "success": {
+        "title": "Welcome to {gym}",
+        "body": "Your payment is confirmed and your membership is active.",
+        "card": "Member card",
+        "memberCode": "Member code",
+        "status": "Status",
+        "active": "Active",
+        "validFrom": "Valid from",
+        "validUntil": "Valid until",
+        "plan": "Plan",
+        "coverage": "Valid at",
+        "allBranches": "All branches",
+        "showCode": "Show your member code at reception when you visit.",
+        "payment": "Payment",
+        "receipt": "Receipt",
+        "amount": "Amount paid",
+        "paidOn": "Paid on",
+        "print": "Print or save card",
+        "viewReceipt": "View receipt",
+        "done": "Done"
       }
     }
   }

@@ -5,6 +5,7 @@ import { ArrowRightIcon, CheckIcon, CloseIcon, MapPinIcon, MenuIcon } from '@/sh
 import { GalleryLightbox } from '../components/gallery-lightbox';
 import { JoinInquiryForm, type FormStyles } from '../components/join-inquiry-form';
 import { MobileMenu } from '../components/mobile-menu';
+import { JoinGymButton } from '../join';
 import { OpenStatus } from '../components/open-status';
 import { BranchMap, BrandMark, hasCoordinates } from '../components/site-parts';
 import {
@@ -143,12 +144,9 @@ function Shell({ ctx, current, children }: ShellProps) {
             </ul>
           </nav>
           <div className="flex items-center gap-3">
-            <Link
-              href={href('/contact')}
-              className={`${primaryButton} hidden min-h-11 sm:inline-flex`}
-            >
+            <JoinGymButton className={`${primaryButton} hidden min-h-11 sm:inline-flex`}>
               {t.nav.join}
-            </Link>
+            </JoinGymButton>
             <MobileMenu
               label={t.nav.menu}
               closeLabel={t.nav.closeMenu}
@@ -172,9 +170,7 @@ function Shell({ ctx, current, children }: ShellProps) {
                   ))}
                 </ul>
               </nav>
-              <Link href={href('/contact')} className={`${primaryButton} mt-4 w-full`}>
-                {t.nav.join}
-              </Link>
+              <JoinGymButton className={`${primaryButton} mt-4 w-full`}>{t.nav.join}</JoinGymButton>
             </MobileMenu>
           </div>
         </div>
@@ -295,9 +291,7 @@ function Hero({ ctx }: { ctx: SiteContext }) {
             <p className="mt-5 max-w-xl text-lg text-slate-600">{site.gym.description}</p>
           )}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={href('/contact')} className={primaryButton}>
-              {t.home.join}
-            </Link>
+            <JoinGymButton className={primaryButton}>{t.home.join}</JoinGymButton>
             {site.plans.length > 0 && (
               <Link href={href('/membership')} className={outlineButton}>
                 {t.home.plans}
@@ -368,7 +362,7 @@ function AboutSection({ ctx, full }: { ctx: SiteContext; full: boolean }) {
 }
 
 function PricingTable({ ctx }: { ctx: SiteContext }) {
-  const { site, t, href } = ctx;
+  const { site, t } = ctx;
   if (site.plans.length === 0) return <p className="text-center text-slate-600">{t.plans.none}</p>;
   return (
     <div className="overflow-x-auto rounded-lg border border-slate-200">
@@ -416,12 +410,12 @@ function PricingTable({ ctx }: { ctx: SiteContext }) {
                   {planPrice(plan, site.website.locale)}
                 </span>
                 <span className="text-sm text-slate-500">/ {t.plans.periods[plan.period]}</span>
-                <Link
-                  href={href('/contact')}
+                <JoinGymButton
+                  planId={plan.id}
                   className="text-gym-primary-ink mt-2 block text-sm font-semibold hover:underline"
                 >
                   {t.plans.ask}
-                </Link>
+                </JoinGymButton>
               </td>
             </tr>
           ))}

@@ -4,6 +4,7 @@ import { siteConfig } from '@/shared/config/site';
 import { GalleryLightbox } from '../components/gallery-lightbox';
 import { JoinInquiryForm, type FormStyles } from '../components/join-inquiry-form';
 import { MobileMenu } from '../components/mobile-menu';
+import { JoinGymButton } from '../join';
 import { OpenStatus } from '../components/open-status';
 import { BranchMap, BrandMark, hasCoordinates } from '../components/site-parts';
 import {
@@ -82,9 +83,9 @@ function Shell({ ctx, current, children }: ShellProps) {
             textClassName={`${serif} text-3xl italic`}
           />
           <div className="flex items-center gap-6">
-            <Link href={href('/contact')} className={`${textLink} hidden sm:inline-flex`}>
+            <JoinGymButton className={`${textLink} hidden sm:inline-flex`}>
               {t.nav.join}
-            </Link>
+            </JoinGymButton>
             <MobileMenu
               label={t.nav.menu}
               closeLabel={t.nav.closeMenu}
@@ -116,6 +117,7 @@ function Shell({ ctx, current, children }: ShellProps) {
                     </li>
                   ))}
                 </ol>
+                <JoinGymButton className={`${textLink} mt-10`}>{t.nav.join}</JoinGymButton>
               </nav>
             </MobileMenu>
           </div>
@@ -208,9 +210,12 @@ function Hero({ ctx }: { ctx: SiteContext }) {
         </h1>
         <div className="space-y-6 md:pb-4">
           {site.gym.tagline && <p className={`${serif} text-2xl italic`}>{site.gym.tagline}</p>}
-          <Link href={href('/contact')} className={textLink}>
-            {t.home.firstVisit}
-          </Link>
+          <div className="flex flex-wrap gap-x-8 gap-y-2">
+            <JoinGymButton className={textLink}>{t.home.join}</JoinGymButton>
+            <Link href={href('/contact')} className={textLink}>
+              {t.home.firstVisit}
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -283,6 +288,9 @@ function PlanList({ ctx }: { ctx: SiteContext }) {
           {plan.benefits.length > 0 && (
             <p className="mt-2 max-w-2xl text-stone-600 italic">{plan.benefits.join(' · ')}</p>
           )}
+          <JoinGymButton planId={plan.id} className={`${textLink} mt-4`}>
+            {t.plans.ask}
+          </JoinGymButton>
         </li>
       ))}
     </ul>

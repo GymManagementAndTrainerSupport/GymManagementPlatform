@@ -23,9 +23,10 @@ export async function proxy(request: NextRequest) {
 
   const subdomain = subdomainFromHost(request.headers.get('host'));
   if (subdomain) {
-    // Unknown, inactive, suspended or unpublished gym, or the development-only template picker
-    // without sample data: a real 404 page.
-    const devOnly = pathname === '/templates' && !isMockDataEnabled();
+    // Unknown, inactive, suspended or unpublished gym, or a development-only page (template
+    // picker, sample payment page) without sample data: a real 404 page.
+    const devOnly =
+      (pathname === '/templates' || pathname === '/join-checkout') && !isMockDataEnabled();
     if (devOnly || !(await gymSiteExists(subdomain))) {
       return NextResponse.rewrite(new URL('/sites/unavailable', request.url));
     }

@@ -25,6 +25,7 @@ import type { SiteContext } from '../lib/site-context';
 import { GalleryLightbox } from '../components/gallery-lightbox';
 import { JoinInquiryForm, type FormStyles } from '../components/join-inquiry-form';
 import { MobileMenu } from '../components/mobile-menu';
+import { JoinGymButton } from '../join';
 import { OpenStatus } from '../components/open-status';
 import { BranchMap, BrandMark, hasCoordinates } from '../components/site-parts';
 import type { SiteBranch } from '../types';
@@ -119,12 +120,9 @@ function Shell({ ctx, current, children }: ShellProps) {
             </ul>
           </nav>
           <div className="flex items-center gap-3">
-            <Link
-              href={href('/contact')}
-              className={`${primaryButton} hidden min-h-10 px-5 sm:inline-flex`}
-            >
+            <JoinGymButton className={`${primaryButton} hidden min-h-10 px-5 sm:inline-flex`}>
               {t.nav.join}
-            </Link>
+            </JoinGymButton>
             <MobileMenu
               label={t.nav.menu}
               closeLabel={t.nav.closeMenu}
@@ -148,9 +146,7 @@ function Shell({ ctx, current, children }: ShellProps) {
                   ))}
                 </ul>
               </nav>
-              <Link href={href('/contact')} className={`${primaryButton} mt-6 w-full`}>
-                {t.nav.join}
-              </Link>
+              <JoinGymButton className={`${primaryButton} mt-6 w-full`}>{t.nav.join}</JoinGymButton>
             </MobileMenu>
           </div>
         </div>
@@ -277,10 +273,10 @@ function Hero({ ctx }: { ctx: SiteContext }) {
           <p className="mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">{site.gym.tagline}</p>
         )}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href={href('/contact')} className={primaryButton}>
+          <JoinGymButton className={primaryButton}>
             {t.home.join}
             <ArrowRightIcon className="size-4" />
-          </Link>
+          </JoinGymButton>
           {site.plans.length > 0 && (
             <Link href={href('/membership')} className={ghostButton}>
               {t.home.plans}
@@ -451,12 +447,12 @@ function Plans({ ctx, limit }: { ctx: SiteContext; limit?: number }) {
             <p className="mt-auto pt-6 text-xs tracking-[0.12em] text-white/55 uppercase">
               {planValidity(plan, site, t)}
             </p>
-            <Link
-              href={href('/contact')}
+            <JoinGymButton
+              planId={plan.id}
               className={`${index === 0 ? primaryButton : ghostButton} mt-4 w-full`}
             >
               {t.plans.ask}
-            </Link>
+            </JoinGymButton>
           </li>
         ))}
       </ul>
@@ -706,20 +702,19 @@ function Contact({ ctx, branchId }: { ctx: SiteContext; branchId?: string }) {
 }
 
 function JoinBand({ ctx }: { ctx: SiteContext }) {
-  const { t, href } = ctx;
+  const { t } = ctx;
   return (
     <section className="bg-gym-primary text-gym-on-primary">
       <div
         className={`${wrap} flex flex-col items-start gap-6 py-14 sm:flex-row sm:items-center sm:justify-between`}
       >
         <h2 className={`${heading} text-4xl sm:text-5xl`}>{t.home.firstVisit}</h2>
-        <Link
-          href={href('/contact')}
+        <JoinGymButton
           className={`${button} bg-[#0b0b0b] text-white hover:bg-black focus-visible:outline-[#0b0b0b]`}
         >
           {t.home.join}
           <ArrowRightIcon className="size-4" />
-        </Link>
+        </JoinGymButton>
       </div>
     </section>
   );
