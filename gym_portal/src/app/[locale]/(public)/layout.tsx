@@ -1,4 +1,5 @@
 import { Mulish, Oswald } from 'next/font/google';
+import { Suspense } from 'react';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { PublicFooter } from '@/shared/layout/public/public-footer';
@@ -12,9 +13,12 @@ const oswald = Oswald({ variable: '--font-oswald', subsets: ['latin'], display: 
 // Shares one navbar and footer; the role portals under (app) keep their own layouts.
 export default async function PublicLayout({
   children,
+  modal,
   params,
 }: {
   children: React.ReactNode;
+  /** Modal routes over the current page (e.g. Register Your Gym), see @modal. */
+  modal: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
@@ -36,6 +40,8 @@ export default async function PublicLayout({
         {children}
       </main>
       <PublicFooter locale={locale} t={t.footer} nav={t.nav} />
+      {/* Modal routes load their own data; the boundary keeps them from holding up any page. */}
+      <Suspense fallback={null}>{modal}</Suspense>
     </div>
   );
 }

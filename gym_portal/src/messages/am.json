@@ -662,6 +662,150 @@
         "description": "Something went wrong on our side. Please try again in a moment.",
         "retry": "Try again"
       }
+    },
+    "registerGym": {
+      "meta": {
+        "title": "Register Your Gym",
+        "description": "Register your gym on the platform: gym details, owner account, platform package and branches."
+      },
+      "hero": {
+        "eyebrow": "For gym owners",
+        "title": "Register Your Gym.",
+        "description": "Five short steps: your gym, your owner account, a platform package and your branches. Every registration is reviewed by an administrator before the gym becomes active."
+      },
+      "steps": {
+        "label": "Registration steps",
+        "progress": "Step {n} of {total}",
+        "gym": "Gym information",
+        "owner": "Owner account",
+        "package": "Platform package",
+        "branches": "Branches",
+        "review": "Review & submit",
+        "completed": "completed",
+        "current": "current step"
+      },
+      "actions": {
+        "back": "Back",
+        "continue": "Continue",
+        "submit": "Submit Registration",
+        "submitting": "Submitting…",
+        "fixErrors": "Please fix the highlighted fields to continue."
+      },
+      "optional": "optional",
+      "gym": {
+        "title": "Gym information",
+        "intro": "How your gym is identified on the platform.",
+        "name": "Gym name",
+        "code": "Gym code",
+        "codeHint": "Three letters, unique across the platform. We suggest one from the gym name; you can change it.",
+        "checking": "Checking availability…",
+        "available": "{code} is available.",
+        "taken": "{code} is already in use. Choose another code.",
+        "unknown": "Availability couldn't be checked right now. It will be checked when you submit.",
+        "useSuggestion": "Use suggested code {code}",
+        "contactEmail": "Gym contact email",
+        "contactPhone": "Gym contact phone"
+      },
+      "owner": {
+        "title": "Owner account",
+        "intro": "Your sign-in as the gym's Owner. You handle the subscription and add Managers later.",
+        "fullName": "Full name",
+        "email": "Email address",
+        "phone": "Phone number",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "passwordHint": "At least 8 characters, with letters and numbers.",
+        "show": "Show password",
+        "hide": "Hide password"
+      },
+      "package": {
+        "title": "Platform package",
+        "intro": "What your gym pays the platform to use the system. This is not a membership plan: your gym sets its own membership prices later.",
+        "filterLabel": "How many branches will you register?",
+        "required": "Choose a package to continue.",
+        "hidden": "Your selected package, {package}, is hidden by the branch filter. It supports up to {max} branches.",
+        "compare": "Compare packages in detail",
+        "loadError": {
+          "title": "Packages couldn't be loaded.",
+          "description": "Registration needs a platform package. Please try again in a moment.",
+          "retry": "Try again"
+        },
+        "empty": {
+          "title": "No packages available",
+          "description": "Registration can't continue until a platform package is published. Please try again later."
+        }
+      },
+      "branches": {
+        "title": "Branches",
+        "intro": "Register at least one branch. Opening hours, equipment and membership plans are set up later by your Manager.",
+        "countLimited": "{count} of {max} branches allowed by {package}",
+        "countUnlimited": "{count} branches · {package} has no branch limit",
+        "noPackage": "Choose a package to see how many branches it allows.",
+        "add": "Add another branch",
+        "atLimit": "{package} allows up to {max} branches. Choose another package to add more.",
+        "overLimit": "You have {count} branches, but {package} allows {max}. Remove a branch or choose a package with more branches.",
+        "changePackage": "Choose another package",
+        "edit": "Edit",
+        "remove": "Remove",
+        "save": "Save branch",
+        "cancel": "Cancel",
+        "branchN": "Branch {n}",
+        "name": "Branch name",
+        "city": "City",
+        "area": "Area / sub-city",
+        "phone": "Branch phone",
+        "finishEditing": "Save or cancel the branch you are editing first."
+      },
+      "review": {
+        "title": "Review & submit",
+        "intro": "Check everything before you submit. You can go back to any step without losing what you entered.",
+        "edit": "Edit",
+        "notProvided": "Not provided",
+        "next": {
+          "title": "What happens next",
+          "approval": "An administrator reviews your registration.",
+          "payment": "After approval, you pay for the platform package through Chapa. The subscription starts once the payment is confirmed.",
+          "setup": "Then you or your Manager complete the gym profile, branches, membership plans and staff. Your gym appears in the gym directory after that."
+        }
+      },
+      "errors": {
+        "gymName": "Enter the gym name (at least 2 characters).",
+        "gymCode": "Enter three letters (A–Z).",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a phone number with 10 to 12 digits.",
+        "fullName": "Enter your full name.",
+        "password": "Use at least 8 characters with letters and numbers.",
+        "confirmPassword": "The passwords don't match.",
+        "branchName": "Enter the branch name.",
+        "city": "Enter the city.",
+        "codeTaken": "This gym code is already in use. Choose another.",
+        "emailTaken": "An account with this email already exists.",
+        "phoneTaken": "An account with this phone number already exists.",
+        "branchLimit": "The selected package doesn't allow this many branches.",
+        "packageUnavailable": "The selected package is no longer available. Choose another package.",
+        "validation": "Some details were not accepted. Please check the highlighted fields.",
+        "network": "We couldn't reach the server. Check your connection and try again; your details are kept.",
+        "unknown": "Registration couldn't be completed. Please try again; your details are kept."
+      },
+      "success": {
+        "title": "Registration submitted",
+        "body": "{gym} ({code}) is registered and waiting for review. It is not active or listed in the gym directory yet.",
+        "status": "Status",
+        "statuses": {
+          "pending_approval": "Waiting for administrator approval",
+          "approved_awaiting_payment": "Approved, waiting for payment"
+        },
+        "reference": "Reference",
+        "signIn": "Go to sign in",
+        "home": "Back to home"
+      },
+      "modal": {
+        "close": "Close registration",
+        "leaveTitle": "Leave the registration?",
+        "leaveBody": "What you have entered so far will be lost.",
+        "keep": "Keep editing",
+        "leave": "Leave"
+      }
     }
   },
   "gymSite": {
