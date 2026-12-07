@@ -513,6 +513,104 @@
         "description": "Bring your gym to a platform where people can discover your facilities and explore your membership options.",
         "cta": "Register Your Gym"
       }
+    },
+    "trainers": {
+      "meta": {
+        "title": "Explore Trainers",
+        "description": "Find trainers from gyms across the platform by name, specialty, city and gym, and see where they train."
+      },
+      "hero": {
+        "eyebrow": "Explore trainers",
+        "title": "Find Your Trainer.",
+        "description": "Discover trainers from gyms across the platform and see where each one trains."
+      },
+      "search": {
+        "label": "Search trainers",
+        "name": "Trainer name",
+        "placeholder": "Search trainers by name...",
+        "clear": "Clear search",
+        "submit": "Search"
+      },
+      "filters": {
+        "label": "Filter trainers",
+        "specialty": "Specialty",
+        "anySpecialty": "All specialties",
+        "city": "City",
+        "anyCity": "All cities",
+        "gym": "Gym",
+        "clear": "Clear filters",
+        "unavailable": "Filter options couldn't be loaded.",
+        "retry": "Try again",
+        "gymPlaceholder": "Type a gym name",
+        "noGymMatch": "No gyms match “{q}”",
+        "clearGym": "Clear gym"
+      },
+      "chips": {
+        "label": "Active filters",
+        "remove": "Remove filter: {name}"
+      },
+      "results": {
+        "title": "Trainer results",
+        "countOne": "1 trainer",
+        "countMany": "{count} trainers",
+        "filtersOne": "1 filter active",
+        "filtersMany": "{count} filters active",
+        "updating": "Updating results…",
+        "range": "Showing {from}–{to} of {total}"
+      },
+      "card": {
+        "viewProfile": "View profile",
+        "experienceOne": "1 year of experience",
+        "experienceMany": "{count} years of experience",
+        "languages": "Languages",
+        "certifications": "Certifications",
+        "specialties": "Specialties",
+        "trainsAt": "Trains at",
+        "moreGymsOne": "+1 more gym",
+        "moreGymsMany": "+{count} more gyms",
+        "more": "+{count} more"
+      },
+      "pagination": {
+        "label": "Result pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page}"
+      },
+      "empty": {
+        "title": "No trainers found.",
+        "description": "Try another name, specialty, city or gym.",
+        "clear": "Clear filters"
+      },
+      "error": {
+        "title": "Trainers couldn't be loaded.",
+        "description": "Something went wrong on our side. Please try again in a moment.",
+        "retry": "Try again"
+      }
+    },
+    "trainerProfile": {
+      "meta": {
+        "title": "{name}, trainer at {gym}",
+        "description": "{name}: trainer at {gym}. {specialties}",
+        "notFound": "Trainer not found"
+      },
+      "back": "All trainers",
+      "eyebrow": "Trainer",
+      "about": "About",
+      "certifications": "Certifications",
+      "facts": "Profile details",
+      "experience": "Experience",
+      "experienceOne": "1 year",
+      "experienceMany": "{count} years",
+      "languages": "Languages",
+      "specialties": "Specialties",
+      "trainsAt": "Where {name} trains",
+      "visitGym": "Visit gym website",
+      "contactNote": "Trainers' personal contact details are not published. To train with {name}, contact the gym through its website.",
+      "notFound": {
+        "title": "This trainer profile isn't available",
+        "description": "The profile may have been hidden, or the link may be wrong.",
+        "back": "Browse trainers"
+      }
     }
   },
   "gymSite": {
@@ -669,11 +767,6 @@
       "title": "This gym website isn't available",
       "description": "The address may be mistyped, or the gym's website isn't public right now.",
       "explore": "Explore gyms on {platform}"
-    },
-    "error": {
-      "title": "This website is temporarily unavailable",
-      "description": "Please try again in a moment.",
-      "retry": "Try again"
     },
     "templates": {
       "title": "Website template",
