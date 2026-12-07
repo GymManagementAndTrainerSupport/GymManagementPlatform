@@ -271,31 +271,11 @@
           ]
         }
       },
-      "pricing": {
-        "eyebrow": "Platform packages",
-        "title": "Pick a Package for Your Gym.",
-        "description": "Platform subscriptions for gym businesses. Each gym sets its own membership prices.",
-        "card": {
-          "branches": "Branches",
-          "members": "Members",
-          "trainers": "Trainers",
-          "unlimited": "Unlimited",
-          "aiTitle": "AI capabilities",
-          "noAi": "No AI capabilities included",
-          "cta": "Get Started"
-        },
-        "periods": {
-          "month": "/ month",
-          "quarter": "/ quarter",
-          "year": "/ year"
-        },
-        "listLabel": "Platform packages",
-        "swipeHint": "Swipe to compare",
-        "empty": {
-          "title": "Packages will be published soon",
-          "description": "Platform packages for gym businesses will appear here once they are configured."
-        },
-        "viewAll": "View All Packages"
+      "pricingCta": {
+        "eyebrow": "Platform pricing",
+        "title": "Find the Right Package for Your Gym.",
+        "description": "Compare packages by branches, members, trainers and AI features.",
+        "cta": "View Pricing"
       },
       "finalCta": {
         "eyebrow": "Get started",
@@ -610,6 +590,77 @@
         "title": "This trainer profile isn't available",
         "description": "The profile may have been hidden, or the link may be wrong.",
         "back": "Browse trainers"
+      }
+    },
+    "pricing": {
+      "meta": {
+        "title": "Pricing",
+        "description": "Platform packages for gym businesses: prices, branch, member and trainer limits, and included AI features."
+      },
+      "hero": {
+        "eyebrow": "Platform pricing",
+        "title": "Simple, Transparent Pricing for Your Gym.",
+        "description": "Subscription packages for gyms of different sizes. Compare limits and features, then register your gym with the package that fits."
+      },
+      "note": "These are platform subscriptions for gym businesses. Each gym sets its own membership prices for its members.",
+      "filter": {
+        "label": "How many branches does your gym have?",
+        "decrease": "Fewer branches",
+        "increase": "More branches",
+        "any": "Any number of branches",
+        "clear": "Show all packages",
+        "showingAll": "Showing all packages",
+        "showingOne": "Showing packages that support 1 branch",
+        "showingMany": "Showing packages that support {count} branches"
+      },
+      "card": {
+        "branches": "Branches",
+        "members": "Members",
+        "trainers": "Trainers",
+        "unlimited": "Unlimited",
+        "aiTitle": "AI capabilities",
+        "noAi": "No AI capabilities included",
+        "aiRequests": "{count} AI requests per month",
+        "aiRequestsUnlimited": "Unlimited AI requests per month",
+        "features": "Also included",
+        "featured": "Recommended",
+        "cta": "Choose package"
+      },
+      "periods": {
+        "month": "/ month",
+        "quarter": "/ quarter",
+        "year": "/ year"
+      },
+      "listLabel": "Platform packages",
+      "compare": {
+        "title": "Compare packages",
+        "caption": "Package comparison",
+        "feature": "Feature",
+        "price": "Price",
+        "branches": "Branches",
+        "members": "Members",
+        "trainers": "Trainers",
+        "aiRequests": "AI requests per month",
+        "included": "Included",
+        "notIncluded": "Not included",
+        "notSpecified": "Not specified",
+        "unlimited": "Unlimited",
+        "aiSection": "AI capabilities",
+        "otherSection": "Features"
+      },
+      "empty": {
+        "title": "No packages available right now",
+        "description": "Platform packages for gym businesses will appear here once they are published."
+      },
+      "noMatch": {
+        "title": "No package supports {count} branches",
+        "description": "Try a smaller number of branches to see the packages that fit.",
+        "clear": "Show all packages"
+      },
+      "error": {
+        "title": "Packages couldn't be loaded.",
+        "description": "Something went wrong on our side. Please try again in a moment.",
+        "retry": "Try again"
       }
     }
   },

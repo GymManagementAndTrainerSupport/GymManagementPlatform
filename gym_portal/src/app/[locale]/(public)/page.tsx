@@ -8,7 +8,7 @@ import {
   ImageStrip,
   PlatformFeatures,
   PlatformIntroduction,
-  PricingPreview,
+  PricingCta,
   TrainerMemberSection,
 } from '@/features/landing';
 import { siteConfig } from '@/shared/config/site';
@@ -64,7 +64,7 @@ export default async function LandingPage({ params }: PageProps) {
       <PlatformFeatures t={home.features} />
       <GymOwnersSection locale={locale} t={home.owners} />
       <TrainerMemberSection locale={locale} t={home.trainerMember} />
-      <PricingPreview locale={locale} t={home.pricing} />
+      <PricingCta locale={locale} t={home.pricingCta} />
       <FinalCTA locale={locale} t={home.finalCta} />
     </>
   );

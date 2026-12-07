@@ -8,5 +8,5 @@ export { ImageStrip } from './components/image-strip';
 export { PlatformFeatures } from './components/platform-features';
 export { GymOwnersSection } from './components/gym-owners-section';
 export { TrainerMemberSection } from './components/trainer-member-section';
-export { PricingPreview } from './components/pricing-preview';
+export { PricingCta } from './components/pricing-cta';
 export { FinalCTA } from './components/final-cta';

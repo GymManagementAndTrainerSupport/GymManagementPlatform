@@ -47,8 +47,6 @@
   /* Scroll-driven animations: no duration, the scroll position drives them. Use them behind the
      `scroll-driven:` variant (below) together with an `[animation-timeline:…]` class, plus
      `[animation-range:…]` where needed, all with the same variants so the timeline class wins. */
-  /* Pricing cards below lg: centred card full size, neighbours shrink and dim. */
-  --animate-coverflow: coverflow-focus linear both;
   /* Final CTA doors sliding in from opposite sides. */
   --animate-door-left: door-left ease-out both;
   --animate-door-right: door-right ease-out both;
@@ -79,17 +77,6 @@
     }
     to {
       transform: scaleX(1);
-    }
-  }
-  @keyframes coverflow-focus {
-    0%,
-    100% {
-      transform: scale(0.88);
-      opacity: 0.45;
-    }
-    50% {
-      transform: scale(1);
-      opacity: 1;
     }
   }
   @keyframes door-left {
