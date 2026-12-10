@@ -1,18 +1,17 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { AppError } from '@app/common';
 import { TenancyService } from './tenancy.service.js';
 
 describe('TenancyService', () => {
-  let service: TenancyService;
+  it('isolates context across async runs and enforces required gymId', () => {
+    const service = new TenancyService();
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [TenancyService],
-    }).compile();
+    expect(() => service.requireGymId()).toThrow(AppError);
 
-    service = module.get<TenancyService>(TenancyService);
-  });
+    service.run({ correlationId: 'c1', gymId: 'gym-a', userId: 'u1' }, () => {
+      expect(service.requireGymId()).toBe('gym-a');
+      expect(service.requireUserId()).toBe('u1');
+    });
 
-  it('should be defined', () => {
-    expect(service).toBeDefined();
+    expect(service.getGymId()).toBeUndefined();
   });
 });
