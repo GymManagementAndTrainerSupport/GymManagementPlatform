@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:17
-    pull_policy: never
+    pull_policy: if_not_present
     container_name: gym_postgres
     restart: always
     environment:
@@ -20,7 +20,7 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-management
-    pull_policy: never
+    pull_policy: if_not_present
     container_name: gym_rabbitmq
     restart: always
     environment:
@@ -34,13 +34,40 @@ services:
 
   redis:
     image: redis:7-alpine
-    pull_policy: never
+    pull_policy: if_not_present
     container_name: gym_redis
     restart: always
     ports:
       - '6379:6379'
     volumes:
       - gym_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gym_api
+    restart: always
+    ports:
+      - '3001:3001'
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      LOG_LEVEL: debug
+      DATABASE_URL: postgresql://gym_app_user:gym_secure_pass@postgres:5432/gym_db
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CORS_ORIGIN: http://localhost:3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
 volumes:
   gym_postgres_data:

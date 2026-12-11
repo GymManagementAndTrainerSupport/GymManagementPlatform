@@ -65,6 +65,12 @@
       "@app/messaging/*": [
         "./src/modules/messaging/*"
       ],
+      "@app/redis": [
+        "./src/modules/redis/index.ts"
+      ],
+      "@app/redis/*": [
+        "./src/modules/redis/*"
+      ],
       "@app/tenancy": [
         "./src/modules/tenancy/index.ts"
       ],

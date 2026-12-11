@@ -1,36 +1,68 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { BullModule } from '@nestjs/bullmq';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { IdentityModule } from './modules/identity/identity.module.js';
-import { TenantModule } from './modules/tenant/tenant.module.js';
-import { MembershipModule } from './modules/membership/membership.module.js';
-import { AuthModule } from './modules/auth/auth.module.js';
-import { CommonModule } from './modules/common/common.module.js';
-import { ConfigModule } from './modules/config/config.module.js';
-import { ContractsModule } from './modules/contracts/contracts.module.js';
-import { DatabaseModule } from './modules/database/database.module.js';
-import { LoggingModule } from './modules/logging/logging.module.js';
-import { MessagingModule } from './modules/messaging/messaging.module.js';
-import { TenancyModule } from './modules/tenancy/tenancy.module.js';
-import { ValidationModule } from './modules/validation/validation.module.js';
+import { ConfigModule, ConfigService } from '@app/config';
+import { CommonModule, ProblemDetailsFilter } from '@app/common';
+import { LoggingModule } from '@app/logging';
+import { ValidationModule } from '@app/validation';
+import { DatabaseModule } from '@app/database';
+import { TenancyModule, TenantContextMiddleware } from '@app/tenancy';
+import { AuthModule, JwtAuthGuard, RolesGuard } from '@app/auth';
+import { RedisModule } from '@app/redis';
+import { ContractsModule } from '@app/contracts';
+import { MessagingModule } from '@app/messaging';
+import { AccountModule } from './modules/account/index.js';
+import { GymModule } from './modules/gym/index.js';
+import { MembershipModule } from './modules/membership/index.js';
 
 @Module({
   imports: [
-    CommonModule,
     ConfigModule,
+    TenancyModule,
     LoggingModule,
+    RedisModule,
+    BullModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        connection: {
+          host: config.get('REDIS_HOST'),
+          port: config.get('REDIS_PORT'),
+          password: config.get('REDIS_PASSWORD'),
+          lazyConnect: true,
+        },
+      }),
+    }),
     ValidationModule,
     DatabaseModule,
-    TenancyModule,
+    CommonModule,
     AuthModule,
     ContractsModule,
     MessagingModule,
-    IdentityModule,
-    TenantModule,
+    AccountModule,
+    GymModule,
     MembershipModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_FILTER,
+      useClass: ProblemDetailsFilter,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
+    },
+  ],
 })
-export class AppModule {}
-
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(TenantContextMiddleware).forRoutes('*');
+  }
+}
