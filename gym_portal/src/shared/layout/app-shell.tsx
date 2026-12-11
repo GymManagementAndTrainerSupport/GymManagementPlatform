@@ -8,16 +8,19 @@ export function AppShell({
   title,
   basePath,
   nav,
+  footer,
   children,
 }: {
   title: string;
   basePath: string;
   nav: NavItem[];
+  /** Under the menu, e.g. the sign-out button. */
+  footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex flex-1">
-      <aside className="w-56 shrink-0 border-r border-zinc-200 p-4 dark:border-zinc-800">
+      <aside className="flex w-56 shrink-0 flex-col border-r border-zinc-200 p-4 dark:border-zinc-800">
         <p className="mb-4 font-semibold">{title}</p>
         <nav className="flex flex-col gap-1 text-sm">
           {nav.map((item) => (
@@ -30,6 +33,7 @@ export function AppShell({
             </Link>
           ))}
         </nav>
+        {footer && <div className="mt-auto pt-4">{footer}</div>}
       </aside>
       <main className="flex-1">{children}</main>
     </div>

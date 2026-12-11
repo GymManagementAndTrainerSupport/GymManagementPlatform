@@ -2,5 +2,1274 @@
   "app": {
     "name": "Gym Management & Trainer Support Platform",
     "tagline": "Manage your gym, trainers and members in one place."
+  },
+  "public": {
+    "skipToContent": "Skip to main content",
+    "nav": {
+      "mainLabel": "Main",
+      "brandHomeLabel": "home page",
+      "home": "Home",
+      "gyms": "Explore Gyms",
+      "trainers": "Trainers",
+      "pricing": "Pricing",
+      "login": "Sign in",
+      "registerGym": "Register Your Gym",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "mobileMenuLabel": "Mobile"
+    },
+    "footer": {
+      "label": "Footer",
+      "description": "One platform for finding a gym and running one.",
+      "explore": "Explore",
+      "forBusinesses": "For Businesses",
+      "account": "Account",
+      "platformPricing": "Platform Pricing",
+      "rights": "All rights reserved.",
+      "backToTop": "Back to top"
+    },
+    "home": {
+      "meta": {
+        "title": "Discover Gyms, Connect with Trainers & Manage Your Gym",
+        "description": "One connected fitness platform: explore and compare gyms, connect with trainers, and give gym businesses the tools to manage members, memberships, and branches."
+      },
+      "hero": {
+        "titleLead": "Train Better,",
+        "titleAccent": "Together.",
+        "description": "Find a gym, train with your coach, and track your progress, all in one place.",
+        "primaryCta": "Explore Gyms",
+        "secondaryCta": "Register Your Gym",
+        "statement": "One platform connecting gyms, trainers, and members.",
+        "imageAlt": "A trainer guiding a member through a push-up in a gym",
+        "highlightsLabel": "What the platform connects",
+        "highlights": [
+          {
+            "title": "Gym Discovery",
+            "text": "Compare gyms by location and services"
+          },
+          {
+            "title": "Trainer Connections",
+            "text": "Work with trainers at your gym"
+          },
+          {
+            "title": "Workout Tracking",
+            "text": "Log sessions and follow your plan"
+          },
+          {
+            "title": "Memberships",
+            "text": "Plans, payments and renewals"
+          }
+        ]
+      },
+      "imageStrip": {
+        "eyebrow": "Train your way",
+        "title": "Browse by Training Style.",
+        "action": "Find gyms",
+        "pause": "Pause moving images",
+        "styles": ["Strength Training", "Weightlifting", "Functional Training", "Bodybuilding"]
+      },
+      "intro": {
+        "eyebrow": "The platform",
+        "title": "One Platform for the Whole Gym.",
+        "description": "Tools for gym owners, trainers and members, all working together.",
+        "audiences": {
+          "owners": {
+            "label": "Business",
+            "title": "For Gym Owners",
+            "description": "Run daily operations and see how the business is doing.",
+            "points": [
+              "Manage gym operations",
+              "Monitor business performance",
+              "Manage subscriptions and branches",
+              "Access business insights"
+            ],
+            "action": "Register your gym",
+            "imageAlt": "Modern gym floor with dumbbell racks and benches"
+          },
+          "trainers": {
+            "label": "Coaching",
+            "title": "For Trainers",
+            "description": "Coach assigned members with plans, sessions, and records in one place.",
+            "points": [
+              "Manage assigned members",
+              "Create workout and diet plans",
+              "Schedule training sessions",
+              "Track member progress"
+            ],
+            "action": "Sign in to the trainer portal",
+            "imageAlt": "Instructor-led group class training with resistance bands"
+          },
+          "members": {
+            "label": "Training",
+            "title": "For Members",
+            "description": "Keep your membership, plans, and progress within reach.",
+            "points": [
+              "Access memberships and payments",
+              "View workout and diet plans",
+              "Track personal progress",
+              "Connect with trainers"
+            ],
+            "action": "Explore gyms",
+            "imageAlt": "Member training with a dumbbell in a gym"
+          }
+        },
+        "carousel": {
+          "label": "Who the platform is for",
+          "slide": "Card {n} of {total}",
+          "goTo": "Show card {n} of {total}",
+          "pause": "Pause slideshow",
+          "play": "Play slideshow"
+        }
+      },
+      "discovery": {
+        "eyebrow": "Gym discovery",
+        "title": "Find the Right Gym for You.",
+        "description": "Search by name, service or city, then compare facilities and membership prices.",
+        "search": {
+          "formLabel": "Search gyms",
+          "queryLabel": "Gym name or service",
+          "queryPlaceholder": "e.g. yoga, strength",
+          "locationLabel": "City or area",
+          "locationPlaceholder": "Any city",
+          "submit": "Explore Gyms"
+        },
+        "card": {
+          "services": "Services",
+          "facilities": "Facilities",
+          "startingFrom": "From",
+          "viewDetails": "View Details",
+          "noImage": "No photo yet"
+        },
+        "periods": {
+          "day": "/ day",
+          "week": "/ week",
+          "month": "/ month",
+          "quarter": "/ quarter",
+          "year": "/ year"
+        },
+        "browseAll": "Browse all gyms",
+        "deck": {
+          "label": "Featured gyms",
+          "slide": "Gym {n} of {total}",
+          "previous": "Previous gym",
+          "next": "Next gym",
+          "pause": "Pause slideshow",
+          "play": "Play slideshow"
+        },
+        "empty": {
+          "title": "Gym listings are on their way",
+          "description": "Registered gyms will appear here once they publish their public profiles."
+        }
+      },
+      "howItWorks": {
+        "eyebrow": "How it works",
+        "title": "Getting Started Is Simple.",
+        "stepLabel": "Step",
+        "steps": [
+          {
+            "title": "Discover",
+            "description": "Browse gyms near you and compare what each one offers."
+          },
+          {
+            "title": "Connect",
+            "description": "Pick a gym, send a join inquiry and meet its trainers."
+          },
+          {
+            "title": "Progress",
+            "description": "Follow your plans, train with your coach and track your results."
+          }
+        ],
+        "cta": "Find Your Gym",
+        "imageAlt": "Athlete with headphones standing by a dumbbell rack in a dimly lit gym"
+      },
+      "features": {
+        "eyebrow": "Platform features",
+        "title": "Everything Your Gym Runs On.",
+        "note": "Feature availability depends on each gym’s platform package.",
+        "items": {
+          "branches": {
+            "title": "Gym and Branch Management",
+            "description": "Run every branch of your gym from one account."
+          },
+          "memberships": {
+            "title": "Membership Management",
+            "description": "Register members, sell memberships and handle renewals."
+          },
+          "attendance": {
+            "title": "QR Code Attendance",
+            "description": "Members check in with a rotating QR code tied to their membership."
+          },
+          "trainers": {
+            "title": "Trainer Management",
+            "description": "Assign trainers to members and manage their availability."
+          },
+          "plans": {
+            "title": "Workout and Diet Plans",
+            "description": "Trainers build the plans; members always see their active one."
+          },
+          "progress": {
+            "title": "Fitness Progress Tracking",
+            "description": "Log workouts and measurements and watch progress over time."
+          },
+          "appointments": {
+            "title": "Appointments and Messaging",
+            "description": "Book sessions and keep trainers and members in touch."
+          },
+          "ai": {
+            "title": "AI-Powered Assistance",
+            "description": "Smart help for owners, trainers and members, on packages that include it."
+          }
+        }
+      },
+      "owners": {
+        "eyebrow": "For gym owners",
+        "title": "Run Your Gym Smarter.",
+        "description": "Branches, members, payments and staff, managed from one place.",
+        "points": [
+          "Multiple branches",
+          "Memberships and payments",
+          "Trainers and staff",
+          "Attendance tracking",
+          "Business reports",
+          "AI insights on supported packages"
+        ],
+        "primaryCta": "Register Your Gym",
+        "secondaryCta": "View Platform Packages",
+        "imageAlt": "Modern gym floor with cardio machines and strength equipment"
+      },
+      "trainerMember": {
+        "eyebrow": "Trainers & members",
+        "title": "Better Connections. Better Training.",
+        "description": "Trainers and members share the same plans, schedules and progress records.",
+        "tabsLabel": "Show tools for",
+        "portalNote": "Trainer and member tools open after signing in to a gym on the platform.",
+        "loginCta": "Sign in to your portal",
+        "trainers": {
+          "title": "For Trainers",
+          "lead": "Coach every member from one place.",
+          "imageAlt": "Trainer leading a group workout outdoors",
+          "points": [
+            "Manage assigned members",
+            "Build workout and diet plans",
+            "Schedule appointments",
+            "Record progress and follow-ups",
+            "Message your members",
+            "AI drafts and insights on supported packages"
+          ]
+        },
+        "members": {
+          "title": "For Members",
+          "lead": "Your plan, progress and trainer in one place.",
+          "imageAlt": "Woman doing crunches on a mat by a bright window",
+          "points": [
+            "See your active plans",
+            "Log completed workouts",
+            "Track body measurements",
+            "Follow your progress",
+            "Book appointments",
+            "Message your trainer"
+          ]
+        }
+      },
+      "pricingCta": {
+        "eyebrow": "Platform pricing",
+        "title": "Find the Right Package for Your Gym.",
+        "description": "Compare packages by branches, members, trainers and AI features.",
+        "cta": "View Pricing"
+      },
+      "finalCta": {
+        "eyebrow": "Get started",
+        "titleLead": "Ready When",
+        "titleAccent": "You Are.",
+        "description": "Members find their gym. Owners run theirs. Same platform.",
+        "members": {
+          "label": "For members",
+          "title": "Find a Gym",
+          "text": "Compare gyms, services and membership prices near you."
+        },
+        "owners": {
+          "label": "For gym owners",
+          "title": "Register Your Gym",
+          "text": "Bring your branches, staff and members onto one platform."
+        }
+      }
+    },
+    "gyms": {
+      "meta": {
+        "title": "Explore Gyms",
+        "description": "Find gyms on the platform by name, city, distance, equipment, services and membership price, and see them on a map."
+      },
+      "hero": {
+        "eyebrow": "Explore gyms",
+        "title": "Find the Right Gym for Your Fitness Journey.",
+        "description": "Explore gyms around you, compare their facilities and membership prices, and find the one that fits your goals."
+      },
+      "search": {
+        "label": "Search gyms",
+        "name": "Gym name",
+        "namePlaceholder": "Search gyms by name...",
+        "clear": "Clear search",
+        "city": "City",
+        "anyCity": "All cities",
+        "submit": "Search"
+      },
+      "toolbar": {
+        "label": "Filter and sort",
+        "filters": "Filters",
+        "nearMe": "Near me",
+        "locating": "Locating…",
+        "openNow": "Open now",
+        "allBranchPlans": "All-branch plans"
+      },
+      "sort": {
+        "label": "Sort by",
+        "distance": "Distance",
+        "distanceOff": "Distance (needs location)",
+        "price": "Price, lowest first",
+        "name": "Name, A–Z"
+      },
+      "filters": {
+        "title": "Filters",
+        "close": "Close filters",
+        "location": "Location",
+        "city": "City",
+        "anyCity": "All cities",
+        "area": "Area",
+        "anyArea": "All areas",
+        "chooseCity": "Choose a city first",
+        "distance": "Distance",
+        "anyDistance": "Any distance",
+        "withinKm": "Within {km} km",
+        "distanceHint": "Uses your location. Branches without a published map position are left out.",
+        "useLocation": "Use my location",
+        "price": "Membership price",
+        "period": "Price period",
+        "min": "Minimum",
+        "max": "Maximum",
+        "priceHint": "Gym membership prices in {currency}, per {period}. Monthly and yearly plans are never mixed.",
+        "priceError": "The minimum is higher than the maximum.",
+        "equipment": "Equipment",
+        "muscleGroups": "Muscle groups",
+        "muscleHint": "Based on the equipment each branch has.",
+        "services": "Services",
+        "availability": "Availability",
+        "openNow": "Open now",
+        "openNowHint": "Uses each branch's published opening hours.",
+        "allBranchPlans": "Plans valid at all branches",
+        "allBranchPlansHint": "Only membership plans you can use at every branch of the gym.",
+        "clearAll": "Clear all",
+        "showResults": "Show results",
+        "optionsError": "Filter options couldn't be loaded.",
+        "retry": "Try again"
+      },
+      "periods": {
+        "day": "day",
+        "week": "week",
+        "month": "month",
+        "quarter": "quarter",
+        "year": "year"
+      },
+      "periodTabs": {
+        "month": "Monthly",
+        "year": "Yearly"
+      },
+      "chips": {
+        "label": "Active filters",
+        "remove": "Remove filter: {name}",
+        "clearAll": "Clear all",
+        "withinKm": "Within {km} km",
+        "priceRange": "{min}–{max} / {period}",
+        "priceFrom": "From {min} / {period}",
+        "priceUpTo": "Up to {max} / {period}"
+      },
+      "results": {
+        "title": "Gym results",
+        "countOne": "1 gym",
+        "countMany": "{count} gyms",
+        "inPlace": "in {place}",
+        "nearYou": "near you",
+        "filtersOne": "1 filter active",
+        "filtersMany": "{count} filters active",
+        "updating": "Updating results…",
+        "range": "Showing {from}–{to} of {total}"
+      },
+      "view": {
+        "label": "Show results as",
+        "list": "List",
+        "map": "Map"
+      },
+      "location": {
+        "why": "Share your location to see the nearest gyms and sort by distance. It is only used for this search and never saved.",
+        "denied": "Location access is blocked. Allow it in your browser settings and try again, or choose a city instead.",
+        "unavailable": "Your location isn't available right now. Try again, or choose a city instead.",
+        "needed": "Sorting and filtering by distance need your location.",
+        "share": "Use my location",
+        "retry": "Try again",
+        "using": "Using your location",
+        "stop": "Stop using my location"
+      },
+      "card": {
+        "viewGym": "View gym",
+        "noPhoto": "No photo yet",
+        "branchesOne": "1 branch",
+        "branchesMany": "{count} branches",
+        "matching": "{count} of {total} branches match",
+        "from": "From",
+        "noPlan": "No {period} plan published",
+        "openNow": "Open now",
+        "closedNow": "Closed now",
+        "hoursUnknown": "Hours not published",
+        "kmAway": "{km} km away",
+        "atBranch": "At {branch}",
+        "equipment": "Equipment",
+        "services": "Services",
+        "more": "+{count} more",
+        "compare": "Compare",
+        "compareFull": "You can compare up to 3 gyms",
+        "marker": "Map marker {number}",
+        "noLocation": "No map location published"
+      },
+      "map": {
+        "label": "Map of gym locations",
+        "loading": "Loading map…",
+        "missingOne": "1 gym on this page has no published map location.",
+        "missingMany": "{count} gyms on this page have no published map location.",
+        "none": "None of these gyms has published a map location yet.",
+        "you": "Your location",
+        "viewGym": "View gym",
+        "error": "The map couldn't load. The list still shows every result."
+      },
+      "pagination": {
+        "label": "Result pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page}"
+      },
+      "empty": {
+        "title": "No gyms found matching your search.",
+        "description": "Try changing your filters or searching in another location.",
+        "clear": "Clear filters"
+      },
+      "error": {
+        "title": "Gyms couldn't be loaded.",
+        "description": "Something went wrong on our side. Please try again in a moment.",
+        "retry": "Try again"
+      },
+      "compare": {
+        "selected": "{count} of 3 selected",
+        "open": "Compare",
+        "clear": "Clear",
+        "remove": "Remove {name} from comparison",
+        "title": "Compare gyms",
+        "close": "Close comparison",
+        "needTwo": "Select one more gym to compare",
+        "notPublished": "Not published",
+        "locationOff": "Turn on location to see distance",
+        "allBranches": "Valid at all branches",
+        "someBranches": "Selected branches only",
+        "closed": "Closed",
+        "shownBranch": "Branch shown: {name}",
+        "rows": {
+          "distance": "Distance",
+          "hours": "Opening hours",
+          "equipment": "Equipment",
+          "services": "Services",
+          "plans": "Membership plans",
+          "price": "Lowest {period} price"
+        },
+        "days": {
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri",
+          "sat": "Sat",
+          "sun": "Sun"
+        }
+      },
+      "ownerCta": {
+        "eyebrow": "For gym owners",
+        "title": "Own a Gym? Get Discovered.",
+        "description": "Bring your gym to a platform where people can discover your facilities and explore your membership options.",
+        "cta": "Register Your Gym"
+      }
+    },
+    "trainers": {
+      "meta": {
+        "title": "Explore Trainers",
+        "description": "Find trainers from gyms across the platform by name, specialty, city and gym, and see where they train."
+      },
+      "hero": {
+        "eyebrow": "Explore trainers",
+        "title": "Find Your Trainer.",
+        "description": "Discover trainers from gyms across the platform and see where each one trains."
+      },
+      "search": {
+        "label": "Search trainers",
+        "name": "Trainer name",
+        "placeholder": "Search trainers by name...",
+        "clear": "Clear search",
+        "submit": "Search"
+      },
+      "filters": {
+        "label": "Filter trainers",
+        "specialty": "Specialty",
+        "anySpecialty": "All specialties",
+        "city": "City",
+        "anyCity": "All cities",
+        "gym": "Gym",
+        "clear": "Clear filters",
+        "unavailable": "Filter options couldn't be loaded.",
+        "retry": "Try again",
+        "gymPlaceholder": "Type a gym name",
+        "noGymMatch": "No gyms match “{q}”",
+        "clearGym": "Clear gym"
+      },
+      "chips": {
+        "label": "Active filters",
+        "remove": "Remove filter: {name}"
+      },
+      "results": {
+        "title": "Trainer results",
+        "countOne": "1 trainer",
+        "countMany": "{count} trainers",
+        "filtersOne": "1 filter active",
+        "filtersMany": "{count} filters active",
+        "updating": "Updating results…",
+        "range": "Showing {from}–{to} of {total}"
+      },
+      "card": {
+        "viewProfile": "View profile",
+        "experienceOne": "1 year of experience",
+        "experienceMany": "{count} years of experience",
+        "languages": "Languages",
+        "certifications": "Certifications",
+        "specialties": "Specialties",
+        "trainsAt": "Trains at",
+        "moreGymsOne": "+1 more gym",
+        "moreGymsMany": "+{count} more gyms",
+        "more": "+{count} more"
+      },
+      "pagination": {
+        "label": "Result pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page}"
+      },
+      "empty": {
+        "title": "No trainers found.",
+        "description": "Try another name, specialty, city or gym.",
+        "clear": "Clear filters"
+      },
+      "error": {
+        "title": "Trainers couldn't be loaded.",
+        "description": "Something went wrong on our side. Please try again in a moment.",
+        "retry": "Try again"
+      }
+    },
+    "trainerProfile": {
+      "meta": {
+        "title": "{name}, trainer at {gym}",
+        "description": "{name}: trainer at {gym}. {specialties}",
+        "notFound": "Trainer not found"
+      },
+      "back": "All trainers",
+      "eyebrow": "Trainer",
+      "about": "About",
+      "certifications": "Certifications",
+      "facts": "Profile details",
+      "experience": "Experience",
+      "experienceOne": "1 year",
+      "experienceMany": "{count} years",
+      "languages": "Languages",
+      "specialties": "Specialties",
+      "trainsAt": "Where {name} trains",
+      "visitGym": "Visit gym website",
+      "contactNote": "Trainers' personal contact details are not published. To train with {name}, contact the gym through its website.",
+      "notFound": {
+        "title": "This trainer profile isn't available",
+        "description": "The profile may have been hidden, or the link may be wrong.",
+        "back": "Browse trainers"
+      }
+    },
+    "pricing": {
+      "meta": {
+        "title": "Pricing",
+        "description": "Platform packages for gym businesses: prices, branch, member and trainer limits, and included AI features."
+      },
+      "hero": {
+        "eyebrow": "Platform pricing",
+        "title": "Simple, Transparent Pricing for Your Gym.",
+        "description": "Subscription packages for gyms of different sizes. Compare limits and features, then register your gym with the package that fits."
+      },
+      "note": "These are platform subscriptions for gym businesses. Each gym sets its own membership prices for its members.",
+      "filter": {
+        "label": "How many branches does your gym have?",
+        "decrease": "Fewer branches",
+        "increase": "More branches",
+        "any": "Any number of branches",
+        "clear": "Show all packages",
+        "showingAll": "Showing all packages",
+        "showingOne": "Showing packages that support 1 branch",
+        "showingMany": "Showing packages that support {count} branches"
+      },
+      "card": {
+        "branches": "Branches",
+        "members": "Members",
+        "trainers": "Trainers",
+        "unlimited": "Unlimited",
+        "aiTitle": "AI capabilities",
+        "noAi": "No AI capabilities included",
+        "aiRequests": "{count} AI requests per month",
+        "aiRequestsUnlimited": "Unlimited AI requests per month",
+        "features": "Also included",
+        "featured": "Recommended",
+        "cta": "Choose package"
+      },
+      "periods": {
+        "month": "/ month",
+        "quarter": "/ quarter",
+        "year": "/ year"
+      },
+      "listLabel": "Platform packages",
+      "compare": {
+        "title": "Compare packages",
+        "caption": "Package comparison",
+        "feature": "Feature",
+        "price": "Price",
+        "branches": "Branches",
+        "members": "Members",
+        "trainers": "Trainers",
+        "aiRequests": "AI requests per month",
+        "included": "Included",
+        "notIncluded": "Not included",
+        "notSpecified": "Not specified",
+        "unlimited": "Unlimited",
+        "aiSection": "AI capabilities",
+        "otherSection": "Features"
+      },
+      "empty": {
+        "title": "No packages available right now",
+        "description": "Platform packages for gym businesses will appear here once they are published."
+      },
+      "noMatch": {
+        "title": "No package supports {count} branches",
+        "description": "Try a smaller number of branches to see the packages that fit.",
+        "clear": "Show all packages"
+      },
+      "error": {
+        "title": "Packages couldn't be loaded.",
+        "description": "Something went wrong on our side. Please try again in a moment.",
+        "retry": "Try again"
+      }
+    },
+    "registerGym": {
+      "meta": {
+        "title": "Register Your Gym",
+        "description": "Register your gym on the platform: gym details, owner account, platform package and branches."
+      },
+      "hero": {
+        "eyebrow": "For gym owners",
+        "title": "Register Your Gym.",
+        "description": "Five short steps: your gym, your owner account, a platform package and your branches. Every registration is reviewed by an administrator before the gym becomes active."
+      },
+      "steps": {
+        "label": "Registration steps",
+        "progress": "Step {n} of {total}",
+        "gym": "Gym information",
+        "owner": "Owner account",
+        "package": "Platform package",
+        "branches": "Branches",
+        "review": "Review & submit",
+        "completed": "completed",
+        "current": "current step"
+      },
+      "actions": {
+        "back": "Back",
+        "continue": "Continue",
+        "submit": "Submit Registration",
+        "submitting": "Submitting…",
+        "fixErrors": "Please fix the highlighted fields to continue."
+      },
+      "optional": "optional",
+      "gym": {
+        "title": "Gym information",
+        "intro": "How your gym is identified on the platform.",
+        "name": "Gym name",
+        "code": "Gym code",
+        "codeHint": "Three letters, unique across the platform. We suggest one from the gym name; you can change it.",
+        "checking": "Checking availability…",
+        "available": "{code} is available.",
+        "taken": "{code} is already in use. Choose another code.",
+        "unknown": "Availability couldn't be checked right now. It will be checked when you submit.",
+        "useSuggestion": "Use suggested code {code}",
+        "contactEmail": "Gym contact email",
+        "contactPhone": "Gym contact phone"
+      },
+      "owner": {
+        "title": "Owner account",
+        "intro": "Your sign-in as the gym's Owner. You handle the subscription and add Managers later.",
+        "fullName": "Full name",
+        "email": "Email address",
+        "phone": "Phone number",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "passwordHint": "At least 8 characters, with letters and numbers.",
+        "show": "Show password",
+        "hide": "Hide password"
+      },
+      "package": {
+        "title": "Platform package",
+        "intro": "What your gym pays the platform to use the system. This is not a membership plan: your gym sets its own membership prices later.",
+        "filterLabel": "How many branches will you register?",
+        "required": "Choose a package to continue.",
+        "hidden": "Your selected package, {package}, is hidden by the branch filter. It supports up to {max} branches.",
+        "compare": "Compare packages in detail",
+        "loadError": {
+          "title": "Packages couldn't be loaded.",
+          "description": "Registration needs a platform package. Please try again in a moment.",
+          "retry": "Try again"
+        },
+        "empty": {
+          "title": "No packages available",
+          "description": "Registration can't continue until a platform package is published. Please try again later."
+        }
+      },
+      "branches": {
+        "title": "Branches",
+        "intro": "Register at least one branch. Opening hours, equipment and membership plans are set up later by your Manager.",
+        "countLimited": "{count} of {max} branches allowed by {package}",
+        "countUnlimited": "{count} branches · {package} has no branch limit",
+        "noPackage": "Choose a package to see how many branches it allows.",
+        "add": "Add another branch",
+        "atLimit": "{package} allows up to {max} branches. Choose another package to add more.",
+        "overLimit": "You have {count} branches, but {package} allows {max}. Remove a branch or choose a package with more branches.",
+        "changePackage": "Choose another package",
+        "edit": "Edit",
+        "remove": "Remove",
+        "save": "Save branch",
+        "cancel": "Cancel",
+        "branchN": "Branch {n}",
+        "name": "Branch name",
+        "city": "City",
+        "area": "Area / sub-city",
+        "phone": "Branch phone",
+        "finishEditing": "Save or cancel the branch you are editing first."
+      },
+      "review": {
+        "title": "Review & submit",
+        "intro": "Check everything before you submit. You can go back to any step without losing what you entered.",
+        "edit": "Edit",
+        "notProvided": "Not provided",
+        "next": {
+          "title": "What happens next",
+          "approval": "An administrator reviews your registration.",
+          "payment": "After approval, you pay for the platform package through Chapa. The subscription starts once the payment is confirmed.",
+          "setup": "Then you or your Manager complete the gym profile, branches, membership plans and staff. Your gym appears in the gym directory after that."
+        }
+      },
+      "errors": {
+        "gymName": "Enter the gym name (at least 2 characters).",
+        "gymCode": "Enter three letters (A–Z).",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a phone number with 10 to 12 digits.",
+        "fullName": "Enter your full name.",
+        "password": "Use at least 8 characters with letters and numbers.",
+        "confirmPassword": "The passwords don't match.",
+        "branchName": "Enter the branch name.",
+        "city": "Enter the city.",
+        "codeTaken": "This gym code is already in use. Choose another.",
+        "emailTaken": "An account with this email already exists.",
+        "phoneTaken": "An account with this phone number already exists.",
+        "branchLimit": "The selected package doesn't allow this many branches.",
+        "packageUnavailable": "The selected package is no longer available. Choose another package.",
+        "validation": "Some details were not accepted. Please check the highlighted fields.",
+        "network": "We couldn't reach the server. Check your connection and try again; your details are kept.",
+        "unknown": "Registration couldn't be completed. Please try again; your details are kept."
+      },
+      "success": {
+        "title": "Registration submitted",
+        "body": "{gym} ({code}) is registered and waiting for review. It is not active or listed in the gym directory yet.",
+        "status": "Status",
+        "statuses": {
+          "pending_approval": "Waiting for administrator approval",
+          "approved_awaiting_payment": "Approved, waiting for payment"
+        },
+        "reference": "Reference",
+        "signIn": "Go to sign in",
+        "home": "Back to home"
+      },
+      "modal": {
+        "close": "Close registration",
+        "leaveTitle": "Leave the registration?",
+        "leaveBody": "What you have entered so far will be lost.",
+        "keep": "Keep editing",
+        "leave": "Leave"
+      }
+    }
+  },
+  "gymSite": {
+    "nav": {
+      "label": "Main",
+      "home": "Home",
+      "about": "About",
+      "branches": "Branches",
+      "membership": "Membership",
+      "trainers": "Trainers",
+      "gallery": "Gallery",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "join": "Join this gym",
+      "menu": "Menu",
+      "closeMenu": "Close menu",
+      "skip": "Skip to content",
+      "breadcrumb": "Breadcrumb"
+    },
+    "meta": {
+      "homeSuffix": "Gym and fitness training",
+      "pageTitle": "{page} | {gym}",
+      "description": "{gym}: branches, opening hours, membership plans and how to join.",
+      "preview": "Template preview"
+    },
+    "home": {
+      "explore": "Explore the gym",
+      "seeAll": "See all",
+      "join": "Join this gym",
+      "plans": "See membership plans",
+      "branchesOne": "1 branch",
+      "branchesMany": "{count} branches",
+      "plansFrom": "Plans from {price}",
+      "locations": "Locations",
+      "firstVisit": "Plan your first visit"
+    },
+    "sections": {
+      "about": "About us",
+      "story": "Our story",
+      "services": "Services",
+      "facilities": "Facilities and equipment",
+      "membership": "Membership plans",
+      "branches": "Branches",
+      "trainers": "Trainers",
+      "gallery": "Gallery",
+      "hours": "Opening hours",
+      "faq": "Frequently asked questions",
+      "policies": "Policies",
+      "contact": "Contact",
+      "join": "Questions before joining?"
+    },
+    "hours": {
+      "closed": "Closed",
+      "allDay": "Open 24 hours",
+      "notPublished": "Opening hours not published.",
+      "openNow": "Open now",
+      "closedNow": "Closed now",
+      "days": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    },
+    "branch": {
+      "view": "View branch",
+      "back": "All branches",
+      "equipment": "Equipment",
+      "services": "Services",
+      "plans": "Plans valid here",
+      "noEquipment": "Equipment not published.",
+      "noServices": "No services listed.",
+      "map": "Map showing {branch}",
+      "directions": "Get directions",
+      "noMap": "Map location not published.",
+      "address": "Address",
+      "phone": "Phone",
+      "location": "Location"
+    },
+    "plans": {
+      "plan": "Plan",
+      "price": "Price",
+      "allBranches": "Valid at all branches",
+      "someBranches": "Valid at: {branches}",
+      "includes": "Includes",
+      "none": "This gym hasn't published membership prices yet.",
+      "ask": "Join with this plan",
+      "periods": {
+        "day": "day",
+        "week": "week",
+        "month": "month",
+        "quarter": "quarter",
+        "year": "year"
+      }
+    },
+    "trainers": {
+      "specialties": "Specialties",
+      "trainsAt": "Trains at {branches}",
+      "none": "No trainer profiles published yet."
+    },
+    "gallery": {
+      "open": "Open photo {n} of {total}",
+      "close": "Close",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "{n} of {total}",
+      "none": "No photos published yet."
+    },
+    "faq": {
+      "none": "No questions published yet."
+    },
+    "contact": {
+      "intro": "Send your details and the team will get back to you.",
+      "email": "Email",
+      "phone": "Phone",
+      "reach": "Reach us"
+    },
+    "form": {
+      "title": "Join inquiry",
+      "fullName": "Full name",
+      "phone": "Phone number",
+      "email": "Email",
+      "optional": "optional",
+      "branch": "Branch",
+      "anyBranch": "No preference",
+      "message": "Message",
+      "messagePlaceholder": "What would you like to know?",
+      "submit": "Send inquiry",
+      "sending": "Sending…",
+      "successTitle": "Inquiry sent",
+      "success": "Thank you. {gym} will get back to you soon.",
+      "another": "Send another inquiry",
+      "error": "Your inquiry couldn't be sent. Please try again.",
+      "privacy": "Your details are sent only to {gym}.",
+      "errors": {
+        "fullName": "Enter your full name.",
+        "phone": "Enter a valid phone number.",
+        "email": "Enter a valid email address.",
+        "message": "Keep the message under 1,000 characters.",
+        "branch": "Choose a branch from the list."
+      }
+    },
+    "footer": {
+      "rights": "© {year} {gym}. All rights reserved.",
+      "poweredBy": "Website hosted by {platform}",
+      "signIn": "Member sign in"
+    },
+    "empty": {
+      "back": "Back to home"
+    },
+    "notFound": {
+      "title": "This gym website isn't available",
+      "description": "The address may be mistyped, or the gym's website isn't public right now.",
+      "explore": "Explore gyms on {platform}"
+    },
+    "templates": {
+      "title": "Website template",
+      "intro": "Each template shows the same gym information in its own design. Changing the template never changes the content.",
+      "preview": "Preview",
+      "select": "Use this template",
+      "current": "Current template",
+      "saving": "Saving…",
+      "saved": "Template saved.",
+      "failed": "The template couldn't be saved.",
+      "open": "Open website",
+      "previewLabel": "Preview of the {name} template",
+      "modern": {
+        "name": "Modern Fitness",
+        "description": "Bold and energetic: full-screen photography, strong type and dark sections."
+      },
+      "classic": {
+        "name": "Classic Fitness Club",
+        "description": "Clean and structured: clear sections, pricing tables and easy-to-find information."
+      },
+      "boutique": {
+        "name": "Minimal / Boutique",
+        "description": "Calm and editorial: generous whitespace, elegant type and photography."
+      }
+    },
+    "join": {
+      "title": "Join {gym}",
+      "close": "Close",
+      "steps": {
+        "label": "Registration progress",
+        "progress": "Step {n} of {total}",
+        "plan": "Membership",
+        "branch": "Branch",
+        "details": "Your details",
+        "review": "Review & pay",
+        "done": "Confirmation",
+        "completed": "completed",
+        "current": "current step"
+      },
+      "actions": {
+        "back": "Back",
+        "continue": "Continue",
+        "pay": "Continue to payment",
+        "paying": "Opening payment…",
+        "tryAgain": "Try again"
+      },
+      "loading": "Loading membership plans…",
+      "loadError": "Membership plans couldn't be loaded. Please try again.",
+      "unavailable": {
+        "title": "Online registration isn't available",
+        "noPlans": "{gym} hasn't published membership plans for online registration yet.",
+        "noBranches": "{gym} has no branch open for online registration right now.",
+        "contact": "Contact the gym"
+      },
+      "summary": {
+        "selected": "Selected",
+        "total": "Total"
+      },
+      "plan": {
+        "title": "Choose your membership",
+        "intro": "Membership plans sold by {gym}. Prices are set by the gym.",
+        "from": "from {price}",
+        "allBranches": "Valid at all branches",
+        "oneBranch": "Valid at one branch of your choice",
+        "availableAt": "Available at: {branches}",
+        "required": "Choose a membership plan to continue."
+      },
+      "branch": {
+        "title": "Choose your branch",
+        "introOne": "This plan is valid at one branch. Choose the branch you will use.",
+        "introHome": "This plan is valid at all branches. Choose your home branch.",
+        "introAll": "This plan is valid at every branch of {gym}, so there's no branch to choose.",
+        "required": "Choose a branch to continue."
+      },
+      "details": {
+        "title": "Your details",
+        "intro": "These create your member account with {gym}.",
+        "fullName": "Full name",
+        "email": "Email address",
+        "phone": "Phone number",
+        "gender": "Gender",
+        "genderPlaceholder": "Select",
+        "genders": {
+          "female": "Female",
+          "male": "Male"
+        },
+        "dateOfBirth": "Date of birth",
+        "password": "Password",
+        "passwordHint": "At least 8 characters, with letters and numbers.",
+        "confirmPassword": "Confirm password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "existingTitle": "Already have an account?",
+        "existingBody": "Joining with an existing account isn't available online yet. Use a different email address and phone number, or contact {gym}."
+      },
+      "review": {
+        "title": "Review and pay",
+        "intro": "Check your membership before paying. The total comes from {gym}.",
+        "membership": "Membership",
+        "duration": "Billed",
+        "coverage": "Valid at",
+        "branch": "Branch",
+        "member": "Member",
+        "total": "Total",
+        "loading": "Getting your total…",
+        "quoteError": "Your total couldn't be calculated. Please try again.",
+        "chapaNote": "You'll pay on Chapa. Your membership starts only after the payment is confirmed.",
+        "edit": "Edit"
+      },
+      "periods": {
+        "day": "Daily",
+        "week": "Weekly",
+        "month": "Monthly",
+        "quarter": "Quarterly",
+        "year": "Yearly"
+      },
+      "errors": {
+        "fullName": "Enter your full name.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a phone number with 10 to 12 digits.",
+        "gender": "Select your gender.",
+        "dateOfBirth": "Enter a valid date of birth.",
+        "password": "Use at least 8 characters with letters and numbers.",
+        "confirmPassword": "The passwords don't match.",
+        "accountExistsEmail": "An account with this email address already exists.",
+        "accountExistsPhone": "An account with this phone number already exists.",
+        "alreadyMember": "You already have an active membership with {gym}.",
+        "planUnavailable": "This plan is no longer available. Choose another plan.",
+        "branchUnavailable": "This branch is no longer available for this plan. Choose another branch.",
+        "quoteExpired": "Your total was updated. Check it before paying.",
+        "paymentUnavailable": "Payment couldn't be started. Please try again in a moment.",
+        "validation": "Some of your details need attention.",
+        "network": "Something went wrong. Please try again."
+      },
+      "leave": {
+        "title": "Leave the registration?",
+        "body": "What you've entered so far will be lost.",
+        "keep": "Keep going",
+        "leave": "Leave"
+      },
+      "payment": {
+        "checking": "Checking your payment…",
+        "pendingTitle": "Confirming your payment",
+        "pendingBody": "We're confirming your payment with Chapa. This usually takes a few seconds. Your membership starts once it's confirmed.",
+        "slowBody": "Confirmation is taking longer than usual. You can check again; checking never charges you.",
+        "checkAgain": "Check again",
+        "failedTitle": "Payment unsuccessful",
+        "failedBody": "The payment wasn't completed. Your registration is saved, so you can try paying again.",
+        "cancelledTitle": "Payment cancelled",
+        "cancelledBody": "You left the payment page before paying. Your registration is saved, so you can pay now.",
+        "expiredTitle": "This registration has expired",
+        "expiredBody": "Start again to choose your membership.",
+        "notFoundTitle": "Registration not found",
+        "notFoundBody": "This payment link doesn't belong to a registration with {gym}. Start again to join.",
+        "errorTitle": "We couldn't check your payment",
+        "errorBody": "Please check again in a moment.",
+        "payNow": "Pay now",
+        "startOver": "Start again"
+      },
+      "success": {
+        "title": "Welcome to {gym}",
+        "body": "Your payment is confirmed and your membership is active.",
+        "card": "Member card",
+        "memberCode": "Member code",
+        "status": "Status",
+        "active": "Active",
+        "validFrom": "Valid from",
+        "validUntil": "Valid until",
+        "plan": "Plan",
+        "coverage": "Valid at",
+        "allBranches": "All branches",
+        "showCode": "Show your member code at reception when you visit.",
+        "payment": "Payment",
+        "receipt": "Receipt",
+        "amount": "Amount paid",
+        "paidOn": "Paid on",
+        "print": "Print or save card",
+        "viewReceipt": "View receipt",
+        "done": "Done"
+      }
+    }
+  },
+  "auth": {
+    "meta": {
+      "login": "Sign in",
+      "continue": "Continue",
+      "forgot": "Forgot password",
+      "reset": "Reset password",
+      "changePassword": "Set your password"
+    },
+    "brand": {
+      "eyebrow": "Members, trainers and gym teams",
+      "title": "Welcome back",
+      "body": "Sign in to continue your fitness and gym management journey.",
+      "back": "Back to the website",
+      "backToGym": "Back to {gym}"
+    },
+    "fields": {
+      "identifier": "Email or phone number",
+      "identifierPlaceholder": "Enter your email or phone number",
+      "password": "Password",
+      "email": "Email address",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "temporaryPassword": "Temporary password",
+      "passwordHint": "At least 8 characters, with letters and numbers.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "login": {
+      "title": "Sign in",
+      "intro": "Use the email address or phone number on your account.",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "fromGym": "Signing in from the {gym} website.",
+      "newHere": "New here?",
+      "findGym": "Find a gym to join",
+      "registerGym": "Register your gym"
+    },
+    "errors": {
+      "identifierRequired": "Enter your email or phone number.",
+      "identifierFormat": "Enter a valid email address or phone number.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "The email/phone number or password is incorrect.",
+      "deactivated": "This account has been deactivated. Contact your gym if you think this is a mistake.",
+      "tooManyAttempts": "Too many sign-in attempts. Please wait a few minutes and try again.",
+      "tooManyAttemptsFor": "Too many sign-in attempts. Try again in {time}.",
+      "unavailable": "We couldn't sign you in right now. Please try again.",
+      "emailRequired": "Enter your email address.",
+      "emailFormat": "Enter a valid email address.",
+      "passwordRule": "Use at least 8 characters with letters and numbers.",
+      "confirmMismatch": "The passwords don't match.",
+      "wrongTemporaryPassword": "The temporary password is incorrect."
+    },
+    "time": {
+      "seconds": "{n} seconds",
+      "minute": "1 minute",
+      "minutes": "{n} minutes"
+    },
+    "reasons": {
+      "expired": "Your session has ended. Please sign in again.",
+      "signedOut": "You've signed out."
+    },
+    "continue": {
+      "title": "Continue as",
+      "intro": "Your account is linked to more than one gym or role. Choose how you want to continue.",
+      "fromGym": "From the website you came from",
+      "platform": "Platform",
+      "submit": "Continue",
+      "submitting": "Opening…",
+      "loading": "Loading your account…",
+      "noneTitle": "No active gym on this account",
+      "noneBody": "Your account isn't linked to an active gym. If you've just joined one, ask the gym to check your membership.",
+      "noPortalTitle": "This portal isn't available yet",
+      "noPortalBody": "The {role} portal isn't available yet. You can't continue in this role for now.",
+      "chooseAnother": "Choose another gym or role",
+      "unavailableRelationship": "That gym or role is no longer available. Choose another.",
+      "error": "Your account couldn't be loaded. Please try again.",
+      "retry": "Try again",
+      "roles": {
+        "PLATFORM_ADMIN": "Platform administrator",
+        "OWNER": "Owner",
+        "MANAGER": "Manager",
+        "RECEPTIONIST": "Receptionist",
+        "TRAINER": "Trainer",
+        "MEMBER": "Member"
+      }
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "intro": "Enter the email address associated with your account. If an account matches, we will send you a link to reset your password.",
+      "submit": "Send reset link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your inbox",
+      "sent": "If an account exists for that email address, you will receive a password reset link shortly. Please check your inbox.",
+      "another": "Use a different email address",
+      "rateLimited": "Too many requests. Please wait a few minutes and try again.",
+      "unavailable": "The link couldn't be sent right now. Please try again.",
+      "phoneOnly": "Joined with a phone number only? Ask your gym's reception to help you reset your password."
+    },
+    "reset": {
+      "title": "Create a new password",
+      "intro": "Choose a new password for your account. You'll sign in with it afterwards.",
+      "submit": "Reset password",
+      "submitting": "Saving…",
+      "doneTitle": "Password changed",
+      "done": "Your password has been changed. Sign in with your new password.",
+      "invalidTitle": "This link isn't valid",
+      "invalid": "This reset link is invalid. Request a new one.",
+      "expiredTitle": "This link has expired",
+      "expired": "Reset links work for a limited time. Request a new one.",
+      "usedTitle": "This link has already been used",
+      "used": "Each reset link works once. Request a new one if you still need to reset your password.",
+      "requestNew": "Request a new link",
+      "error": "Your password wasn't changed. Please try again.",
+      "checkErrorTitle": "We couldn't check this link",
+      "checkError": "Please try again in a moment. Your password hasn't been changed."
+    },
+    "changePassword": {
+      "title": "Set your password",
+      "intro": "You signed in with a temporary password. Choose your own password to continue.",
+      "submit": "Save and continue",
+      "submitting": "Saving…",
+      "error": "Your password wasn't changed. Please try again."
+    },
+    "backToLogin": "Back to sign in",
+    "signOut": "Sign out"
   }
 }

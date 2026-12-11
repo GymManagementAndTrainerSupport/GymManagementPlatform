@@ -1,5 +1,19 @@
-import { PagePlaceholder } from '@/shared/ui/page-placeholder';
+import { Suspense } from 'react';
+import {
+  TrainerProfileContent,
+  TrainerProfileSkeleton,
+  trainerProfileMetadata,
+  type TrainerProfileParams,
+} from '@/features/trainer-directory';
 
-export default function Page() {
-  return <PagePlaceholder title="Trainer profile" />;
+// Public trainer profile (FR-DIR-08). `id` is the trainer's public slug.
+export const generateMetadata = ({ params }: { params: TrainerProfileParams }) =>
+  trainerProfileMetadata(params);
+
+export default function TrainerProfilePage({ params }: { params: TrainerProfileParams }) {
+  return (
+    <Suspense fallback={<TrainerProfileSkeleton />}>
+      <TrainerProfileContent params={params} />
+    </Suspense>
+  );
 }
