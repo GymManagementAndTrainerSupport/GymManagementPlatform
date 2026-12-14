@@ -23,65 +23,35 @@
       "node"
     ],
     "paths": {
-      "@app/auth": [
-        "./src/modules/auth/index.ts"
+      "@app/domain": [
+        "./src/core/domain/index.ts"
       ],
-      "@app/auth/*": [
-        "./src/modules/auth/*"
+      "@app/domain/*": [
+        "./src/core/domain/*"
       ],
-      "@app/common": [
-        "./src/modules/common/index.ts"
+      "@app/application": [
+        "./src/core/application/index.ts"
       ],
-      "@app/common/*": [
-        "./src/modules/common/*"
-      ],
-      "@app/config": [
-        "./src/modules/config/index.ts"
-      ],
-      "@app/config/*": [
-        "./src/modules/config/*"
+      "@app/application/*": [
+        "./src/core/application/*"
       ],
       "@app/contracts": [
-        "./src/modules/contracts/index.ts"
+        "./src/core/contracts/index.ts"
       ],
       "@app/contracts/*": [
-        "./src/modules/contracts/*"
+        "./src/core/contracts/*"
       ],
-      "@app/database": [
-        "./src/modules/database/index.ts"
+      "@app/api": [
+        "./src/api/index.ts"
       ],
-      "@app/database/*": [
-        "./src/modules/database/*"
+      "@app/api/*": [
+        "./src/api/*"
       ],
-      "@app/logging": [
-        "./src/modules/logging/index.ts"
+      "@app/infrastructure": [
+        "./src/infrastructure/index.ts"
       ],
-      "@app/logging/*": [
-        "./src/modules/logging/*"
-      ],
-      "@app/messaging": [
-        "./src/modules/messaging/index.ts"
-      ],
-      "@app/messaging/*": [
-        "./src/modules/messaging/*"
-      ],
-      "@app/redis": [
-        "./src/modules/redis/index.ts"
-      ],
-      "@app/redis/*": [
-        "./src/modules/redis/*"
-      ],
-      "@app/tenancy": [
-        "./src/modules/tenancy/index.ts"
-      ],
-      "@app/tenancy/*": [
-        "./src/modules/tenancy/*"
-      ],
-      "@app/validation": [
-        "./src/modules/validation/index.ts"
-      ],
-      "@app/validation/*": [
-        "./src/modules/validation/*"
+      "@app/infrastructure/*": [
+        "./src/infrastructure/*"
       ]
     }
   },

@@ -1,7 +1,7 @@
 import { INestApplication, VersioningType } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { cleanupOpenApiDoc, ZodValidationPipe } from 'nestjs-zod';
-import { ConfigService } from '@app/config';
+import { ConfigService } from '@app/infrastructure';
 
 export function configureApp(app: INestApplication): void {
   const config = app.get(ConfigService);

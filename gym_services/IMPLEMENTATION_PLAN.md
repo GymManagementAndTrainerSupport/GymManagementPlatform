@@ -12,7 +12,7 @@ As **Person 3**, you own **8 backend modules** (Module 0 Shared Core + 7 domain 
 
 | Phase | Module | Target Folder | Current Folder | Priority Focus |
 | :--- | :--- | :--- | :--- | :--- |
-| **1** | **0. Shared Core** | `src/modules/{common,config,database,auth,tenancy,logging,validation,messaging,redis}` | Same (missing `redis`) | Foundation (`Must`) |
+| **1** | **0. Shared Core** | `src/core/{common,config,database,auth,tenancy,logging,validation,messaging,redis}` | Done | Foundation (`Must`) |
 | **2** | **1. Account & Access** | `src/modules/account` | `src/modules/identity` (rename) | `FR-ACC-01..16` (`Must`) |
 | **2** | **2. Gym & Branch** | `src/modules/gym` | `src/modules/tenant` (rename) | `FR-GYM-01..12` (`Must`) |
 | **3** | **3. Platform Subscription** | `src/modules/platform-subscription` | *To create* | `FR-PKG-01..10` (`Must`), `11` (`Should`) |
@@ -91,15 +91,17 @@ Centralize all HTTP/Swagger/error boilerplate so every module imports them inste
 
 #### 1.7 Clean Architecture Module Template & Alignment
 - Rename `src/modules/identity` → `src/modules/account` and `src/modules/tenant` → `src/modules/gym`, structured with:
-  ```plaintext
-  src/modules/<module>/
-  ├── domain/          # Pure TS: entities, value objects, business rules (zero framework imports)
-  ├── application/     # Use cases + ports/ (interfaces for repos & external services)
-  ├── infrastructure/  # Prisma repositories & external adapters implementing ports
-  ├── presentation/    # Thin NestJS controllers & Swagger DTOs
-  ├── <module>.module.ts
-  └── index.ts         # Public API only (NFR-11)
-  ```
+```plaintext
+src/modules/<module>/
+├── domain/              # Pure TS: entities, value objects, business rules (zero framework imports)
+├── application/
+│   ├── use-cases/       # Application actions
+│   └── ports/           # Abstract interfaces for repositories & external services
+├── infrastructure/      # Prisma repositories & external adapters implementing ports
+├── presentation/        # Thin NestJS controllers & Zod/Swagger DTOs
+├── <module>.module.ts
+└── index.ts             # Public API only (NFR-11)
+```
 - Configure `eslint-plugin-boundaries` to enforce Clean Architecture layer rules and cross-module isolation automatically.
 
 **Phase 1 Verification:**

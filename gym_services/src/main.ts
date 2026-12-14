@@ -1,7 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { Logger } from 'nestjs-pino';
-import { ConfigService } from '@app/config';
-import { RedisIoAdapter } from '@app/messaging';
+import { ConfigService, RedisIoAdapter } from '@app/infrastructure';
 import { AppModule } from './app.module.js';
 import { configureApp, setupSwagger } from './app.setup.js';
 

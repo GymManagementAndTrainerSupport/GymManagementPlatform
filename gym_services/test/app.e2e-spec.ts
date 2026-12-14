@@ -3,8 +3,8 @@ import { Controller, Get, INestApplication, Inject } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
-import { TenancyService } from './../src/modules/tenancy/index.js';
-import { JwtTokenService, Roles } from './../src/modules/auth/index.js';
+import { Roles } from './../src/api/index.js';
+import { JwtTokenService, TenancyService } from './../src/infrastructure/index.js';
 import { AppModule } from './../src/app.module.js';
 import { configureApp, setupSwagger } from './../src/app.setup.js';
 

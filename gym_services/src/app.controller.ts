@@ -1,7 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { Public } from '@app/auth';
-import { ApiStandardErrors } from '@app/common';
+import { ApiStandardErrors, Public } from '@app/api';
 import { AppService } from './app.service.js';
 
 @ApiTags('Health')
