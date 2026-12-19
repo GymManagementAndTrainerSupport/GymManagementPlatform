@@ -1,13 +1,15 @@
 // Who may enter which area of the app. Mirrors the backend roles. A navigation aid only: the
-// backend authorizes every request. Platform admins and receptionists have no area yet (the
-// Admin and Desk portals don't exist), so they can't enter any of these.
+// backend authorizes every request.
 export type Role = 'PLATFORM_ADMIN' | 'OWNER' | 'MANAGER' | 'RECEPTIONIST' | 'TRAINER' | 'MEMBER';
-export type Area = 'owner' | 'trainer' | 'member';
+export type Area = 'member' | 'owner' | 'manager' | 'desk' | 'trainer' | 'admin';
 
 const areaRoles: Record<Area, readonly Role[]> = {
-  owner: ['OWNER', 'MANAGER'],
-  trainer: ['TRAINER'],
   member: ['MEMBER'],
+  owner: ['OWNER'],
+  manager: ['MANAGER'],
+  desk: ['RECEPTIONIST'],
+  trainer: ['TRAINER'],
+  admin: ['PLATFORM_ADMIN'],
 };
 
 export const AREAS = Object.keys(areaRoles) as Area[];

@@ -56,13 +56,20 @@ async function establish(
     await saveSession(tokens, null);
     redirect(authPath(locale, 'changePassword', carry));
   }
-  const active = account.relationships.find((r) => r.id === account.activeRelationshipId);
-  await saveSession(tokens, active ?? null);
+  let active = account.relationships.find((r) => r.id === account.activeRelationshipId) ?? null;
+  await saveSession(tokens, active);
   if (!active && account.relationships.length === 1) {
     const scoped = await selectContext(tokens.accessToken, account.relationships[0].id);
-    if (scoped.ok) await saveSession(scoped.response, scoped.response.relationship);
+    if (scoped.ok) {
+      await saveSession(scoped.response, scoped.response.relationship);
+      active = scoped.response.relationship;
+    }
   }
-  // Choosing among several, a missing portal, or on to the portal: decided in one place.
+  if (active) {
+    const home = portalHome(locale, active.role);
+    if (home) redirect(safeNext(carry.next, active.role) ?? home);
+  }
+  // Choosing among several or no active relationship: decided on the continue page.
   redirect(authPath(locale, 'continue', carry));
 }
 

@@ -3,7 +3,7 @@ import { canAccessArea } from '@/shared/lib/rbac';
 import { refresh } from '../api/auth-api';
 import { authRoutes } from '@/shared/config/routes';
 import { isLocale } from '@/shared/i18n/config';
-import { authPath, areaOfPath } from './navigation';
+import { authPath, areaOfPath, portalHome } from './navigation';
 import {
   ACCESS_COOKIE,
   CONTEXT_COOKIE,
@@ -64,12 +64,20 @@ export async function guardSession(request: NextRequest): Promise<NextResponse |
       : null;
   }
 
-  // No gym and role chosen yet, or one that doesn't open this portal: the continue page sorts it
-  // out (choose, or go to the right portal).
-  if (portal && (!context || !canAccessArea(context.role, portal.area))) {
-    const redirect = to(authPath(locale, 'continue', { next }));
-    if (response) for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
-    return redirect;
+  // No gym and role chosen yet: the continue page sorts it out.
+  // A chosen role that doesn't open this portal: redirect back to the user's own portal.
+  if (portal) {
+    if (!context) {
+      const redirect = to(authPath(locale, 'continue', { next }));
+      if (response) for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
+      return redirect;
+    }
+    if (!canAccessArea(context.role, portal.area)) {
+      const home = portalHome(locale, context.role);
+      const redirect = to(home ?? authPath(locale, 'continue', { next }));
+      if (response) for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
+      return redirect;
+    }
   }
   return response ?? NextResponse.next();
 }

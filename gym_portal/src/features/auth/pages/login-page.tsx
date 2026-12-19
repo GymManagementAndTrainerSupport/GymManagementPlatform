@@ -6,6 +6,7 @@ import { siteOrigin } from '@/features/gym-site/lib/host';
 import { publicRoutes } from '@/shared/config/routes';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { localizedPath } from '@/shared/i18n/localized-path';
+import { isMockDataEnabled } from '@/shared/lib/mock-data';
 import { AuthFeedback, AuthHeading } from '../components/auth-parts';
 import { LoginForm } from '../components/login-form';
 import { authPath, gymHint, isPortalPath } from '../lib/navigation';
@@ -32,6 +33,9 @@ async function LoginContent({ params, searchParams }: AuthPageProps) {
   const gymSite = hint ? await getGymSite(hint).catch(() => null) : null;
   const gym = gymSite ? hint : null;
   const reason = param(query, 'reason');
+  const demoAccounts = isMockDataEnabled()
+    ? (await import('../api/mock/demo-accounts')).DEMO_ACCOUNT_HINTS
+    : undefined;
   const link =
     'text-brand-400 focus-visible:outline-brand-400 font-semibold hover:underline focus-visible:outline-2';
 
@@ -55,6 +59,7 @@ async function LoginContent({ params, searchParams }: AuthPageProps) {
         next={next}
         gym={gym}
         forgotHref={authPath(locale, 'forgotPassword')}
+        demoAccounts={demoAccounts}
       />
       <p className="mt-8 border-t border-white/10 pt-6 text-sm text-white/60">
         {t.login.newHere}{' '}

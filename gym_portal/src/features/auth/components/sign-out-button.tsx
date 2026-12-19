@@ -9,16 +9,21 @@ export function SignOutButton({
   locale,
   label,
   className,
+  icon,
+  hideLabel = false,
 }: {
   locale: Locale;
   label: string;
   className: string;
+  icon?: React.ReactNode;
+  hideLabel?: boolean;
 }) {
   return (
     <form action={signOut}>
       <input type="hidden" name="locale" value={locale} />
-      <button type="submit" className={className}>
-        {label}
+      <button type="submit" className={className} aria-label={label} title={hideLabel ? label : undefined}>
+        {icon}
+        {!hideLabel && <span>{label}</span>}
       </button>
     </form>
   );

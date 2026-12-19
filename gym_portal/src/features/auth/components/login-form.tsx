@@ -5,6 +5,7 @@ import { useActionState, useEffect, useId, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import { Field, PasswordField } from '@/shared/ui/form-fields';
 import { signIn, type LoginState } from '../actions';
+import type { DemoAccountHint } from '../api/mock/demo-accounts';
 import { validateLogin, type LoginErrors } from '../lib/validation';
 import { AuthFeedback, SubmitButton } from './auth-parts';
 import type { AuthDictionary } from './types';
@@ -27,12 +28,14 @@ export function LoginForm({
   next,
   gym,
   forgotHref,
+  demoAccounts,
 }: {
   locale: Locale;
   t: AuthDictionary;
   next: string | null;
   gym: string | null;
   forgotHref: string;
+  demoAccounts?: DemoAccountHint[];
 }) {
   const id = useId();
   const [state, action] = useActionState<LoginState, FormData>(signIn, null);
@@ -139,6 +142,48 @@ export function LoginForm({
         </p>
       </div>
       <SubmitButton label={t.login.submit} pendingLabel={t.login.submitting} disabled={locked} />
+      {demoAccounts && demoAccounts.length > 0 && (
+        <section
+          aria-label={t.demo.title}
+          className="mt-2 rounded border border-white/15 bg-white/[0.03] p-4"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-bold tracking-[0.12em] text-white/80 uppercase">
+              {t.demo.title}
+            </p>
+            <span className="border-brand-400/35 bg-brand-400/10 text-brand-300 rounded border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+              {t.demo.badge}
+            </span>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-white/55">{t.demo.description}</p>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {demoAccounts.map((account) => {
+              const selected = identifier.trim().toLowerCase() === account.email;
+              return (
+                <button
+                  key={account.email}
+                  type="button"
+                  onClick={() => {
+                    setIdentifier(account.email);
+                    setPassword(account.password);
+                    setClientErrors(null);
+                  }}
+                  className={`focus-visible:outline-brand-400 rounded border px-2.5 py-2 text-left text-xs motion-safe:transition-colors focus-visible:outline-2 ${
+                    selected
+                      ? 'border-brand-400 bg-brand-400/15 text-white'
+                      : 'border-white/15 bg-black/40 text-white/80 hover:border-white/35 hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  <span className="block font-semibold">{account.roleLabel}</span>
+                  <span className="mt-0.5 block truncate text-[11px] text-white/50">
+                    {account.email}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </form>
   );
 }
