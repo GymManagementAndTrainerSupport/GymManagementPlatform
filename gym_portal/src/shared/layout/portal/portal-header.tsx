@@ -16,10 +16,9 @@ type PortalHeaderProps = {
   headerUserSlot: React.ReactNode;
 };
 
-function isDarkHeaderRoute(area: Area, pathname: string): boolean {
-  if (area !== 'trainer') return false;
-  const resolved = resolvePortalRouteFromPathname(area, pathname);
-  return resolved?.isDashboard ?? false;
+/** The trainer portal sits on a dark gym backdrop on every page, so its header is dark too. */
+function isDarkHeaderRoute(area: Area): boolean {
+  return area === 'trainer';
 }
 
 function PortalHeaderTitle({ area }: { area: Area }) {
@@ -34,15 +33,8 @@ function PortalHeaderTitle({ area }: { area: Area }) {
   );
 }
 
-function PortalHeaderFrame({
-  area,
-  children,
-}: {
-  area: Area;
-  children: React.ReactNode;
-}) {
-  const pathname = usePathname();
-  const darkHeader = isDarkHeaderRoute(area, pathname);
+function PortalHeaderFrame({ area, children }: { area: Area; children: React.ReactNode }) {
+  const darkHeader = isDarkHeaderRoute(area);
 
   return (
     <header
@@ -76,7 +68,7 @@ export function PortalHeader({
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="focus-visible:outline-brand-600 grid size-10 shrink-0 place-items-center rounded-md border border-zinc-200 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 group-data-[header-theme=dark]/header:border-white/15 group-data-[header-theme=dark]/header:text-zinc-200 group-data-[header-theme=dark]/header:hover:bg-white/10 group-data-[header-theme=dark]/header:hover:text-white lg:hidden"
+          className="focus-visible:outline-brand-600 grid size-10 shrink-0 place-items-center rounded-md border border-zinc-200 text-zinc-700 group-data-[header-theme=dark]/header:border-white/15 group-data-[header-theme=dark]/header:text-zinc-200 hover:bg-zinc-100 hover:text-zinc-950 group-data-[header-theme=dark]/header:hover:bg-white/10 group-data-[header-theme=dark]/header:hover:text-white focus-visible:outline-2 lg:hidden"
         >
           <MenuIcon className="size-5" />
         </button>
@@ -105,7 +97,7 @@ export function PortalHeader({
             href={`/${locale}/${area}/${config.notificationsSlug}`}
             aria-label="Notifications"
             title="Notifications"
-            className="focus-visible:outline-brand-600 grid size-9 place-items-center rounded-md border border-zinc-200 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 group-data-[header-theme=dark]/header:border-white/15 group-data-[header-theme=dark]/header:text-zinc-300 group-data-[header-theme=dark]/header:hover:bg-white/10 group-data-[header-theme=dark]/header:hover:text-white"
+            className="focus-visible:outline-brand-600 grid size-9 place-items-center rounded-md border border-zinc-200 text-zinc-600 group-data-[header-theme=dark]/header:border-white/15 group-data-[header-theme=dark]/header:text-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 group-data-[header-theme=dark]/header:hover:bg-white/10 group-data-[header-theme=dark]/header:hover:text-white focus-visible:outline-2"
           >
             <BellIcon className="size-4" />
           </Link>
