@@ -8,7 +8,7 @@ import { authPath, portalHome } from './navigation';
 import { readSession } from './session';
 
 export type PortalSession = {
-  user: { id: string; fullName: string };
+  user: { id: string; fullName: string; avatarUrl: string | null };
   role: Role;
   gym: Relationship['gym'];
 };
@@ -55,7 +55,11 @@ export const requirePortalSession = cache(async function requirePortalSession(
   }
 
   return {
-    user: account.user,
+    user: {
+      id: account.user.id,
+      fullName: account.user.fullName,
+      avatarUrl: account.user.avatarUrl ?? null,
+    },
     role: activeRelationship.role,
     gym: activeRelationship.gym,
   };

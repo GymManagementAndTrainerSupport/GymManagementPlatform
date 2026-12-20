@@ -93,6 +93,9 @@ export function isAccount(value: unknown): value is Account {
     !!a.user &&
     isString(a.user.id) &&
     typeof a.user.fullName === 'string' &&
+    (a.user.avatarUrl === undefined ||
+      a.user.avatarUrl === null ||
+      typeof a.user.avatarUrl === 'string') &&
     typeof a.mustChangePassword === 'boolean' &&
     Array.isArray(a.relationships) &&
     a.relationships.every(isRelationship) &&

@@ -6,6 +6,7 @@ import type { Relationship, Role } from '../../types';
 export type DemoAccountRecord = {
   id: string;
   fullName: string;
+  avatarUrl?: string | null;
   email: string;
   phone: string;
   password: string;
@@ -72,6 +73,8 @@ export const DEMO_ACCOUNTS: DemoAccountRecord[] = [
   {
     id: 'demo-user-trainer',
     fullName: 'Yonas Trainer',
+    avatarUrl:
+      'https://tse2.mm.bing.net/th/id/OIP.taxTb77SkUdS_z5P71BaKgHaHL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
     email: 'trainer@gmail.com',
     phone: '0911000205',
     password: DEMO_PASSWORD,

@@ -30,6 +30,7 @@ const LOCK_SECONDS = 60;
 type SampleUser = {
   id: string;
   fullName: string;
+  avatarUrl?: string | null;
   email: string | null;
   phone: string;
   password: string;
@@ -64,6 +65,7 @@ function sampleUsers(): SampleUser[] {
     ...DEMO_ACCOUNTS.map((demo) => ({
       id: demo.id,
       fullName: demo.fullName,
+      avatarUrl: demo.avatarUrl ?? null,
       email: demo.email,
       phone: demo.phone,
       password: demo.password,
@@ -110,7 +112,7 @@ type Store = {
 };
 
 // On globalThis so server actions, the proxy and hot reloads share one store.
-const store: Store = ((globalThis as { __mockAuthStoreV3?: Store }).__mockAuthStoreV3 ??= {
+const store: Store = ((globalThis as { __mockAuthStoreV4?: Store }).__mockAuthStoreV4 ??= {
   users: sampleUsers(),
   access: new Map(),
   refresh: new Map(),
@@ -159,7 +161,11 @@ function issue(user: SampleUser, relationshipId: string | null): TokenPair {
 }
 
 const account = (user: SampleUser, relationshipId: string | null): Account => ({
-  user: { id: user.id, fullName: user.fullName },
+  user: {
+    id: user.id,
+    fullName: user.fullName,
+    ...(user.avatarUrl ? { avatarUrl: user.avatarUrl } : {}),
+  },
   mustChangePassword: user.mustChangePassword,
   relationships: user.relationships,
   activeRelationshipId: relationshipId,
