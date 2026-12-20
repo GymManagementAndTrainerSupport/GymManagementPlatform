@@ -23,3 +23,38 @@ export {
   TrainerMembersUnavailableError,
 } from './members/services/trainer-members.service';
 export type * from './members/types/trainer-members.types';
+export {
+  PlanFormContent,
+  PlanViewContent,
+  TrainingPlansContent,
+  TrainingPlansSkeleton,
+} from './training-plans/components/training-plans';
+export {
+  createWorkoutPlan,
+  getTrainingPlans,
+  getWorkoutPlan,
+  setWorkoutPlanStatus,
+  TrainingPlansUnavailableError,
+  updateWorkoutPlan,
+} from './training-plans/services/training-plans.service';
+export type * from './training-plans/types/training-plans.types';
+export {
+  AiDraftEditContent,
+  AiDraftReviewContent,
+  AiDraftsContent,
+  AiGeneratorContent,
+} from './training-plans/components/ai-drafts';
+export {
+  buildAiPayload,
+  generateWorkoutDraft,
+  getGeneratorContext,
+} from './training-plans/services/ai-generator.service';
+export type * from './training-plans/types/ai-generator.types';
+export {
+  approveAiDraft,
+  editAiDraft,
+  getAiDraft,
+  getAiDrafts,
+  rejectAiDraft,
+} from './training-plans/services/ai-drafts.service';
+export type * from './training-plans/types/ai-drafts.types';

@@ -1539,6 +1539,27 @@ export const PORTAL_CONFIGS: Record<Area, PortalConfig> = {
     ],
     aliases: [
       {
+        slug: 'training-plans/generate',
+        label: 'AI Workout Plan Generator',
+        icon: 'assistant',
+        description: 'Draft a workout plan with AI from the member’s profile, equipment and your constraints.',
+        activeNavSlug: 'training-plans',
+      },
+      {
+        slug: 'training-plans/ai-drafts',
+        label: 'AI Draft Review',
+        icon: 'assistant',
+        description: 'Review, edit, approve or reject AI-generated workout drafts.',
+        activeNavSlug: 'training-plans',
+      },
+      {
+        slug: 'training-plans/new',
+        label: 'Create Workout Plan',
+        icon: 'workout',
+        description: 'Build a workout plan for one of your assigned members.',
+        activeNavSlug: 'training-plans',
+      },
+      {
         slug: 'clients',
         label: 'My Members',
         icon: 'managers',
