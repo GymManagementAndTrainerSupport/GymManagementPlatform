@@ -13,3 +13,13 @@ export {
   TrainerDashboardUnavailableError,
 } from './dashboard/services/trainer-dashboard.service';
 export type * from './dashboard/types/trainer-dashboard.types';
+export {
+  TrainerMembersContent,
+  TrainerMembersSkeleton,
+} from './members/components/trainer-members';
+export {
+  buildTrainerMembersData,
+  getTrainerMembers,
+  TrainerMembersUnavailableError,
+} from './members/services/trainer-members.service';
+export type * from './members/types/trainer-members.types';
