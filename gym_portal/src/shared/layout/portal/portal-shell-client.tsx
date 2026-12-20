@@ -1,8 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { Suspense, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import type { Area } from '@/shared/lib/rbac';
+import { resolvePortalRouteFromPathname } from './portal-config';
 import { PortalHeader } from './portal-header';
 import { PortalSidebar } from './portal-sidebar';
 
@@ -14,6 +17,50 @@ type PortalShellClientProps = {
   headerUserSlot: React.ReactNode;
   children: React.ReactNode;
 };
+
+function TrainerDashboardBackdrop({ area }: { area: Area }) {
+  const pathname = usePathname();
+  if (area !== 'trainer') return null;
+
+  const resolved = resolvePortalRouteFromPathname(area, pathname);
+  if (!resolved?.isDashboard) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-zinc-950"
+    >
+      {/* The photo sets the mood only: darkened and muted so text and cards stay readable. */}
+      <Image
+        src="/images/mock/gyms/Gym.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center brightness-[0.6] saturate-[0.65]"
+      />
+      {/* Black scrim, darkest at the top where the greeting and stat cards sit. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/85 via-zinc-950/60 to-zinc-950/75" />
+      {/* Vignette: pulls the eye to the middle and darkens the edges. */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgb(9_9_11/0.65)_100%)]" />
+      {/* A faint brand tint, so the dark reads as the platform's green-black, not grey. */}
+      <div className="bg-brand-400/10 absolute inset-0 mix-blend-soft-light" />
+      {/* Fine film grain: breaks up banding in the dark gradients. */}
+      <svg className="absolute inset-0 size-full opacity-[0.12] mix-blend-overlay">
+        <filter id="portal-backdrop-grain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.9"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#portal-backdrop-grain)" />
+      </svg>
+    </div>
+  );
+}
 
 /**
  * Interactive shell frame: coordinates responsive mobile drawer state and desktop sidebar collapse.
@@ -53,9 +100,12 @@ export function PortalShellClient({
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex-1 bg-white p-4 focus:outline-none sm:p-6 lg:p-8"
+          className="relative isolate flex-1 bg-white p-4 focus:outline-none sm:p-6 lg:p-8"
         >
-          <div className="mx-auto w-full max-w-6xl">{children}</div>
+          <Suspense fallback={null}>
+            <TrainerDashboardBackdrop area={area} />
+          </Suspense>
+          <div className="relative z-10 mx-auto w-full max-w-6xl">{children}</div>
         </main>
       </div>
     </div>
