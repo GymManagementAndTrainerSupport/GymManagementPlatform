@@ -5,8 +5,9 @@ import { SignOutButton, requirePortalSession } from '@/features/auth';
 import { defaultLocale, isLocale, type Locale } from '@/shared/i18n/config';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import type { Area } from '@/shared/lib/rbac';
-import { LogOutIcon, UserIcon } from '@/shared/ui/icons';
+import { BuildingIcon, LogOutIcon } from '@/shared/ui/icons';
 import { platformFontVariables } from '@/shared/ui/platform-fonts';
+import { PortalAvatar } from './portal-avatar';
 import { PORTAL_CONFIGS } from './portal-config';
 import { PortalShellClient } from './portal-shell-client';
 import { PortalUserMenu } from './portal-user-menu';
@@ -32,6 +33,7 @@ async function SidebarUserSlot({
   return (
     <PortalUserMenu
       userName={session.user.fullName}
+      avatarUrl={session.user.avatarUrl}
       roleLabel={config.roleLabel}
       gymName={session.gym?.name ?? null}
       profileHref={profileHref}
@@ -61,7 +63,7 @@ function SidebarUserFallback({ collapsed = false }: { collapsed?: boolean }) {
 
   return (
     <div className="flex items-center gap-2.5 px-1.5 py-1">
-      <div className="size-8 shrink-0 rounded-full bg-white/10" />
+      <div className="size-10 shrink-0 rounded-full bg-white/10" />
       <div className="flex-1 space-y-1.5">
         <div className="h-3.5 w-24 rounded bg-white/10" />
         <div className="h-2.5 w-16 rounded bg-white/5" />
@@ -74,39 +76,45 @@ function SidebarUserFallback({ collapsed = false }: { collapsed?: boolean }) {
 async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) {
   await connection();
   const session = await requirePortalSession(locale, area);
-  const config = PORTAL_CONFIGS[area];
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3">
+    <div className="flex items-center gap-3">
       {session.gym?.name && (
-        <span className="hidden rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-600 md:inline-block">
-          {session.gym.name}
-        </span>
+        <>
+          <span className="hidden items-center gap-1.5 text-xs font-medium text-zinc-500 group-data-[header-theme=dark]/header:text-zinc-400 md:inline-flex">
+            <BuildingIcon className="size-3.5 text-zinc-400 group-data-[header-theme=dark]/header:text-zinc-500" />
+            <span>{session.gym.name}</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden h-4 w-px bg-zinc-200 group-data-[header-theme=dark]/header:bg-white/15 md:block"
+          />
+        </>
       )}
       <Link
         href={`/${locale}/${area}/profile`}
-        className="focus-visible:outline-brand-600 flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2"
+        title="My Profile"
+        className="group/profile focus-visible:outline-brand-600 flex items-center gap-2.5 rounded text-sm text-zinc-700 motion-safe:transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 group-data-[header-theme=dark]/header:text-zinc-200 group-data-[header-theme=dark]/header:hover:text-white"
       >
-        <UserIcon className="size-4 text-zinc-500" />
-        <span className="hidden max-w-36 truncate font-medium sm:inline">
+        <span className="hidden max-w-40 truncate font-medium sm:inline">
           {session.user.fullName}
         </span>
-        <span className="bg-brand-500/15 text-brand-800 rounded px-1.5 py-0.5 text-[11px] font-semibold">
-          {config.roleLabel}
-        </span>
+        <PortalAvatar
+          name={session.user.fullName}
+          avatarUrl={session.user.avatarUrl}
+          sizeClass="size-11"
+          className="bg-brand-500/10 text-brand-700 border-brand-500/25 group-hover/profile:border-brand-500/50 group-data-[header-theme=dark]/header:bg-brand-400/15 group-data-[header-theme=dark]/header:text-brand-300 group-data-[header-theme=dark]/header:border-brand-400/30 group-data-[header-theme=dark]/header:group-hover/profile:border-brand-400/60 motion-safe:transition-colors"
+        />
       </Link>
     </div>
   );
 }
 
-function HeaderUserFallback({ area }: { area: Area }) {
-  const config = PORTAL_CONFIGS[area];
+function HeaderUserFallback() {
   return (
-    <div className="flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-sm text-zinc-700">
-      <UserIcon className="size-4 text-zinc-400" />
-      <span className="bg-brand-500/15 text-brand-800 rounded px-1.5 py-0.5 text-[11px] font-semibold">
-        {config.roleLabel}
-      </span>
+    <div className="flex items-center gap-2.5">
+      <div className="hidden h-3.5 w-24 rounded bg-zinc-200 group-data-[header-theme=dark]/header:bg-white/15 sm:block" />
+      <div className="size-11 rounded-full bg-zinc-200 group-data-[header-theme=dark]/header:bg-white/15" />
     </div>
   );
 }
@@ -144,7 +152,7 @@ export function PortalLayout({
           </Suspense>
         }
         headerUserSlot={
-          <Suspense fallback={<HeaderUserFallback area={area} />}>
+          <Suspense fallback={<HeaderUserFallback />}>
             <HeaderUserSlot area={area} locale={locale} />
           </Suspense>
         }
