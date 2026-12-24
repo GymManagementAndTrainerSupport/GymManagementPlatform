@@ -84,3 +84,18 @@ export {
   validateDietGenerationPreferences,
 } from './diet-plans/services/ai-diet-generator.service';
 export type * from './diet-plans/types/ai-diet-generator.types';
+export {
+  MemberProgressContent,
+  MemberProgressSkeleton,
+} from './progress/components/member-progress';
+export {
+  getAssignedProgressMembers,
+  getMemberProgressDetail,
+  MemberProgressUnavailableError,
+} from './progress/services/member-progress.service';
+export type * from './progress/types/member-progress.types';
+export {
+  AiProgressInsightsUnavailableError,
+  generateDemoProgressInsights,
+} from './progress/services/ai-progress-insights.service';
+export type * from './progress/types/ai-progress-insights.types';
