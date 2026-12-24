@@ -136,10 +136,13 @@ export function PortalLayout({
   children: React.ReactNode;
 }) {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+  const surfaceClass =
+    area === 'trainer' ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950';
 
   return (
     <div
-      className={`${platformFontVariables} font-display flex min-h-dvh flex-1 flex-col bg-white text-zinc-950 antialiased has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden`}
+      data-portal-area={area}
+      className={`${platformFontVariables} font-display flex min-h-dvh flex-1 flex-col antialiased has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden ${surfaceClass}`}
     >
       <PortalShellClient
         locale={locale}

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Suspense, useState } from 'react';
+import { useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import type { Area } from '@/shared/lib/rbac';
 import { PortalHeader } from './portal-header';
@@ -70,9 +70,14 @@ export function PortalShellClient({
 }: PortalShellClientProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const surfaceClass =
+    area === 'trainer' ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950';
+  const canvasClass = area === 'trainer' ? 'bg-zinc-950' : 'bg-white';
 
   return (
-    <div className="flex min-h-dvh flex-1 bg-white text-zinc-950 has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden">
+    <div
+      className={`flex min-h-dvh flex-1 has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden ${surfaceClass}`}
+    >
       <PortalSidebar
         locale={locale}
         area={area}
@@ -84,7 +89,9 @@ export function PortalShellClient({
         collapsedUserSlot={collapsedUserSlot}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col bg-white has-[[data-portal-full-bleed]]:min-h-0">
+      <div
+        className={`flex min-w-0 flex-1 flex-col has-[[data-portal-full-bleed]]:min-h-0 ${canvasClass}`}
+      >
         <PortalHeader
           locale={locale}
           area={area}
@@ -95,11 +102,9 @@ export function PortalShellClient({
         <main
           id="main-content"
           tabIndex={-1}
-          className="relative isolate flex-1 bg-white p-4 focus:outline-none has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden has-[[data-portal-full-bleed]]:p-0 sm:p-6 lg:p-8"
+          className={`relative isolate flex-1 p-4 focus:outline-none has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden has-[[data-portal-full-bleed]]:p-0 sm:p-6 lg:p-8 ${canvasClass}`}
         >
-          <Suspense fallback={null}>
-            <TrainerBackdrop area={area} />
-          </Suspense>
+          <TrainerBackdrop area={area} />
           <div className="relative z-10 mx-auto w-full max-w-6xl has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:max-w-none has-[[data-portal-full-bleed]]:flex-1 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden">
             {children}
           </div>

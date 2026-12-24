@@ -108,18 +108,5 @@ export function PortalHeader({
     </>
   );
 
-  return (
-    <Suspense
-      fallback={
-        <header
-          data-header-theme="light"
-          className="group/header sticky top-0 z-30 flex min-h-16 shrink-0 items-center justify-between gap-4 border-b border-zinc-200 bg-white/95 py-3 pr-3 pl-4 backdrop-blur-sm sm:pr-4 sm:pl-6 lg:pr-5 lg:pl-8"
-        >
-          {headerInner}
-        </header>
-      }
-    >
-      <PortalHeaderFrame area={area}>{headerInner}</PortalHeaderFrame>
-    </Suspense>
-  );
+  return <PortalHeaderFrame area={area}>{headerInner}</PortalHeaderFrame>;
 }

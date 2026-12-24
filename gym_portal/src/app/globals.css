@@ -142,3 +142,9 @@ body:has([data-portal-full-bleed])::-webkit-scrollbar {
   width: 0;
   height: 0;
 }
+
+/* Paint the dark trainer canvas immediately on html/body so reloads never flash white. */
+html:has([data-portal-area='trainer']),
+body:has([data-portal-area='trainer']) {
+  background-color: #09090b;
+}
