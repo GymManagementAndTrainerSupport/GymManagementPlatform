@@ -1506,7 +1506,7 @@ export const PORTAL_CONFIGS: Record<Area, PortalConfig> = {
         label: 'Messages',
         icon: 'chat',
         description:
-          'Direct trainer-member messaging and conversation history for ongoing coaching support. Coming soon.',
+          'Direct trainer-member conversations and message history for ongoing coaching support.',
         sections: ['Trainer-Member Conversations', 'Conversation History'],
       },
       {

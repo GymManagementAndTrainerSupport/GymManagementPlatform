@@ -136,7 +136,7 @@ export function PortalLayout({
 
   return (
     <div
-      className={`${platformFontVariables} font-display flex min-h-dvh flex-1 flex-col bg-white text-zinc-950 antialiased`}
+      className={`${platformFontVariables} font-display flex min-h-dvh flex-1 flex-col bg-white text-zinc-950 antialiased has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden`}
     >
       <PortalShellClient
         locale={locale}

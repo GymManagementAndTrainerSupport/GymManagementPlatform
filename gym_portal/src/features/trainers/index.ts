@@ -131,3 +131,15 @@ export {
   updateFollowUpTask,
 } from './notes-followups/services/notes-followups.service';
 export type * from './notes-followups/types/notes-followups.types';
+export {
+  TrainerMessagesContent,
+  TrainerMessagesSkeleton,
+} from './messages/components/trainer-messages';
+export {
+  getConversationMessages,
+  getTrainerMessagesInbox,
+  markConversationRead,
+  sendTrainerMessage,
+  TrainerMessagesUnavailableError,
+} from './messages/services/trainer-messages.service';
+export type * from './messages/types/trainer-messages.types';

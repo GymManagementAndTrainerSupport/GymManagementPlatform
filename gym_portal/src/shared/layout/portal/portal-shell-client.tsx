@@ -72,7 +72,7 @@ export function PortalShellClient({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex min-h-dvh flex-1 bg-white text-zinc-950">
+    <div className="flex min-h-dvh flex-1 bg-white text-zinc-950 has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden">
       <PortalSidebar
         locale={locale}
         area={area}
@@ -84,7 +84,7 @@ export function PortalShellClient({
         collapsedUserSlot={collapsedUserSlot}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col bg-white">
+      <div className="flex min-w-0 flex-1 flex-col bg-white has-[[data-portal-full-bleed]]:min-h-0">
         <PortalHeader
           locale={locale}
           area={area}
@@ -95,12 +95,14 @@ export function PortalShellClient({
         <main
           id="main-content"
           tabIndex={-1}
-          className="relative isolate flex-1 bg-white p-4 focus:outline-none sm:p-6 lg:p-8"
+          className="relative isolate flex-1 bg-white p-4 focus:outline-none has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden has-[[data-portal-full-bleed]]:p-0 sm:p-6 lg:p-8"
         >
           <Suspense fallback={null}>
             <TrainerBackdrop area={area} />
           </Suspense>
-          <div className="relative z-10 mx-auto w-full max-w-6xl">{children}</div>
+          <div className="relative z-10 mx-auto w-full max-w-6xl has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:max-w-none has-[[data-portal-full-bleed]]:flex-1 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden">
+            {children}
+          </div>
         </main>
       </div>
     </div>
