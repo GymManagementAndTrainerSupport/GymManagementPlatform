@@ -99,3 +99,17 @@ export {
   generateDemoProgressInsights,
 } from './progress/services/ai-progress-insights.service';
 export type * from './progress/types/ai-progress-insights.types';
+export {
+  TrainerScheduleContent,
+  TrainerScheduleSkeleton,
+} from './schedule/components/trainer-schedule';
+export {
+  changeAppointmentStatus,
+  createScheduledAppointment,
+  deleteAvailabilitySlot,
+  getTrainerScheduleData,
+  ScheduleUnavailableError,
+  updateScheduledAppointment,
+  upsertAvailabilitySlot,
+} from './schedule/services/trainer-schedule.service';
+export type * from './schedule/types/trainer-schedule.types';
