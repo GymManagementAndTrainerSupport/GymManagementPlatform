@@ -1560,6 +1560,21 @@ export const PORTAL_CONFIGS: Record<Area, PortalConfig> = {
         activeNavSlug: 'training-plans',
       },
       {
+        slug: 'diet-plans/generate',
+        label: 'Generate Diet Plan with AI',
+        icon: 'assistant',
+        description:
+          'Draft a nutrition plan with AI from the member’s profile, dietary notes and your preferences.',
+        activeNavSlug: 'diet-plans',
+      },
+      {
+        slug: 'diet-plans/new',
+        label: 'Create Diet Plan',
+        icon: 'diet',
+        description: 'Create a nutrition plan for one of your assigned members.',
+        activeNavSlug: 'diet-plans',
+      },
+      {
         slug: 'clients',
         label: 'My Members',
         icon: 'managers',

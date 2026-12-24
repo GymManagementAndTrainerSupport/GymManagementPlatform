@@ -58,3 +58,29 @@ export {
   rejectAiDraft,
 } from './training-plans/services/ai-drafts.service';
 export type * from './training-plans/types/ai-drafts.types';
+export {
+  AiDietGeneratorContent,
+  DietPlanFormContent,
+  DietPlansContent,
+  DietPlansSkeleton,
+  DietPlanViewContent,
+} from './diet-plans/components/diet-plans';
+export {
+  createDietPlan,
+  DietPlansUnavailableError,
+  getDietPlan,
+  getDietPlans,
+  setDietPlanStatus,
+  updateDietPlan,
+} from './diet-plans/services/diet-plans.service';
+export type * from './diet-plans/types/diet-plans.types';
+export {
+  AiDietGeneratorUnavailableError,
+  buildDietAiPayload,
+  generateAiDietDraft,
+  getAiDietGeneratorMembers,
+  getAiDietMemberContext,
+  saveAiDietDraftAsPlan,
+  validateDietGenerationPreferences,
+} from './diet-plans/services/ai-diet-generator.service';
+export type * from './diet-plans/types/ai-diet-generator.types';
