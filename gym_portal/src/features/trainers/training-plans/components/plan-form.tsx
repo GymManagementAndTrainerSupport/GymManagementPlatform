@@ -163,7 +163,7 @@ export function PlanForm({
 
       {!plan && !draft && (
         <Link
-          href={`${base}/generate${memberId ? `?member=${encodeURIComponent(memberId)}` : ''}`}
+          href={`${base}/generate?${new URLSearchParams({ ...(memberId ? { member: memberId } : {}), from: 'new' }).toString()}`}
           className="focus-visible:outline-brand-400 border-l-brand-400 mb-5 flex items-center gap-3 border border-l-2 border-white/15 bg-black/60 px-4 py-3 hover:bg-black/75 focus-visible:outline-2"
         >
           <SparklesIcon className="text-brand-400 size-4 shrink-0" />

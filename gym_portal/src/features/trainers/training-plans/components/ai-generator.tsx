@@ -66,6 +66,7 @@ export function AiGenerator({
   members,
   initial,
   samples,
+  backToNew = false,
 }: {
   locale: Locale;
   members: PlanMemberOption[];
@@ -73,6 +74,8 @@ export function AiGenerator({
   initial: { memberId: string; result: GeneratorContextResult } | null;
   /** Development sample data is on: show the AI payload preview and outcome simulation. */
   samples: boolean;
+  /** True when opened from /training-plans/new so the back link returns there. */
+  backToNew?: boolean;
 }) {
   const id = useId();
   const router = useRouter();
@@ -142,10 +145,14 @@ export function AiGenerator({
   return (
     <div className="py-1 text-white sm:py-2">
       <Link
-        href={`/${locale}/trainer/training-plans/new`}
+        href={
+          backToNew
+            ? `/${locale}/trainer/training-plans/new`
+            : `/${locale}/trainer/training-plans`
+        }
         className="mb-4 inline-flex min-h-10 items-center text-sm font-semibold text-white/70 hover:text-white"
       >
-        ← Create Workout Plan
+        ← {backToNew ? 'Create Workout Plan' : 'Training Plans'}
       </Link>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>

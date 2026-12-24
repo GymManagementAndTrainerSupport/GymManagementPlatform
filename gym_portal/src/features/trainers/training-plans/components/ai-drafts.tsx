@@ -264,9 +264,11 @@ export async function AiDraftEditContent({ locale, draftId }: { locale: Locale; 
 export async function AiGeneratorContent({
   locale,
   memberId,
+  from = null,
 }: {
   locale: Locale;
   memberId: string | null;
+  from?: 'new' | null;
 }) {
   const ctx = await trainer(locale);
   let members;
@@ -288,6 +290,7 @@ export async function AiGeneratorContent({
       members={members}
       initial={initial}
       samples={isMockDataEnabled()}
+      backToNew={from === 'new'}
     />
   );
 }

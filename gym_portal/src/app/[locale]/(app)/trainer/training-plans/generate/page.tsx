@@ -18,11 +18,12 @@ async function Content({
   searchParams,
 }: PageProps<'/[locale]/trainer/training-plans/generate'>) {
   const { locale: raw } = await params;
-  const { member } = await searchParams;
+  const { member, from } = await searchParams;
   return (
     <AiGeneratorContent
       locale={isLocale(raw) ? raw : defaultLocale}
       memberId={typeof member === 'string' ? member : null}
+      from={from === 'new' ? 'new' : null}
     />
   );
 }
