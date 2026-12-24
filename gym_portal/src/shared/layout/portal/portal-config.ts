@@ -1509,35 +1509,16 @@ export const PORTAL_CONFIGS: Record<Area, PortalConfig> = {
           'Direct trainer-member conversations and message history for ongoing coaching support.',
         sections: ['Trainer-Member Conversations', 'Conversation History'],
       },
+    ],
+    aliases: [
       {
         slug: 'profile',
         label: 'My Profile',
         icon: 'profile',
         description:
-          'Manage your trainer account details, public directory profile, and portal settings.',
-        tabs: [
-          tab(
-            'info',
-            'Trainer Profile',
-            'profile',
-            'Manage your personal trainer account information and gym associations. Coming soon.'
-          ),
-          tab(
-            'public-profile',
-            'Public Profile Information',
-            'publicProfile',
-            'Review and update your bio, specialties, certifications, and languages for public discovery. Coming soon.'
-          ),
-          tab(
-            'settings',
-            'Account Settings',
-            'settings',
-            'Manage security, notifications, and coaching portal preferences. Coming soon.'
-          ),
-        ],
+          'Manage your personal details, professional profile, photo, coaching availability, and account security.',
+        activeNavSlug: 'profile',
       },
-    ],
-    aliases: [
       {
         slug: 'training-plans/generate',
         label: 'AI Workout Plan Generator',

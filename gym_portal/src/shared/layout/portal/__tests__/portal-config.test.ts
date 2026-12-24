@@ -61,7 +61,6 @@ describe('consolidated portal navigation config and RBAC', () => {
         'Schedule & Appointments',
         'Client Notes & Follow-ups',
         'Messages',
-        'My Profile',
       ],
       admin: [
         'Dashboard',

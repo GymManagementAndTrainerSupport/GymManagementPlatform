@@ -143,3 +143,15 @@ export {
   TrainerMessagesUnavailableError,
 } from './messages/services/trainer-messages.service';
 export type * from './messages/types/trainer-messages.types';
+export {
+  TrainerProfileDialog,
+  TrainerProfileModalSkeleton,
+} from './profile/components/trainer-profile';
+export {
+  getTrainerProfileData,
+  TrainerProfileUnavailableError,
+  updateTrainerPersonalInfo,
+  updateTrainerProfessionalInfo,
+  updateTrainerProfileImage,
+} from './profile/services/trainer-profile.service';
+export type * from './profile/types/trainer-profile.types';

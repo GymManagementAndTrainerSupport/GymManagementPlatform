@@ -36,6 +36,7 @@ async function SidebarUserSlot({
       avatarUrl={session.user.avatarUrl}
       roleLabel={config.roleLabel}
       gymName={session.gym?.name ?? null}
+      subtitle={area === 'trainer' ? 'Profile' : undefined}
       profileHref={profileHref}
       collapsed={collapsed}
       logoutSlot={
@@ -102,8 +103,10 @@ async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) 
         <PortalAvatar
           name={session.user.fullName}
           avatarUrl={session.user.avatarUrl}
-          sizeClass="size-11"
-          className="bg-brand-500/10 text-brand-700 border-brand-500/25 group-hover/profile:border-brand-500/50 group-data-[header-theme=dark]/header:bg-brand-400/15 group-data-[header-theme=dark]/header:text-brand-300 group-data-[header-theme=dark]/header:border-brand-400/30 group-data-[header-theme=dark]/header:group-hover/profile:border-brand-400/60 motion-safe:transition-colors"
+          sizeClass="size-10"
+          ring
+          ringSpacerClass="bg-white group-data-[header-theme=dark]/header:bg-black"
+          className="bg-brand-500/10 text-brand-700 group-data-[header-theme=dark]/header:bg-brand-400/15 group-data-[header-theme=dark]/header:text-brand-300"
         />
       </Link>
     </div>

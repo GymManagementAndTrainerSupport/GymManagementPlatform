@@ -8,6 +8,7 @@ type PortalUserMenuProps = {
   avatarUrl?: string | null;
   roleLabel: string;
   gymName?: string | null;
+  subtitle?: string;
   profileHref: string;
   collapsed?: boolean;
   logoutSlot: React.ReactNode;
@@ -22,6 +23,7 @@ export function PortalUserMenu({
   avatarUrl,
   roleLabel,
   gymName,
+  subtitle,
   profileHref,
   collapsed = false,
   logoutSlot,
@@ -38,8 +40,9 @@ export function PortalUserMenu({
           <PortalAvatar
             name={userName}
             avatarUrl={avatarUrl}
-            sizeClass="size-10"
-            className="bg-brand-400/15 text-brand-300 border-brand-400/30 hover:border-brand-400 motion-safe:transition-colors"
+            sizeClass="size-9"
+            ring
+            className="bg-brand-400/15 text-brand-300"
           />
         </Link>
         {logoutSlot}
@@ -57,13 +60,14 @@ export function PortalUserMenu({
         <PortalAvatar
           name={userName}
           avatarUrl={avatarUrl}
-          sizeClass="size-10"
-          className="bg-brand-400/15 text-brand-300 border-brand-400/30 group-hover:border-brand-400/60 motion-safe:transition-colors"
+          sizeClass="size-9"
+          ring
+          className="bg-brand-400/15 text-brand-300"
         />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-white">{userName}</p>
           <p className="truncate text-[11px] text-zinc-400">
-            {gymName ? `${roleLabel} · ${gymName}` : roleLabel}
+            {subtitle ?? (gymName ? `${roleLabel} · ${gymName}` : roleLabel)}
           </p>
         </div>
       </Link>

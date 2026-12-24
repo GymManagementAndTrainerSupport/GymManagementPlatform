@@ -15,6 +15,9 @@ type PortalAvatarProps = {
   avatarUrl?: string | null;
   sizeClass?: string;
   className?: string;
+  ring?: boolean;
+  ringPaddingClass?: string;
+  ringSpacerClass?: string;
 };
 
 /**
@@ -25,15 +28,20 @@ export function PortalAvatar({
   avatarUrl,
   sizeClass = 'size-9',
   className = '',
+  ring = false,
+  ringPaddingClass = 'p-[2px]',
+  ringSpacerClass = 'bg-zinc-950',
 }: PortalAvatarProps) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(avatarUrl) && !failed;
   const initials = initialsOf(name);
 
-  return (
+  const avatar = (
     <span
       aria-hidden="true"
-      className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full border text-xs font-bold tracking-wide ${sizeClass} ${className}`}
+      className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full text-xs font-bold tracking-wide ${
+        ring ? 'border-0' : 'border'
+      } ${sizeClass} ${className}`}
     >
       {showImage ? (
         <Image
@@ -41,13 +49,26 @@ export function PortalAvatar({
           alt=""
           fill
           unoptimized
-          sizes="48px"
+          sizes="96px"
           onError={() => setFailed(true)}
           className="object-cover object-top"
         />
       ) : (
         <span>{initials}</span>
       )}
+    </span>
+  );
+
+  if (!ring) return avatar;
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex shrink-0 rounded-full bg-[conic-gradient(from_210deg,#3ecf8e,#06b6d4,#3b82f6,#f59e0b,#84cc16,#3ecf8e)] ${ringPaddingClass}`}
+    >
+      <span className={`inline-flex rounded-full ${ringPaddingClass} ${ringSpacerClass}`}>
+        {avatar}
+      </span>
     </span>
   );
 }
