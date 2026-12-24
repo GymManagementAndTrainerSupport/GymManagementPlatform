@@ -1,26 +1,118 @@
+/* Tailwind CSS v4 entry. This file only holds Tailwind configuration (theme tokens, keyframes
+   for `animate-*` utilities, custom variants); all styling lives in class names. */
 @import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Display face for the public website; the variable is only defined inside the public layout. */
+  --font-display: var(--font-mulish), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Condensed uppercase headings on the public website (Oswald). */
+  --font-heading: var(--font-oswald), var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Gym websites (features/gym-site): each gym's brand colours and its template's fonts arrive as
+   CSS variables on the site wrapper (validated in gym-site/lib/theme.ts), exposed here as
+   utilities such as bg-gym-primary, text-gym-primary-ink and font-site-display. */
+@theme inline {
+  --font-site-display: var(--site-display);
+  --font-site-body: var(--site-body);
+  --color-gym-primary: var(--gym-primary);
+  --color-gym-on-primary: var(--gym-on-primary);
+  --color-gym-secondary: var(--gym-secondary);
+  --color-gym-on-secondary: var(--gym-on-secondary);
+  --color-gym-primary-ink: var(--gym-primary-ink);
+  --color-gym-primary-glow: var(--gym-primary-glow);
+  --color-gym-secondary-ink: var(--gym-secondary-ink);
+}
+
+/* Platform accent colour (emerald). Used by the public website. */
+@theme {
+  --color-brand-200: #b4f0d3;
+  --color-brand-300: #7fe3b6;
+  --color-brand-400: #3ecf8e;
+  --color-brand-500: #23b574;
+  --color-brand-600: #17945d;
+  --color-brand-700: #13764b;
+  --color-brand-800: #0f5a3a;
+  --color-brand-950: #04140d;
+
+  /* Countdown line of the stacked card deck (shared/ui/stacked-deck.tsx). */
+  --animate-deck-progress: deck-progress 5s linear forwards;
+  /* Endless ticker (landing image strip): the content is doubled and slides by half. */
+  --animate-marquee: marquee 28s linear infinite;
+  /* Feature panel content entering (landing platform features). */
+  --animate-feature-in: feature-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  /* Scroll-driven animations: no duration, the scroll position drives them. Use them behind the
+     `scroll-driven:` variant (below) together with an `[animation-timeline:…]` class, plus
+     `[animation-range:…]` where needed, all with the same variants so the timeline class wins. */
+  /* Final CTA doors sliding in from opposite sides. */
+  --animate-door-left: door-left ease-out both;
+  --animate-door-right: door-right ease-out both;
+  /* Footer wordmark: green copy wiped in from the left. */
+  --animate-wordmark-wipe: wordmark-wipe linear both;
+
+  @keyframes feature-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes deck-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes door-left {
+    from {
+      transform: translateX(-12%);
+      opacity: 0;
+    }
+  }
+  @keyframes door-right {
+    from {
+      transform: translateX(12%);
+      opacity: 0;
+    }
+  }
+  @keyframes wordmark-wipe {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Public header states (see shared/layout/public/public-header-frame.tsx).
+   header-solid: page scrolled and mobile menu closed -> white bar, dark text.
+   header-open:  mobile menu open -> solid black bar. */
+@custom-variant header-solid (&:where([data-public-header][data-scrolled="true"]:not(:has([aria-expanded="true"])), [data-public-header][data-scrolled="true"]:not(:has([aria-expanded="true"])) *));
+@custom-variant header-open (&:where([data-public-header]:has([aria-expanded="true"]), [data-public-header]:has([aria-expanded="true"]) *));
+
+/* Only where the browser supports scroll-driven animations and the user allows motion;
+   everywhere else the element simply shows its final state. */
+@custom-variant scroll-driven {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+  }
 }
