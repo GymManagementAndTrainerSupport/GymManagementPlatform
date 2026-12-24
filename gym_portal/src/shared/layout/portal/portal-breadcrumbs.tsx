@@ -3,16 +3,23 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { Locale } from '@/shared/i18n/config';
-import type { Area } from '@/shared/lib/rbac';
 import { ChevronRightIcon } from '@/shared/ui/icons';
-import { PORTAL_CONFIGS, resolvePortalRouteFromPathname } from './portal-config';
+import {
+  resolvePortalRouteFromConfigPathname,
+  type PortalConfig,
+} from './portal-config-shared';
 
-export function PortalBreadcrumbs({ locale, area }: { locale: Locale; area: Area }) {
+export function PortalBreadcrumbs({
+  locale,
+  config,
+}: {
+  locale: Locale;
+  config: PortalConfig;
+}) {
   const pathname = usePathname();
-  const config = PORTAL_CONFIGS[area];
-  const resolved = resolvePortalRouteFromPathname(area, pathname);
+  const resolved = resolvePortalRouteFromConfigPathname(config, pathname);
   const currentLabel = resolved?.label ?? 'Dashboard';
-  const dashboardHref = `/${locale}/${area}/dashboard`;
+  const dashboardHref = `/${locale}/${config.area}/dashboard`;
 
   return (
     <nav
@@ -40,15 +47,20 @@ export function PortalBreadcrumbs({ locale, area }: { locale: Locale; area: Area
   );
 }
 
-export function PortalBreadcrumbsFallback({ locale, area }: { locale: Locale; area: Area }) {
-  const config = PORTAL_CONFIGS[area];
+export function PortalBreadcrumbsFallback({
+  locale,
+  config,
+}: {
+  locale: Locale;
+  config: PortalConfig;
+}) {
   return (
     <nav
       aria-label="Breadcrumb"
       className="flex items-center gap-1.5 text-xs text-zinc-500 group-data-[header-theme=dark]/header:text-zinc-400"
     >
       <Link
-        href={`/${locale}/${area}/dashboard`}
+        href={`/${locale}/${config.area}/dashboard`}
         className="font-medium text-zinc-500 group-data-[header-theme=dark]/header:text-zinc-400"
       >
         {config.portalName}

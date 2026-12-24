@@ -4,12 +4,13 @@ import Image from 'next/image';
 import { useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import type { Area } from '@/shared/lib/rbac';
+import type { PortalConfig } from './portal-config-shared';
 import { PortalHeader } from './portal-header';
 import { PortalSidebar } from './portal-sidebar';
 
 type PortalShellClientProps = {
   locale: Locale;
-  area: Area;
+  config: PortalConfig;
   userSlot: React.ReactNode;
   collapsedUserSlot: React.ReactNode;
   headerUserSlot: React.ReactNode;
@@ -62,12 +63,13 @@ function TrainerBackdrop({ area }: { area: Area }) {
  */
 export function PortalShellClient({
   locale,
-  area,
+  config,
   userSlot,
   collapsedUserSlot,
   headerUserSlot,
   children,
 }: PortalShellClientProps) {
+  const area = config.area;
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const surfaceClass =
@@ -80,7 +82,7 @@ export function PortalShellClient({
     >
       <PortalSidebar
         locale={locale}
-        area={area}
+        config={config}
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed((value) => !value)}
         mobileOpen={mobileOpen}
@@ -94,7 +96,7 @@ export function PortalShellClient({
       >
         <PortalHeader
           locale={locale}
-          area={area}
+          config={config}
           onOpenMobileMenu={() => setMobileOpen(true)}
           headerUserSlot={headerUserSlot}
         />

@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { TrainerMessagesContent, TrainerMessagesSkeleton } from '@/features/trainers';
+import { TrainerMessagesContent, TrainerMessagesSkeleton } from '@/features/trainers/messages/components/trainer-messages';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default function Page({

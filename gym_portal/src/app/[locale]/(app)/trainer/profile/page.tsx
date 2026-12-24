@@ -1,10 +1,10 @@
 import { Suspense } from 'react';
+import { TrainerDashboardContent } from '@/features/trainers/dashboard/components/trainer-dashboard';
+import { TrainerDashboardSkeleton } from '@/features/trainers/dashboard/components/trainer-dashboard-skeleton';
 import {
-  TrainerDashboardContent,
-  TrainerDashboardSkeleton,
   TrainerProfileDialog,
   TrainerProfileModalSkeleton,
-} from '@/features/trainers';
+} from '@/features/trainers/profile/components/trainer-profile';
 import { defaultLocale, isLocale, type Locale } from '@/shared/i18n/config';
 
 export default async function TrainerProfilePage({

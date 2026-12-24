@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { MemberProgressContent, MemberProgressSkeleton } from '@/features/trainers';
+import { MemberProgressContent, MemberProgressSkeleton } from '@/features/trainers/progress/components/member-progress';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default function Page({

@@ -1,5 +1,8 @@
 import { Suspense } from 'react';
-import { TrainerProfileDialog, TrainerProfileModalSkeleton } from '@/features/trainers';
+import {
+  TrainerProfileDialog,
+  TrainerProfileModalSkeleton,
+} from '@/features/trainers/profile/components/trainer-profile';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 type Props = {

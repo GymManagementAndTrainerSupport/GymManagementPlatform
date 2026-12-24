@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
@@ -14,11 +15,19 @@ import { isAwaitingDecision, type AiDraft } from '../types/ai-drafts.types';
 import type { TrainerContext } from '../types/training-plans.types';
 import { BasedOn, ChangeDays, DRAFT_KIND_LABELS, DraftState, ProposedDays } from './ai-draft-parts';
 import { loadGeneratorContextAction } from '../actions';
-import { AiGenerator } from './ai-generator';
-import { DraftDecision } from './draft-decision';
-import { PlanForm } from './plan-form';
 import { formatPlanDate } from './plan-status';
-import { PlansError } from './training-plans';
+import { PlansError, TrainingPlansSkeleton } from './training-plans';
+
+const AiGenerator = dynamic(() => import('./ai-generator').then((mod) => mod.AiGenerator), {
+  loading: () => <TrainingPlansSkeleton />,
+});
+const DraftDecision = dynamic(
+  () => import('./draft-decision').then((mod) => mod.DraftDecision),
+  { loading: () => <div className="h-24 animate-pulse border border-white/10 bg-white/5" /> }
+);
+const PlanForm = dynamic(() => import('./plan-form').then((mod) => mod.PlanForm), {
+  loading: () => <TrainingPlansSkeleton />,
+});
 
 async function trainer(locale: Locale): Promise<TrainerContext> {
   await connection();

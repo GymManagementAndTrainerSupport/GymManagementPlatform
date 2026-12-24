@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
@@ -11,9 +12,19 @@ import {
   NotesFollowUpsUnavailableError,
 } from '../services/notes-followups.service';
 import type { NotesFollowUpsTab } from '../types/notes-followups.types';
-import { NewNoteCanvas } from './new-note-canvas';
-import { NoteDetailCanvas } from './note-detail-canvas';
-import { NotesFollowUpsExplorer } from './notes-followups-explorer';
+
+const NewNoteCanvas = dynamic(
+  () => import('./new-note-canvas').then((mod) => mod.NewNoteCanvas),
+  { loading: () => <NotesFollowUpsSkeleton /> }
+);
+const NoteDetailCanvas = dynamic(
+  () => import('./note-detail-canvas').then((mod) => mod.NoteDetailCanvas),
+  { loading: () => <NotesFollowUpsSkeleton /> }
+);
+const NotesFollowUpsExplorer = dynamic(
+  () => import('./notes-followups-explorer').then((mod) => mod.NotesFollowUpsExplorer),
+  { loading: () => <NotesFollowUpsSkeleton /> }
+);
 
 function resolveTab(raw: string | null | undefined): NotesFollowUpsTab {
   if (raw === 'reminders' || raw === 'history' || raw === 'follow-ups') return 'follow-ups';

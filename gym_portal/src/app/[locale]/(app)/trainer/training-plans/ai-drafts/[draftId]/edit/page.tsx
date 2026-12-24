@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
-import { AiDraftEditContent, TrainingPlansSkeleton } from '@/features/trainers';
+import { AiDraftEditContent } from '@/features/trainers/training-plans/components/ai-drafts';
+import { TrainingPlansSkeleton } from '@/features/trainers/training-plans/components/training-plans';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default function Page({

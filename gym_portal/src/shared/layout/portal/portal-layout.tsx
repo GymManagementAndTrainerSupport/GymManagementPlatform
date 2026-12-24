@@ -8,17 +8,19 @@ import type { Area } from '@/shared/lib/rbac';
 import { BuildingIcon, LogOutIcon } from '@/shared/ui/icons';
 import { platformFontVariables } from '@/shared/ui/platform-fonts';
 import { PortalAvatar } from './portal-avatar';
-import { PORTAL_CONFIGS } from './portal-config';
+import { loadPortalConfig } from './load-portal-config';
 import { PortalShellClient } from './portal-shell-client';
 import { PortalUserMenu } from './portal-user-menu';
 
 async function SidebarUserSlot({
   area,
   locale,
+  roleLabel,
   collapsed = false,
 }: {
   area: Area;
   locale: Locale;
+  roleLabel: string;
   collapsed?: boolean;
 }) {
   await connection();
@@ -26,7 +28,6 @@ async function SidebarUserSlot({
     requirePortalSession(locale, area),
     getDictionary(locale),
   ]);
-  const config = PORTAL_CONFIGS[area];
   const signOutLabel = dictionary.auth.signOut;
   const profileHref = `/${locale}/${area}/profile`;
 
@@ -34,7 +35,7 @@ async function SidebarUserSlot({
     <PortalUserMenu
       userName={session.user.fullName}
       avatarUrl={session.user.avatarUrl}
-      roleLabel={config.roleLabel}
+      roleLabel={roleLabel}
       gymName={session.gym?.name ?? null}
       subtitle={area === 'trainer' ? 'Profile' : undefined}
       profileHref={profileHref}
@@ -126,7 +127,7 @@ function HeaderUserFallback() {
  * Shared authenticated portal layout used by all six role portals.
  * Keeps `{children}` outside layout Suspense while isolating dynamic session and URL islands.
  */
-export function PortalLayout({
+export async function PortalLayout({
   area,
   rawLocale,
   children,
@@ -136,6 +137,7 @@ export function PortalLayout({
   children: React.ReactNode;
 }) {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+  const config = await loadPortalConfig(area);
   const surfaceClass =
     area === 'trainer' ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950';
 
@@ -146,15 +148,15 @@ export function PortalLayout({
     >
       <PortalShellClient
         locale={locale}
-        area={area}
+        config={config}
         userSlot={
           <Suspense fallback={<SidebarUserFallback />}>
-            <SidebarUserSlot area={area} locale={locale} />
+            <SidebarUserSlot area={area} locale={locale} roleLabel={config.roleLabel} />
           </Suspense>
         }
         collapsedUserSlot={
           <Suspense fallback={<SidebarUserFallback collapsed />}>
-            <SidebarUserSlot area={area} locale={locale} collapsed />
+            <SidebarUserSlot area={area} locale={locale} roleLabel={config.roleLabel} collapsed />
           </Suspense>
         }
         headerUserSlot={

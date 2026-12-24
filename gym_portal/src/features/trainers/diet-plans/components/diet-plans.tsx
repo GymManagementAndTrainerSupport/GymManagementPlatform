@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import { notFound, redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
@@ -18,10 +19,23 @@ import {
   getDietPlans,
 } from '../services/diet-plans.service';
 import type { DietTrainerContext } from '../types/diet-plans.types';
-import { AiDietGenerator } from './ai-diet-generator';
-import { DietPlanForm } from './diet-plan-form';
-import { DietPlanView } from './diet-plan-view';
-import { DietPlansExplorer } from './diet-plans-explorer';
+
+const AiDietGenerator = dynamic(
+  () => import('./ai-diet-generator').then((mod) => mod.AiDietGenerator),
+  { loading: () => <DietPlansSkeleton /> }
+);
+const DietPlanForm = dynamic(
+  () => import('./diet-plan-form').then((mod) => mod.DietPlanForm),
+  { loading: () => <DietPlansSkeleton /> }
+);
+const DietPlanView = dynamic(
+  () => import('./diet-plan-view').then((mod) => mod.DietPlanView),
+  { loading: () => <DietPlansSkeleton /> }
+);
+const DietPlansExplorer = dynamic(
+  () => import('./diet-plans-explorer').then((mod) => mod.DietPlansExplorer),
+  { loading: () => <DietPlansSkeleton /> }
+);
 
 export function DietPlansError({ error }: { error: unknown }) {
   return (

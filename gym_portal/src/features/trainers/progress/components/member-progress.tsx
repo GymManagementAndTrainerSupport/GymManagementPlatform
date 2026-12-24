@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
 import type { Locale } from '@/shared/i18n/config';
@@ -10,7 +11,11 @@ import {
   MemberProgressUnavailableError,
 } from '../services/member-progress.service';
 import type { ProgressTimeRange } from '../types/member-progress.types';
-import { MemberProgressExplorer } from './member-progress-explorer';
+
+const MemberProgressExplorer = dynamic(
+  () => import('./member-progress-explorer').then((mod) => mod.MemberProgressExplorer),
+  { loading: () => <MemberProgressSkeleton /> }
+);
 
 const RANGES: ProgressTimeRange[] = ['30d', '90d', 'all'];
 

@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
-import { TrainerDashboardContent, TrainerDashboardSkeleton } from '@/features/trainers';
+import { TrainerDashboardContent } from '@/features/trainers/dashboard/components/trainer-dashboard';
+import { TrainerDashboardSkeleton } from '@/features/trainers/dashboard/components/trainer-dashboard-skeleton';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

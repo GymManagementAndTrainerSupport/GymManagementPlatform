@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
 import type { Locale } from '@/shared/i18n/config';
@@ -8,7 +9,11 @@ import {
   getTrainerMessagesInbox,
   TrainerMessagesUnavailableError,
 } from '../services/trainer-messages.service';
-import { MessagesWorkspace } from './messages-workspace';
+
+const MessagesWorkspace = dynamic(
+  () => import('./messages-workspace').then((mod) => mod.MessagesWorkspace),
+  { loading: () => <TrainerMessagesSkeleton /> }
+);
 
 function TrainerMessagesError({ message }: { message: string }) {
   return (

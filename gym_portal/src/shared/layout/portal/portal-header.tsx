@@ -7,11 +7,14 @@ import type { Locale } from '@/shared/i18n/config';
 import type { Area } from '@/shared/lib/rbac';
 import { BellIcon, MenuIcon } from '@/shared/ui/icons';
 import { PortalBreadcrumbs, PortalBreadcrumbsFallback } from './portal-breadcrumbs';
-import { PORTAL_CONFIGS, resolvePortalRouteFromPathname } from './portal-config';
+import {
+  resolvePortalRouteFromConfigPathname,
+  type PortalConfig,
+} from './portal-config-shared';
 
 type PortalHeaderProps = {
   locale: Locale;
-  area: Area;
+  config: PortalConfig;
   onOpenMobileMenu: () => void;
   headerUserSlot: React.ReactNode;
 };
@@ -21,9 +24,9 @@ function isDarkHeaderRoute(area: Area): boolean {
   return area === 'trainer';
 }
 
-function PortalHeaderTitle({ area }: { area: Area }) {
+function PortalHeaderTitle({ config }: { config: PortalConfig }) {
   const pathname = usePathname();
-  const resolved = resolvePortalRouteFromPathname(area, pathname);
+  const resolved = resolvePortalRouteFromConfigPathname(config, pathname);
   const pageTitle = resolved?.label ?? 'Dashboard';
 
   return (
@@ -55,11 +58,11 @@ function PortalHeaderFrame({ area, children }: { area: Area; children: React.Rea
  */
 export function PortalHeader({
   locale,
-  area,
+  config,
   onOpenMobileMenu,
   headerUserSlot,
 }: PortalHeaderProps) {
-  const config = PORTAL_CONFIGS[area];
+  const area = config.area;
 
   const headerInner = (
     <>
@@ -74,8 +77,8 @@ export function PortalHeader({
         </button>
 
         <div className="min-w-0">
-          <Suspense fallback={<PortalBreadcrumbsFallback locale={locale} area={area} />}>
-            <PortalBreadcrumbs locale={locale} area={area} />
+          <Suspense fallback={<PortalBreadcrumbsFallback locale={locale} config={config} />}>
+            <PortalBreadcrumbs locale={locale} config={config} />
           </Suspense>
           <div className="mt-0.5 flex items-center gap-2.5">
             <Suspense
@@ -85,7 +88,7 @@ export function PortalHeader({
                 </span>
               }
             >
-              <PortalHeaderTitle area={area} />
+              <PortalHeaderTitle config={config} />
             </Suspense>
           </div>
         </div>

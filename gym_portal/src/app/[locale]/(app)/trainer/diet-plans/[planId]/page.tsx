@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { DietPlanViewContent, DietPlansSkeleton } from '@/features/trainers';
+import { DietPlanViewContent, DietPlansSkeleton } from '@/features/trainers/diet-plans/components/diet-plans';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default function Page({ params }: PageProps<'/[locale]/trainer/diet-plans/[planId]'>) {

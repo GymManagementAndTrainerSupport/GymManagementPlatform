@@ -1,6 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { AREAS, canAccessArea, type Role } from '@/shared/lib/rbac';
-import { PORTAL_CONFIGS, resolvePortalRoute, resolvePortalRouteFromPathname } from '../portal-config';
+import { loadPortalConfig } from '../load-portal-config';
+import {
+  PORTAL_CONFIGS,
+  resolvePortalRoute,
+  resolvePortalRouteFromConfig,
+  resolvePortalRouteFromConfigPathname,
+  resolvePortalRouteFromPathname,
+} from '../portal-config';
 
 describe('consolidated portal navigation config and RBAC', () => {
   it('defines consolidated sidebar navigation for all six portals with unique slugs', () => {
@@ -143,5 +152,71 @@ describe('consolidated portal navigation config and RBAC', () => {
       activeNavSlug: 'sales-payments',
     });
     expect(resolvePortalRoute('admin', 'non-existent-route')).toBeNull();
+  });
+
+  it('loads each portal config dynamically without pulling the monolithic config map into shell runtime files', async () => {
+    for (const area of AREAS) {
+      const loaded = await loadPortalConfig(area);
+      expect(loaded).toEqual(PORTAL_CONFIGS[area]);
+      expect(resolvePortalRouteFromConfig(loaded, 'dashboard')).toMatchObject({
+        slug: 'dashboard',
+        isDashboard: true,
+      });
+      expect(resolvePortalRouteFromConfigPathname(loaded, `/en/${area}/dashboard`)).toMatchObject({
+        slug: 'dashboard',
+        isDashboard: true,
+      });
+    }
+
+    const portalRuntimeFiles = [
+      'index.ts',
+      'coming-soon-page.tsx',
+      'portal-layout.tsx',
+      'portal-shell-client.tsx',
+      'portal-sidebar.tsx',
+      'portal-header.tsx',
+      'portal-breadcrumbs.tsx',
+      'portal-navigation.tsx',
+      'portal-tabs.tsx',
+    ];
+
+    for (const fileName of portalRuntimeFiles) {
+      const source = fs.readFileSync(path.join(process.cwd(), 'src/shared/layout/portal', fileName), 'utf8');
+      expect(source).not.toContain('PORTAL_CONFIGS');
+    }
+  });
+
+  it('keeps public/auth layouts free of portal imports and decouples trainer route pages from the monolithic barrel', () => {
+    const preAuthFiles = [
+      'src/app/[locale]/(public)/layout.tsx',
+      'src/app/[locale]/(auth)/layout.tsx',
+      'src/shared/layout/public/public-navbar.tsx',
+      'src/features/auth/pages/login-page.tsx',
+      'src/features/auth/components/login-form.tsx',
+    ];
+
+    for (const relPath of preAuthFiles) {
+      const source = fs.readFileSync(path.join(process.cwd(), relPath), 'utf8');
+      expect(source).not.toContain('@/shared/layout/portal');
+      expect(source).not.toContain('@/features/trainers');
+    }
+
+    const trainerRoutesRoot = path.join(process.cwd(), 'src/app/[locale]/(app)/trainer');
+    const collectPages = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) return collectPages(full);
+        return entry.name === 'page.tsx' ? [full] : [];
+      });
+
+    const trainerPages = [
+      ...collectPages(trainerRoutesRoot),
+      path.join(process.cwd(), 'src/app/[locale]/@modal/(.)trainer/profile/page.tsx'),
+    ];
+
+    for (const pagePath of trainerPages) {
+      const source = fs.readFileSync(pagePath, 'utf8');
+      expect(source).not.toMatch(/from\s+['"]@\/features\/trainers['"]/);
+    }
   });
 });

@@ -3,14 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { Locale } from '@/shared/i18n/config';
-import type { Area } from '@/shared/lib/rbac';
-import { resolvePortalRouteFromPathname, type PortalNavItem } from './portal-config';
+import {
+  resolvePortalRouteFromConfigPathname,
+  type PortalConfig,
+} from './portal-config-shared';
 import { PortalIcon } from './portal-icons';
 
 type PortalNavigationProps = {
   locale: Locale;
-  area: Area;
-  items: PortalNavItem[];
+  config: PortalConfig;
   collapsed?: boolean;
   onNavigate?: () => void;
   ariaLabel?: string;
@@ -18,8 +19,7 @@ type PortalNavigationProps = {
 
 function PortalNavigationList({
   locale,
-  area,
-  items,
+  config,
   activeSlug,
   collapsed = false,
   onNavigate,
@@ -31,8 +31,8 @@ function PortalNavigationList({
       className="flex-1 overflow-y-auto px-3 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <ul className="flex flex-col gap-0.5">
-        {items.map((item) => {
-          const href = `/${locale}/${area}/${item.slug}`;
+        {config.nav.map((item) => {
+          const href = `/${locale}/${config.area}/${item.slug}`;
           const active = activeSlug !== null && activeSlug === item.slug;
 
           return (
@@ -79,7 +79,7 @@ function PortalNavigationList({
  */
 export function PortalNavigation(props: PortalNavigationProps) {
   const pathname = usePathname();
-  const resolved = resolvePortalRouteFromPathname(props.area, pathname);
+  const resolved = resolvePortalRouteFromConfigPathname(props.config, pathname);
   const activeSlug = resolved?.activeNavSlug ?? 'dashboard';
   return <PortalNavigationList {...props} activeSlug={activeSlug} />;
 }

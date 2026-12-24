@@ -4,14 +4,13 @@ import Link from 'next/link';
 import { Suspense, useEffect, useRef } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import { siteConfig } from '@/shared/config/site';
-import type { Area } from '@/shared/lib/rbac';
 import { CloseIcon, PanelLeftCloseIcon, PanelLeftOpenIcon } from '@/shared/ui/icons';
-import { PORTAL_CONFIGS } from './portal-config';
+import type { PortalConfig } from './portal-config-shared';
 import { PortalNavigation, PortalNavigationFallback } from './portal-navigation';
 
 type PortalSidebarProps = {
   locale: Locale;
-  area: Area;
+  config: PortalConfig;
   collapsed: boolean;
   onToggleCollapse: () => void;
   mobileOpen: boolean;
@@ -26,7 +25,7 @@ type PortalSidebarProps = {
  */
 export function PortalSidebar({
   locale,
-  area,
+  config,
   collapsed,
   onToggleCollapse,
   mobileOpen,
@@ -34,7 +33,7 @@ export function PortalSidebar({
   userSlot,
   collapsedUserSlot,
 }: PortalSidebarProps) {
-  const config = PORTAL_CONFIGS[area];
+  const area = config.area;
   const drawerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -107,9 +106,9 @@ export function PortalSidebar({
         {brandBlock(collapsed)}
 
         <Suspense
-          fallback={<PortalNavigationFallback locale={locale} area={area} items={config.nav} collapsed={collapsed} />}
+          fallback={<PortalNavigationFallback locale={locale} config={config} collapsed={collapsed} />}
         >
-          <PortalNavigation locale={locale} area={area} items={config.nav} collapsed={collapsed} />
+          <PortalNavigation locale={locale} config={config} collapsed={collapsed} />
         </Suspense>
 
         <div
@@ -183,16 +182,14 @@ export function PortalSidebar({
           fallback={
             <PortalNavigationFallback
               locale={locale}
-              area={area}
-              items={config.nav}
+              config={config}
               onNavigate={onCloseMobile}
             />
           }
         >
           <PortalNavigation
             locale={locale}
-            area={area}
-            items={config.nav}
+            config={config}
             onNavigate={onCloseMobile}
           />
         </Suspense>

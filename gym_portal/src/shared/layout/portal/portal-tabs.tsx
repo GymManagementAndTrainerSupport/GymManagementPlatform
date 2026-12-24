@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useId, useRef } from 'react';
 import { buttonClassName } from '@/shared/ui/button';
 import { ArrowRightIcon } from '@/shared/ui/icons';
-import type { PortalTabDef } from './portal-config';
+import type { PortalTabDef } from './portal-config-shared';
 import { PortalIcon } from './portal-icons';
 
 type PortalTabsProps = {

@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -5,9 +6,18 @@ import { defaultLocale, isLocale, type Locale } from '@/shared/i18n/config';
 import type { Area } from '@/shared/lib/rbac';
 import { buttonClassName } from '@/shared/ui/button';
 import { ArrowRightIcon, ClockIcon } from '@/shared/ui/icons';
-import { PORTAL_CONFIGS, resolvePortalRoute } from './portal-config';
+import { loadPortalConfig } from './load-portal-config';
+import { resolvePortalRouteFromConfig } from './portal-config-shared';
 import { PortalIcon, type PortalIconName } from './portal-icons';
-import { PortalTabs } from './portal-tabs';
+
+const LazyPortalTabs = dynamic(
+  () => import('./portal-tabs').then((mod) => mod.PortalTabs),
+  {
+    loading: () => (
+      <div className="h-96 animate-pulse rounded-xl border border-zinc-200 bg-zinc-50" />
+    ),
+  }
+);
 
 type ComingSoonPageProps = {
   featureName: string;
@@ -116,9 +126,9 @@ export function ComingSoonPage({
 }
 
 /**
- * Resolves a portal route slug from `PORTAL_CONFIGS` and renders either tabbed sections or `ComingSoonPage` (or 404).
+ * Resolves a portal route slug from the portal's config and renders either lazy-loaded tabbed sections or `ComingSoonPage` (or 404).
  */
-export function PortalFeaturePlaceholder({
+export async function PortalFeaturePlaceholder({
   area,
   locale,
   slug,
@@ -127,10 +137,10 @@ export function PortalFeaturePlaceholder({
   locale: Locale;
   slug: string;
 }) {
-  const route = resolvePortalRoute(area, slug);
+  const config = await loadPortalConfig(area);
+  const route = resolvePortalRouteFromConfig(config, slug);
   if (!route) notFound();
 
-  const config = PORTAL_CONFIGS[area];
   const dashboardHref = `/${locale}/${area}/dashboard`;
 
   if (route.tabs && route.tabs.length > 0) {
@@ -138,7 +148,7 @@ export function PortalFeaturePlaceholder({
       <Suspense
         fallback={<div className="h-96 animate-pulse rounded-xl border border-zinc-200 bg-zinc-50" />}
       >
-        <PortalTabs
+        <LazyPortalTabs
           portalName={config.portalName}
           pageTitle={route.label}
           pageDescription={route.description}

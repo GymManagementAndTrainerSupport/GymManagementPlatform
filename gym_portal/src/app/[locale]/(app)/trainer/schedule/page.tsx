@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { TrainerScheduleContent, TrainerScheduleSkeleton } from '@/features/trainers';
+import { TrainerScheduleContent, TrainerScheduleSkeleton } from '@/features/trainers/schedule/components/trainer-schedule';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default function Page({
