@@ -1575,6 +1575,13 @@ export const PORTAL_CONFIGS: Record<Area, PortalConfig> = {
         activeNavSlug: 'diet-plans',
       },
       {
+        slug: 'notes-followups/notes/new',
+        label: 'New Client Note',
+        icon: 'voids',
+        description: 'Write a private coaching observation for an assigned member.',
+        activeNavSlug: 'notes-followups',
+      },
+      {
         slug: 'clients',
         label: 'My Members',
         icon: 'managers',

@@ -113,3 +113,21 @@ export {
   upsertAvailabilitySlot,
 } from './schedule/services/trainer-schedule.service';
 export type * from './schedule/types/trainer-schedule.types';
+export {
+  ClientNoteDetailContent,
+  NewClientNoteContent,
+  NotesFollowUpsContent,
+  NotesFollowUpsSkeleton,
+} from './notes-followups/components/notes-followups';
+export {
+  createClientNote,
+  createFollowUpTask,
+  deleteClientNote,
+  getClientNote,
+  getNotesFollowUpsData,
+  NotesFollowUpsUnavailableError,
+  setFollowUpTaskStatus,
+  updateClientNote,
+  updateFollowUpTask,
+} from './notes-followups/services/notes-followups.service';
+export type * from './notes-followups/types/notes-followups.types';
