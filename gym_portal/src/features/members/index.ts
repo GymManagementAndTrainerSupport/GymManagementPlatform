@@ -40,3 +40,14 @@ export {
 } from './membership/services/member-qr.service';
 export { simulateMembershipRenewal } from './membership/services/membership-renewal.service';
 export type * from './membership/types/membership.types';
+export {
+  MemberTrainingContent,
+  MemberTrainingSkeleton,
+} from './training/components/member-training';
+export {
+  buildMemberTrainingData,
+  getMemberTrainingPageData,
+  MemberTrainingUnavailableError,
+  submitWorkoutCompletionLog,
+} from './training/services/member-training.service';
+export type * from './training/types/member-training.types';
