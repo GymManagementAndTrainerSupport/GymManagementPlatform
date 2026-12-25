@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
 import type { Locale } from '@/shared/i18n/config';
@@ -10,11 +9,7 @@ import {
   ScheduleUnavailableError,
 } from '../services/trainer-schedule.service';
 import type { ScheduleTab } from '../types/trainer-schedule.types';
-
-const ScheduleExplorer = dynamic(
-  () => import('./schedule-explorer').then((mod) => mod.ScheduleExplorer),
-  { loading: () => <TrainerScheduleSkeleton /> }
-);
+import { ScheduleExplorer } from './schedule-explorer';
 
 function resolveTab(raw: string | null | undefined): ScheduleTab {
   if (raw === 'availability') return 'availability';

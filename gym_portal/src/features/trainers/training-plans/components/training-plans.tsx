@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import { notFound, redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
@@ -13,17 +12,9 @@ import {
   getWorkoutPlan,
 } from '../services/training-plans.service';
 import type { TrainerContext } from '../types/training-plans.types';
-
-const PlanForm = dynamic(() => import('./plan-form').then((mod) => mod.PlanForm), {
-  loading: () => <TrainingPlansSkeleton />,
-});
-const PlanView = dynamic(() => import('./plan-view').then((mod) => mod.PlanView), {
-  loading: () => <TrainingPlansSkeleton />,
-});
-const PlansExplorer = dynamic(
-  () => import('./plans-explorer').then((mod) => mod.PlansExplorer),
-  { loading: () => <TrainingPlansSkeleton /> }
-);
+import { PlanForm } from './plan-form';
+import { PlanView } from './plan-view';
+import { PlansExplorer } from './plans-explorer';
 
 export function PlansError({ error }: { error: unknown }) {
   return (

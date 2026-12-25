@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
 import type { Locale } from '@/shared/i18n/config';
@@ -9,12 +8,8 @@ import {
   getTrainerMembers,
 } from '../services/trainer-members.service';
 import type { TrainerMembersData } from '../types/trainer-members.types';
+import { MembersExplorer } from './members-explorer';
 import { glassPanel, pageTitle } from './styles';
-
-const MembersExplorer = dynamic(
-  () => import('./members-explorer').then((mod) => mod.MembersExplorer),
-  { loading: () => <TrainerMembersSkeleton /> }
-);
 
 function MembersError({ message }: { message: string }) {
   return (

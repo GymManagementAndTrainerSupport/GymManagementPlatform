@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -9,14 +8,10 @@ import { ArrowRightIcon, ClockIcon } from '@/shared/ui/icons';
 import { loadPortalConfig } from './load-portal-config';
 import { resolvePortalRouteFromConfig } from './portal-config-shared';
 import { PortalIcon, type PortalIconName } from './portal-icons';
+import { PortalTabs } from './portal-tabs';
 
 const placeholderSkeleton = (
   <div className="h-96 animate-pulse border border-white/15 bg-white/10 backdrop-blur-md" />
-);
-
-const LazyPortalTabs = dynamic(
-  () => import('./portal-tabs').then((mod) => mod.PortalTabs),
-  { loading: () => placeholderSkeleton }
 );
 
 type ComingSoonPageProps = {
@@ -142,7 +137,7 @@ export async function PortalFeaturePlaceholder({
   if (route.tabs && route.tabs.length > 0) {
     return (
       <Suspense fallback={placeholderSkeleton}>
-        <LazyPortalTabs
+        <PortalTabs
           portalName={config.portalName}
           pageTitle={route.label}
           pageDescription={route.description}

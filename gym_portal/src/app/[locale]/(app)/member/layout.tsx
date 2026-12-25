@@ -1,4 +1,5 @@
 import { PortalLayout } from '@/shared/layout/portal';
+import { memberPortalConfig } from '@/shared/layout/portal/configs/member.config';
 
 export default async function MemberPortalLayout({
   children,
@@ -9,7 +10,7 @@ export default async function MemberPortalLayout({
 }) {
   const { locale } = await params;
   return (
-    <PortalLayout area="member" rawLocale={locale}>
+    <PortalLayout config={memberPortalConfig} rawLocale={locale}>
       {children}
     </PortalLayout>
   );

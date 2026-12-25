@@ -1,4 +1,5 @@
 import { PortalLayout } from '@/shared/layout/portal';
+import { trainerPortalConfig } from '@/shared/layout/portal/configs/trainer.config';
 
 export default async function TrainerPortalLayout({
   children,
@@ -9,7 +10,7 @@ export default async function TrainerPortalLayout({
 }) {
   const { locale } = await params;
   return (
-    <PortalLayout area="trainer" rawLocale={locale}>
+    <PortalLayout config={trainerPortalConfig} rawLocale={locale}>
       {children}
     </PortalLayout>
   );

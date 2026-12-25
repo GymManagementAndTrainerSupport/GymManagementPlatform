@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
@@ -9,11 +8,7 @@ import {
   getTrainerProfileData,
   TrainerProfileUnavailableError,
 } from '../services/trainer-profile.service';
-
-const TrainerProfileModal = dynamic(
-  () => import('./trainer-profile-modal').then((mod) => mod.TrainerProfileModal),
-  { loading: () => <TrainerProfileModalSkeleton /> }
-);
+import { TrainerProfileModal } from './trainer-profile-modal';
 
 function ProfileUnavailableDialog({
   locale,

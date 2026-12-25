@@ -8,7 +8,7 @@ import type { Area } from '@/shared/lib/rbac';
 import { BuildingIcon, LogOutIcon } from '@/shared/ui/icons';
 import { platformFontVariables } from '@/shared/ui/platform-fonts';
 import { PortalAvatar } from './portal-avatar';
-import { loadPortalConfig } from './load-portal-config';
+import type { PortalConfig } from './portal-config-shared';
 import { PortalShellClient } from './portal-shell-client';
 import { PortalUserMenu } from './portal-user-menu';
 
@@ -122,19 +122,20 @@ function HeaderUserFallback() {
 
 /**
  * Shared authenticated portal layout used by all six role portals.
- * Keeps `{children}` outside layout Suspense while isolating dynamic session and URL islands.
+ * Stays synchronous so `{children}` is never gated behind an async boundary;
+ * session-dependent sidebar and header slots stream inside their own `<Suspense>` bounds.
  */
-export async function PortalLayout({
-  area,
+export function PortalLayout({
+  config,
   rawLocale,
   children,
 }: {
-  area: Area;
+  config: PortalConfig;
   rawLocale: string;
   children: React.ReactNode;
 }) {
+  const area = config.area;
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
-  const config = await loadPortalConfig(area);
 
   return (
     <div

@@ -1,4 +1,5 @@
 import { PortalLayout } from '@/shared/layout/portal';
+import { deskPortalConfig } from '@/shared/layout/portal/configs/desk.config';
 
 export default async function DeskPortalLayout({
   children,
@@ -9,7 +10,7 @@ export default async function DeskPortalLayout({
 }) {
   const { locale } = await params;
   return (
-    <PortalLayout area="desk" rawLocale={locale}>
+    <PortalLayout config={deskPortalConfig} rawLocale={locale}>
       {children}
     </PortalLayout>
   );
