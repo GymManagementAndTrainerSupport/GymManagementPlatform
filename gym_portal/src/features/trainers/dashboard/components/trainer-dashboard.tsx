@@ -1,32 +1,17 @@
 import { connection } from 'next/server';
 import { requirePortalSession } from '@/features/auth';
+import { PortalErrorState } from '@/shared/layout/portal/portal-error-state';
 import type { Locale } from '@/shared/i18n/config';
-import { AlertCircleIcon } from '@/shared/ui/icons';
 import {
   getTrainerDashboardData,
   TrainerDashboardUnavailableError,
 } from '../services/trainer-dashboard.service';
 import type { TrainerDashboardData } from '../types/trainer-dashboard.types';
-import { DashboardRetryButton } from './dashboard-retry-button';
 import { OverviewCards } from './overview-cards';
 import { WelcomeHeader } from './welcome-header';
 
 function TrainerDashboardError({ message }: { message: string }) {
-  return (
-    <section
-      role="alert"
-      className="rounded border border-rose-300/40 bg-white/15 p-6 text-center text-white backdrop-blur-md sm:p-10"
-    >
-      <div className="mx-auto grid size-11 place-items-center rounded border border-rose-300/40 bg-rose-500/20 text-rose-200">
-        <AlertCircleIcon className="size-5" />
-      </div>
-      <h2 className="mt-4 text-base font-semibold text-white">Unable to load Trainer Dashboard</h2>
-      <p className="mx-auto mt-1.5 max-w-md text-sm text-white/80">{message}</p>
-      <div className="mt-5 flex justify-center">
-        <DashboardRetryButton />
-      </div>
-    </section>
-  );
+  return <PortalErrorState title="Unable to load Trainer Dashboard" message={message} />;
 }
 
 export function TrainerDashboardView({

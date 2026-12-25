@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Locale } from '@/shared/i18n/config';
+import { portalInteractiveCard } from '@/shared/layout/portal/portal-styles';
 import {
   BellIcon,
   CalendarIcon,
@@ -68,7 +69,7 @@ export function OverviewCards({
           <Link
             key={card.key}
             href={card.href}
-            className="focus-visible:outline-brand-400 flex flex-col justify-between rounded border border-white/20 bg-white/10 p-5 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/15 backdrop-blur-md ring-inset motion-safe:transition-colors hover:border-white/35 hover:bg-white/15 focus-visible:outline-2"
+            className={`${portalInteractiveCard} flex flex-col justify-between`}
           >
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-medium tracking-[0.04em] text-white/80 uppercase">
