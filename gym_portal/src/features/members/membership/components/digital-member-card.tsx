@@ -8,6 +8,7 @@ import { MEMBERSHIP_STATUS_META } from '@/shared/layout/portal/portal-status-pil
 import { portalGlassPanel } from '@/shared/layout/portal/portal-styles';
 import { QrCodeSvg } from '@/shared/ui/qr-code-svg';
 import { CloseIcon, Maximize2Icon, RefreshCwIcon } from '@/shared/ui/icons';
+import { PlatformEmblem } from '@/shared/ui/platform-emblem';
 import { formatLongDate } from '@/shared/utils/format-date';
 import type { MemberMembershipDetails, MemberQrCredential } from '../types/membership.types';
 
@@ -24,33 +25,7 @@ function GymBrandEmblem({ gymLogoUrl }: { gymLogoUrl: string | null }) {
       </span>
     );
   }
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 64 64"
-      className="text-brand-400 size-10 shrink-0 sm:size-11"
-      fill="none"
-    >
-      {/* Back dumbbell plate */}
-      <circle cx="21" cy="25" r="11" fill="currentColor" opacity="0.55" />
-      {/* Front dumbbell plate with dark inner rim and hub */}
-      <circle cx="27" cy="28" r="11.5" fill="#151c31" />
-      <circle cx="27" cy="28" r="10.2" fill="currentColor" />
-      <circle cx="27" cy="28" r="6" fill="#151c31" />
-      <circle cx="27" cy="28" r="2.1" stroke="currentColor" strokeWidth="1.4" />
-      {/* Flexed bicep & curling forearm */}
-      <path
-        d="M25 38.5c3.5 3.6 8.5 7.5 14 7.8 5.2.3 9.7-2.6 12.2-6.8 1.5-2.6 1.6-6.2.1-8.8 1.8 1 3.7 2.5 4.8 4.4-1.5-5.6-4.5-9.2-8.4-11.2 1.8-2.9 4.5-5 7.8-6-4.6-.4-8.8 1.4-11.3 5.2-1.8 2.6-2 6-.3 8.8-2.8-1.4-6.3-.8-8.2 1.8-1.3 1.7-1.6 3.7-.7 5.6 1.7-1.7 4.4-2.1 6.7-.9 2 1.1 2.9 3.3 2.1 5.1-3.8-.5-7.4-2.6-10.3-5.2-2.7-.2-5.7-.3-8.5.2Z"
-        fill="currentColor"
-      />
-      <path
-        d="M39.5 29.8c2.6.2 4.8 2 5.3 4.6"
-        stroke="#151c31"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <PlatformEmblem className="text-brand-400 size-10 shrink-0 sm:size-11" />;
 }
 
 function MemberPassCardBody({

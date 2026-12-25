@@ -5,6 +5,7 @@ import { Suspense, useEffect, useRef } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import { siteConfig } from '@/shared/config/site';
 import { CloseIcon, PanelLeftCloseIcon, PanelLeftOpenIcon } from '@/shared/ui/icons';
+import { PlatformEmblem } from '@/shared/ui/platform-emblem';
 import type { PortalConfig } from './portal-config-shared';
 import { PortalNavigation, PortalNavigationFallback } from './portal-navigation';
 
@@ -60,35 +61,40 @@ export function PortalSidebar({
     };
   }, [mobileOpen, onCloseMobile]);
 
+  const expandedBrandLink = (onClick?: () => void) => (
+    <Link
+      href={`/${locale}/${area}/dashboard`}
+      onClick={onClick}
+      className="focus-visible:outline-brand-400 flex min-w-0 items-center gap-2.5 rounded focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <PlatformEmblem className="text-brand-400 size-10 shrink-0" />
+      <span className="min-w-0">
+        <span className="block truncate text-base leading-tight font-black tracking-tight text-white">
+          {siteConfig.name}
+        </span>
+        <span className="text-brand-400 mt-0.5 block truncate text-[11px] font-bold tracking-[0.12em] uppercase">
+          {config.portalName}
+        </span>
+      </span>
+    </Link>
+  );
+
   const brandBlock = (isCollapsed: boolean) => (
     <div
       className={`flex h-16 shrink-0 items-center border-b border-white/10 ${
         isCollapsed ? 'justify-center px-2' : 'justify-between gap-3 px-4'
       }`}
     >
-      {!isCollapsed && (
-        <Link
-          href={`/${locale}/${area}/dashboard`}
-          onClick={mobileOpen ? onCloseMobile : undefined}
-          className="focus-visible:outline-brand-400 min-w-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          <span className="block truncate text-base font-black tracking-tight text-white">
-            {siteConfig.name}
-          </span>
-          <span className="text-brand-400 mt-0.5 block truncate text-[11px] font-bold tracking-[0.12em] uppercase">
-            {config.portalName}
-          </span>
-        </Link>
-      )}
+      {!isCollapsed && expandedBrandLink(mobileOpen ? onCloseMobile : undefined)}
 
       {isCollapsed && (
         <Link
           href={`/${locale}/${area}/dashboard`}
-          title={config.portalName}
-          aria-label={config.portalName}
-          className="bg-brand-400/15 text-brand-300 border-brand-400/30 grid size-9 place-items-center rounded-md border text-xs font-black tracking-wider uppercase"
+          title={`${siteConfig.name} · ${config.portalName}`}
+          aria-label={`${siteConfig.name} · ${config.portalName}`}
+          className="focus-visible:outline-brand-400 grid size-10 place-items-center rounded-md hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors"
         >
-          {config.roleLabel.slice(0, 2)}
+          <PlatformEmblem className="text-brand-400 size-9" />
         </Link>
       )}
     </div>
@@ -156,18 +162,7 @@ export function PortalSidebar({
         }`}
       >
         <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4">
-          <Link
-            href={`/${locale}/${area}/dashboard`}
-            onClick={onCloseMobile}
-            className="min-w-0"
-          >
-            <span className="block truncate text-base font-black tracking-tight text-white">
-              {siteConfig.name}
-            </span>
-            <span className="text-brand-400 mt-0.5 block truncate text-[11px] font-bold tracking-[0.12em] uppercase">
-              {config.portalName}
-            </span>
-          </Link>
+          {expandedBrandLink(onCloseMobile)}
           <button
             type="button"
             onClick={onCloseMobile}
