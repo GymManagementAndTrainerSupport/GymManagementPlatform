@@ -10,4 +10,33 @@ export {
   getMemberDashboardData,
   MemberDashboardUnavailableError,
 } from './dashboard/services/member-dashboard.service';
-export type * from './dashboard/types/member-dashboard.types';
+export type {
+  MemberAppointmentStatus,
+  MemberAppointmentType,
+  MemberDashboardData,
+  MemberDashboardDataset,
+  MemberMembershipRecord,
+  MemberMembershipSummary,
+  MemberProfileSummary,
+  MemberRecentProgressRecord,
+  MemberRecentProgressSummary,
+  MemberUpcomingAppointmentRecord,
+  MemberWorkoutOverview,
+  MemberWorkoutOverviewRecord,
+  MembershipStatus,
+} from './dashboard/types/member-dashboard.types';
+export {
+  MemberMembershipContent,
+  MemberMembershipSkeleton,
+} from './membership/components/member-membership';
+export {
+  getMemberMembershipPageData,
+  MembershipUnavailableError,
+} from './membership/services/membership.service';
+export {
+  generateMemberQrCredential,
+  parseMemberQrString,
+  verifyMemberQrPayload,
+} from './membership/services/member-qr.service';
+export { simulateMembershipRenewal } from './membership/services/membership-renewal.service';
+export type * from './membership/types/membership.types';
