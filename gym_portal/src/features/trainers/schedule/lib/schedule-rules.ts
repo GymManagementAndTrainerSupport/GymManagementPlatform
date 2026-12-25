@@ -1,3 +1,11 @@
+import {
+  addDaysIso,
+  DAY_NAMES,
+  DAY_SHORT_NAMES,
+  dayOfWeekFromIsoDate,
+  WEEKDAY_ORDER,
+  weekDatesFor,
+} from '@/shared/utils/calendar-week';
 import type { AppointmentStatus } from '../../dashboard/types/trainer-dashboard.types';
 import type {
   AppointmentFieldErrors,
@@ -5,30 +13,16 @@ import type {
   AvailabilityFieldErrors,
   AvailabilityInput,
   AvailabilitySlot,
-  DayOfWeek,
   ScheduledAppointment,
 } from '../types/trainer-schedule.types';
 
-export const WEEKDAY_ORDER: DayOfWeek[] = [1, 2, 3, 4, 5, 6, 0];
-
-export const DAY_NAMES: Record<DayOfWeek, string> = {
-  0: 'Sunday',
-  1: 'Monday',
-  2: 'Tuesday',
-  3: 'Wednesday',
-  4: 'Thursday',
-  5: 'Friday',
-  6: 'Saturday',
-};
-
-export const DAY_SHORT_NAMES: Record<DayOfWeek, string> = {
-  0: 'Sun',
-  1: 'Mon',
-  2: 'Tue',
-  3: 'Wed',
-  4: 'Thu',
-  5: 'Fri',
-  6: 'Sat',
+export {
+  addDaysIso,
+  DAY_NAMES,
+  DAY_SHORT_NAMES,
+  dayOfWeekFromIsoDate,
+  WEEKDAY_ORDER,
+  weekDatesFor,
 };
 
 export const ACTIVE_APPOINTMENT_STATUSES: AppointmentStatus[] = [
@@ -80,26 +74,7 @@ export function timeContains(outerStart: string, outerEnd: string, innerStart: s
   return o1 <= i1 && i2 <= o2;
 }
 
-export function dayOfWeekFromIsoDate(isoDate: string): DayOfWeek | null {
-  if (!DATE_RE.test(isoDate)) return null;
-  const parsed = new Date(`${isoDate}T12:00:00Z`);
-  if (Number.isNaN(parsed.getTime())) return null;
-  return parsed.getUTCDay() as DayOfWeek;
-}
-
-export function addDaysIso(isoDate: string, days: number): string {
-  const base = new Date(`${isoDate}T12:00:00Z`);
-  base.setUTCDate(base.getUTCDate() + days);
-  return base.toISOString().slice(0, 10);
-}
-
-/** Returns ISO YYYY-MM-DD dates for Monday..Sunday containing `isoDate`. */
-export function weekDatesFor(isoDate: string): string[] {
-  const dow = dayOfWeekFromIsoDate(isoDate) ?? 1;
-  const offsetFromMonday = dow === 0 ? -6 : 1 - dow;
-  const monday = addDaysIso(isoDate, offsetFromMonday);
-  return Array.from({ length: 7 }, (_, i) => addDaysIso(monday, i));
-}
+// Date helpers re-exported from @/shared/utils/calendar-week.
 
 export function validateAppointmentInput(
   input: AppointmentInput,

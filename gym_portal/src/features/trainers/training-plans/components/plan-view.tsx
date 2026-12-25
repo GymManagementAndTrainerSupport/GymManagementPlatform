@@ -1,17 +1,13 @@
 import Link from 'next/link';
 import type { Locale } from '@/shared/i18n/config';
+import { formatRestDuration } from '@/shared/utils/format-duration';
 import { quietButton } from '../../members/components/styles';
 import { exercisesByDay, isEditable, trainingDays } from '../lib/plan-rules';
 import type { WorkoutPlan } from '../types/training-plans.types';
 import { PlanOrigin, PlanStatus, formatPlanDate } from './plan-status';
 import { PlanStatusActions } from './plan-status-actions';
 
-const rest = (seconds: number | null) =>
-  seconds === null
-    ? '—'
-    : seconds >= 60 && seconds % 60 === 0
-      ? `${seconds / 60} min`
-      : `${seconds} s`;
+const rest = formatRestDuration;
 
 /** One plan, read-only: summary, actions and the exercises day by day. */
 export function PlanView({ locale, plan }: { locale: Locale; plan: WorkoutPlan }) {
