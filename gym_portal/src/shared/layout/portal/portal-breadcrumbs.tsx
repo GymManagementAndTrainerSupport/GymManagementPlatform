@@ -22,23 +22,17 @@ export function PortalBreadcrumbs({
   const dashboardHref = `/${locale}/${config.area}/dashboard`;
 
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className="flex items-center gap-1.5 text-xs text-zinc-500 group-data-[header-theme=dark]/header:text-zinc-400"
-    >
+    <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-400">
       <Link
         href={dashboardHref}
-        className="focus-visible:outline-brand-600 rounded font-medium motion-safe:transition-colors hover:text-zinc-900 focus-visible:outline-2 group-data-[header-theme=dark]/header:hover:text-white"
+        className="focus-visible:outline-brand-400 rounded font-medium motion-safe:transition-colors hover:text-white focus-visible:outline-2"
       >
         {config.portalName}
       </Link>
       {!resolved?.isDashboard && (
         <>
-          <ChevronRightIcon className="size-3.5 text-zinc-400" />
-          <span
-            aria-current="page"
-            className="truncate font-semibold text-zinc-900 group-data-[header-theme=dark]/header:text-white"
-          >
+          <ChevronRightIcon className="size-3.5 text-zinc-500" />
+          <span aria-current="page" className="truncate font-semibold text-white">
             {currentLabel}
           </span>
         </>
@@ -55,13 +49,10 @@ export function PortalBreadcrumbsFallback({
   config: PortalConfig;
 }) {
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className="flex items-center gap-1.5 text-xs text-zinc-500 group-data-[header-theme=dark]/header:text-zinc-400"
-    >
+    <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-400">
       <Link
         href={`/${locale}/${config.area}/dashboard`}
-        className="font-medium text-zinc-500 group-data-[header-theme=dark]/header:text-zinc-400"
+        className="font-medium text-zinc-400"
       >
         {config.portalName}
       </Link>

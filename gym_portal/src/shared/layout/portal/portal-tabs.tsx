@@ -57,16 +57,16 @@ export function PortalTabs({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-zinc-200 bg-white shadow-sm">
-        <div className="border-b border-zinc-100 px-5 py-4 sm:px-6">
+      <div className="border border-white/20 bg-white/10 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/15 ring-inset backdrop-blur-md">
+        <div className="border-b border-white/15 px-5 py-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold tracking-tight text-zinc-950 sm:text-xl">
+              <h2 className="font-heading text-xl font-semibold tracking-[0.02em] text-white uppercase sm:text-2xl">
                 {pageTitle}
               </h2>
-              <p className="mt-1 text-sm text-zinc-600">{pageDescription}</p>
+              <p className="mt-1 text-sm text-white/75">{pageDescription}</p>
             </div>
-            <span className="text-brand-700 border-brand-500/25 bg-brand-400/10 rounded-full border px-3 py-1 text-xs font-bold tracking-[0.08em] uppercase">
+            <span className="border-brand-400/30 bg-brand-400/10 text-brand-300 border px-3 py-1 text-xs font-bold tracking-[0.08em] uppercase">
               {tabs.length} Sections · Coming Soon
             </span>
           </div>
@@ -85,7 +85,7 @@ export function PortalTabs({
             else return;
             event.preventDefault();
           }}
-          className="flex gap-1 overflow-x-auto border-b border-zinc-200 px-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
+          className="flex gap-1 overflow-x-auto border-b border-white/15 bg-black/25 px-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
         >
           {tabs.map((tab, index) => {
             const selected = index === activeIndex;
@@ -102,15 +102,15 @@ export function PortalTabs({
                 aria-controls={`${baseId}-panel`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => selectTab(index)}
-                className={`focus-visible:outline-brand-600 relative inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm whitespace-nowrap motion-safe:transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 ${
+                className={`focus-visible:outline-brand-400 relative inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm whitespace-nowrap motion-safe:transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 ${
                   selected
-                    ? 'border-brand-600 font-semibold text-zinc-950'
-                    : 'border-transparent font-medium text-zinc-500 hover:border-zinc-300 hover:text-zinc-900'
+                    ? 'border-brand-400 font-semibold text-white'
+                    : 'border-transparent font-medium text-white/60 hover:border-white/30 hover:text-white'
                 }`}
               >
                 <PortalIcon
                   name={tab.icon}
-                  className={`size-4 ${selected ? 'text-brand-600' : 'text-zinc-400'}`}
+                  className={`size-4 ${selected ? 'text-brand-400' : 'text-white/50'}`}
                 />
                 <span>{tab.label}</span>
               </button>
@@ -125,23 +125,23 @@ export function PortalTabs({
           className="p-6 sm:p-10"
         >
           <div className="mx-auto max-w-xl py-4 text-center sm:py-6">
-            <div className="border-brand-500/25 bg-brand-400/15 text-brand-700 mx-auto grid size-14 place-items-center rounded-xl border">
+            <div className="border-brand-400/30 bg-brand-400/15 text-brand-300 mx-auto grid size-14 place-items-center border">
               <PortalIcon name={activeTab.icon} className="size-7" />
             </div>
 
-            <p className="text-brand-700 mt-5 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-bold tracking-[0.12em] uppercase">
+            <p className="text-brand-400 mt-5 inline-flex items-center gap-1.5 border border-white/15 bg-black/45 px-3 py-1 text-xs font-bold tracking-[0.12em] uppercase">
               {portalName} · {pageTitle}
             </p>
 
-            <h3 className="mt-4 text-2xl font-bold tracking-tight text-zinc-950">
+            <h3 className="font-heading mt-4 text-2xl font-semibold tracking-[0.02em] text-white uppercase">
               {activeTab.label}
             </h3>
 
-            <p className="mt-2 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+            <p className="mt-2 text-xs font-semibold tracking-[0.12em] text-white/60 uppercase">
               Coming Soon
             </p>
 
-            <p className="mt-3 text-[15px] leading-relaxed text-zinc-600">
+            <p className="mt-3 text-[15px] leading-relaxed text-white/80">
               {activeTab.description}
             </p>
 

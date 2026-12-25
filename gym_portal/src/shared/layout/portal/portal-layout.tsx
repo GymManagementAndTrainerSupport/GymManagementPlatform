@@ -37,7 +37,7 @@ async function SidebarUserSlot({
       avatarUrl={session.user.avatarUrl}
       roleLabel={roleLabel}
       gymName={session.gym?.name ?? null}
-      subtitle={area === 'trainer' ? 'Profile' : undefined}
+      subtitle="Profile"
       profileHref={profileHref}
       collapsed={collapsed}
       logoutSlot={
@@ -83,20 +83,17 @@ async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) 
     <div className="flex items-center gap-3">
       {session.gym?.name && (
         <>
-          <span className="hidden items-center gap-1.5 text-xs font-medium text-zinc-500 group-data-[header-theme=dark]/header:text-zinc-400 md:inline-flex">
-            <BuildingIcon className="size-3.5 text-zinc-400 group-data-[header-theme=dark]/header:text-zinc-500" />
+          <span className="hidden items-center gap-1.5 text-xs font-medium text-zinc-400 md:inline-flex">
+            <BuildingIcon className="size-3.5 text-zinc-500" />
             <span>{session.gym.name}</span>
           </span>
-          <span
-            aria-hidden="true"
-            className="hidden h-4 w-px bg-zinc-200 group-data-[header-theme=dark]/header:bg-white/15 md:block"
-          />
+          <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 md:block" />
         </>
       )}
       <Link
         href={`/${locale}/${area}/profile`}
         title="My Profile"
-        className="group/profile focus-visible:outline-brand-600 flex items-center gap-2.5 rounded text-sm text-zinc-700 motion-safe:transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 group-data-[header-theme=dark]/header:text-zinc-200 group-data-[header-theme=dark]/header:hover:text-white"
+        className="group/profile focus-visible:outline-brand-400 flex items-center gap-2.5 rounded text-sm text-zinc-200 motion-safe:transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <span className="hidden max-w-40 truncate font-medium sm:inline">
           {session.user.fullName}
@@ -106,8 +103,8 @@ async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) 
           avatarUrl={session.user.avatarUrl}
           sizeClass="size-10"
           ring
-          ringSpacerClass="bg-white group-data-[header-theme=dark]/header:bg-black"
-          className="bg-brand-500/10 text-brand-700 group-data-[header-theme=dark]/header:bg-brand-400/15 group-data-[header-theme=dark]/header:text-brand-300"
+          ringSpacerClass="bg-black"
+          className="bg-brand-400/15 text-brand-300"
         />
       </Link>
     </div>
@@ -117,8 +114,8 @@ async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) 
 function HeaderUserFallback() {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="hidden h-3.5 w-24 rounded bg-zinc-200 group-data-[header-theme=dark]/header:bg-white/15 sm:block" />
-      <div className="size-11 rounded-full bg-zinc-200 group-data-[header-theme=dark]/header:bg-white/15" />
+      <div className="hidden h-3.5 w-24 rounded bg-white/15 sm:block" />
+      <div className="size-11 rounded-full bg-white/15" />
     </div>
   );
 }
@@ -138,13 +135,11 @@ export async function PortalLayout({
 }) {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const config = await loadPortalConfig(area);
-  const surfaceClass =
-    area === 'trainer' ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950';
 
   return (
     <div
       data-portal-area={area}
-      className={`${platformFontVariables} font-display flex min-h-dvh flex-1 flex-col antialiased has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden ${surfaceClass}`}
+      className={`${platformFontVariables} font-display flex min-h-dvh flex-1 flex-col bg-zinc-950 text-white antialiased has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden`}
     >
       <PortalShellClient
         locale={locale}

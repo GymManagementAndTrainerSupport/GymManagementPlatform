@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import type { Area } from '@/shared/lib/rbac';
 import type { PortalConfig } from './portal-config-shared';
 import { PortalHeader } from './portal-header';
 import { PortalSidebar } from './portal-sidebar';
@@ -17,10 +16,8 @@ type PortalShellClientProps = {
   children: React.ReactNode;
 };
 
-/** The trainer portal's gym backdrop, shared by every trainer page. */
-function TrainerBackdrop({ area }: { area: Area }) {
-  if (area !== 'trainer') return null;
-
+/** Shared gym backdrop rendered behind every authenticated portal workspace. */
+function PortalBackdrop() {
   return (
     <div
       aria-hidden="true"
@@ -35,7 +32,7 @@ function TrainerBackdrop({ area }: { area: Area }) {
         sizes="100vw"
         className="object-cover object-center brightness-[0.6] saturate-[0.65]"
       />
-      {/* Black scrim, darkest at the top where the greeting and stat cards sit. */}
+      {/* Black scrim, darkest at the top where headings and stat cards sit. */}
       <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/85 via-zinc-950/60 to-zinc-950/75" />
       {/* Vignette: pulls the eye to the middle and darkens the edges. */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgb(9_9_11/0.65)_100%)]" />
@@ -69,17 +66,11 @@ export function PortalShellClient({
   headerUserSlot,
   children,
 }: PortalShellClientProps) {
-  const area = config.area;
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const surfaceClass =
-    area === 'trainer' ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950';
-  const canvasClass = area === 'trainer' ? 'bg-zinc-950' : 'bg-white';
 
   return (
-    <div
-      className={`flex min-h-dvh flex-1 has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden ${surfaceClass}`}
-    >
+    <div className="flex min-h-dvh flex-1 bg-zinc-950 text-white has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden">
       <PortalSidebar
         locale={locale}
         config={config}
@@ -91,9 +82,7 @@ export function PortalShellClient({
         collapsedUserSlot={collapsedUserSlot}
       />
 
-      <div
-        className={`flex min-w-0 flex-1 flex-col has-[[data-portal-full-bleed]]:min-h-0 ${canvasClass}`}
-      >
+      <div className="flex min-w-0 flex-1 flex-col bg-zinc-950 has-[[data-portal-full-bleed]]:min-h-0">
         <PortalHeader
           locale={locale}
           config={config}
@@ -104,9 +93,9 @@ export function PortalShellClient({
         <main
           id="main-content"
           tabIndex={-1}
-          className={`relative isolate flex-1 p-4 focus:outline-none has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden has-[[data-portal-full-bleed]]:p-0 sm:p-6 lg:p-8 ${canvasClass}`}
+          className="relative isolate flex-1 bg-zinc-950 p-4 focus:outline-none has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden has-[[data-portal-full-bleed]]:p-0 sm:p-6 lg:p-8"
         >
-          <TrainerBackdrop area={area} />
+          <PortalBackdrop />
           <div className="relative z-10 mx-auto w-full max-w-6xl has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:max-w-none has-[[data-portal-full-bleed]]:flex-1 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden">
             {children}
           </div>

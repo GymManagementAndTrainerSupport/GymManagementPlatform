@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import type { Area } from '@/shared/lib/rbac';
 import { BellIcon, MenuIcon } from '@/shared/ui/icons';
 import { PortalBreadcrumbs, PortalBreadcrumbsFallback } from './portal-breadcrumbs';
 import {
@@ -19,37 +18,15 @@ type PortalHeaderProps = {
   headerUserSlot: React.ReactNode;
 };
 
-/** The trainer portal sits on a dark gym backdrop on every page, so its header is dark too. */
-function isDarkHeaderRoute(area: Area): boolean {
-  return area === 'trainer';
-}
-
 function PortalHeaderTitle({ config }: { config: PortalConfig }) {
   const pathname = usePathname();
   const resolved = resolvePortalRouteFromConfigPathname(config, pathname);
   const pageTitle = resolved?.label ?? 'Dashboard';
 
   return (
-    <h1 className="truncate text-lg font-bold tracking-tight text-zinc-950 group-data-[header-theme=dark]/header:text-white sm:text-xl">
+    <h1 className="truncate text-lg font-bold tracking-tight text-white sm:text-xl">
       {pageTitle}
     </h1>
-  );
-}
-
-function PortalHeaderFrame({ area, children }: { area: Area; children: React.ReactNode }) {
-  const darkHeader = isDarkHeaderRoute(area);
-
-  return (
-    <header
-      data-header-theme={darkHeader ? 'dark' : 'light'}
-      className={`group/header sticky top-0 z-30 flex min-h-16 shrink-0 items-center justify-between gap-4 border-b py-3 pr-3 pl-4 backdrop-blur-sm sm:pr-4 sm:pl-6 lg:pr-5 lg:pl-8 ${
-        darkHeader
-          ? 'border-white/10 bg-black text-white'
-          : 'border-zinc-200 bg-white/95 text-zinc-950'
-      }`}
-    >
-      {children}
-    </header>
   );
 }
 
@@ -64,14 +41,14 @@ export function PortalHeader({
 }: PortalHeaderProps) {
   const area = config.area;
 
-  const headerInner = (
-    <>
+  return (
+    <header className="sticky top-0 z-30 flex min-h-16 shrink-0 items-center justify-between gap-4 border-b border-white/10 bg-black py-3 pr-3 pl-4 text-white backdrop-blur-sm sm:pr-4 sm:pl-6 lg:pr-5 lg:pl-8">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="focus-visible:outline-brand-600 grid size-10 shrink-0 place-items-center rounded-md border border-zinc-200 text-zinc-700 group-data-[header-theme=dark]/header:border-white/15 group-data-[header-theme=dark]/header:text-zinc-200 hover:bg-zinc-100 hover:text-zinc-950 group-data-[header-theme=dark]/header:hover:bg-white/10 group-data-[header-theme=dark]/header:hover:text-white focus-visible:outline-2 lg:hidden"
+          className="focus-visible:outline-brand-400 grid size-10 shrink-0 place-items-center rounded-md border border-white/15 text-zinc-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 lg:hidden"
         >
           <MenuIcon className="size-5" />
         </button>
@@ -83,7 +60,7 @@ export function PortalHeader({
           <div className="mt-0.5 flex items-center gap-2.5">
             <Suspense
               fallback={
-                <span className="inline-block h-6 w-32 rounded bg-zinc-100 text-lg font-bold text-transparent group-data-[header-theme=dark]/header:bg-white/10">
+                <span className="inline-block h-6 w-32 rounded bg-white/10 text-lg font-bold text-transparent">
                   {config.portalName}
                 </span>
               }
@@ -100,7 +77,7 @@ export function PortalHeader({
             href={`/${locale}/${area}/${config.notificationsSlug}`}
             aria-label="Notifications"
             title="Notifications"
-            className="focus-visible:outline-brand-600 grid size-9 place-items-center rounded-md border border-zinc-200 text-zinc-600 group-data-[header-theme=dark]/header:border-white/15 group-data-[header-theme=dark]/header:text-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 group-data-[header-theme=dark]/header:hover:bg-white/10 group-data-[header-theme=dark]/header:hover:text-white focus-visible:outline-2"
+            className="focus-visible:outline-brand-400 grid size-9 place-items-center rounded-md border border-white/15 text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-2"
           >
             <BellIcon className="size-4" />
           </Link>
@@ -108,8 +85,6 @@ export function PortalHeader({
 
         {headerUserSlot}
       </div>
-    </>
+    </header>
   );
-
-  return <PortalHeaderFrame area={area}>{headerInner}</PortalHeaderFrame>;
 }
