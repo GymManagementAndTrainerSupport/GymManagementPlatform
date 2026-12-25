@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import { portalPageTitle } from '@/shared/layout/portal/portal-styles';
 import { generateFreshQrAction } from '../actions';
 import { evaluateRenewalEligibility } from '../lib/renewal-rules';
 import type {
@@ -48,14 +47,6 @@ export function MemberMembershipWorkspace({
 
   return (
     <div className="space-y-6 py-1 sm:py-2">
-      <div>
-        <h2 className={portalPageTitle}>My Membership</h2>
-        <p className="mt-1 text-sm text-white/75">
-          Present your digital pass for daily check-in, review plan details, and renew your
-          membership.
-        </p>
-      </div>
-
       {/* Prominent top digital card (vertical on mobile, horizontal on lg+) */}
       <DigitalMemberCard
         locale={locale}

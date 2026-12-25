@@ -11,11 +11,6 @@ import { MemberMembershipWorkspace } from './member-membership-workspace';
 export function MemberMembershipSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading my membership" className="space-y-6 py-1 sm:py-2">
-      <div className="space-y-2">
-        <div className="h-9 w-56 animate-pulse rounded bg-white/20" />
-        <div className="h-4 w-80 animate-pulse rounded bg-white/10" />
-      </div>
-
       <div className="h-64 animate-pulse rounded-xl border border-white/20 bg-white/10 backdrop-blur-md" />
       <div className="h-56 animate-pulse rounded border border-white/20 bg-white/10 backdrop-blur-md" />
       <div className="h-72 animate-pulse rounded border border-white/20 bg-white/10 backdrop-blur-md" />
