@@ -1,12 +1,3 @@
-const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+import { formatShortDate } from '@/shared/utils/format-date';
 
-export function formatMemberShortDate(dateValue: string): string {
-  const parsed = new Date(dateValue.length === 10 ? `${dateValue}T12:00:00Z` : dateValue);
-  if (Number.isNaN(parsed.getTime())) return dateValue;
-  return SHORT_DATE_FORMATTER.format(parsed);
-}
+export const formatMemberShortDate = formatShortDate;

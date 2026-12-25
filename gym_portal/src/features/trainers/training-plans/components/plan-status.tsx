@@ -1,3 +1,4 @@
+import { portalPrimaryButton } from '@/shared/layout/portal/portal-styles';
 import type { WorkoutPlan, WorkoutPlanStatus } from '../types/training-plans.types';
 
 export const PLAN_STATUS_LABELS: Record<WorkoutPlanStatus, string> = {
@@ -38,5 +39,4 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 });
 export const formatPlanDate = (iso: string) => dateFormat.format(new Date(iso));
 
-export const primaryButton =
-  'bg-brand-400 hover:bg-brand-300 focus-visible:outline-brand-400 inline-flex h-10 items-center justify-center gap-2 px-4 text-sm font-semibold whitespace-nowrap text-black focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-colors';
+export const primaryButton = portalPrimaryButton;

@@ -15,3 +15,6 @@ export const portalField =
 
 export const portalQuietButton =
   'focus-visible:outline-brand-400 inline-flex h-10 items-center justify-center gap-2 border border-white/20 bg-black/30 px-3.5 text-sm font-semibold text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 motion-safe:transition-colors';
+
+export const portalPrimaryButton =
+  'bg-brand-400 hover:bg-brand-300 focus-visible:outline-brand-400 inline-flex h-10 items-center justify-center gap-2 px-4 text-sm font-semibold whitespace-nowrap text-black focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-colors';
