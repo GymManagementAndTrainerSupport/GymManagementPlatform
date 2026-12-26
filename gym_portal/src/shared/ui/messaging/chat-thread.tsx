@@ -13,8 +13,8 @@ import {
   LockIcon,
   MessageIcon,
   RefreshCwIcon,
-  SendIcon,
 } from '@/shared/ui/icons';
+import { ChatComposer, ChatMessageBubble } from './chat-primitives';
 import {
   canSendInConversation,
   formatDayLabel,
@@ -111,7 +111,6 @@ export function SharedChatThread({
   onDismissFailed: (failedMessageId: string) => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
   const prevScrollMetricsRef = useRef<{ height: number; top: number } | null>(null);
   const lastConversationIdRef = useRef<string | null>(null);
   const lastTailMessageIdRef = useRef<string | null>(null);
@@ -157,13 +156,6 @@ export function SharedChatThread({
       lastTailMessageIdRef.current = null;
     }
   }, [conversation]);
-
-  useEffect(() => {
-    const el = inputRef.current;
-    if (!el) return;
-    el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 128)}px`;
-  }, [draft, conversation?.id]);
 
   const handleLoadOlderClick = async () => {
     const container = scrollRef.current;
@@ -323,49 +315,39 @@ export function SharedChatThread({
                       </div>
                     )}
 
-                    <div className={`flex flex-col ${isOwn ? 'items-end' : 'items-start'}`}>
-                      <div
-                        className={`max-w-[85%] rounded-2xl border px-3.5 py-2.5 text-sm leading-relaxed sm:max-w-[75%] ${
-                          isOwn ? 'rounded-br-[3px]' : 'rounded-bl-[3px]'
-                        } ${
-                          isFailed
-                            ? 'border-rose-400/50 bg-rose-500/15 text-white'
-                            : isOwn
-                              ? 'border-brand-400/35 bg-brand-400/15 text-white'
-                              : 'border-white/15 bg-black/55 text-white/95'
-                        }`}
-                      >
-                        <p className="break-words whitespace-pre-wrap">{msg.body}</p>
-                        <div
-                          className={`mt-1.5 flex items-center gap-2 text-[11px] ${
-                            isOwn ? 'justify-end' : 'justify-start'
-                          }`}
-                        >
+                    <ChatMessageBubble
+                      isOwn={isOwn}
+                      isFailed={isFailed}
+                      metaSlot={
+                        <>
                           <span className="text-white/50">{formatMessageTime(msg.sentAt)}</span>
                           {isOwn && <DeliveryIndicator status={msg.deliveryStatus} />}
-                        </div>
-                      </div>
-
-                      {isFailed && (
-                        <div className="mt-1 flex items-center gap-2 text-xs text-rose-300">
-                          <span>{msg.failureReason ?? 'Message could not be sent.'}</span>
-                          <button
-                            type="button"
-                            onClick={() => onRetryFailed(msg)}
-                            className="font-semibold underline hover:text-rose-200"
-                          >
-                            Retry
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onDismissFailed(msg.id)}
-                            className="text-white/55 hover:text-white"
-                          >
-                            Dismiss
-                          </button>
-                        </div>
-                      )}
-                    </div>
+                        </>
+                      }
+                      belowSlot={
+                        isFailed ? (
+                          <div className="mt-1 flex items-center gap-2 text-xs text-rose-300">
+                            <span>{msg.failureReason ?? 'Message could not be sent.'}</span>
+                            <button
+                              type="button"
+                              onClick={() => onRetryFailed(msg)}
+                              className="font-semibold underline hover:text-rose-200"
+                            >
+                              Retry
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onDismissFailed(msg.id)}
+                              className="text-white/55 hover:text-white"
+                            >
+                              Dismiss
+                            </button>
+                          </div>
+                        ) : undefined
+                      }
+                    >
+                      <p className="break-words whitespace-pre-wrap">{msg.body}</p>
+                    </ChatMessageBubble>
                   </div>
                 );
               })
@@ -385,60 +367,19 @@ export function SharedChatThread({
             </span>
           </div>
         ) : (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (canSubmit) {
-                onSend();
-                inputRef.current?.focus();
-              }
-            }}
-          >
-            {sendError && (
-              <p role="alert" className="mb-1.5 text-xs text-rose-300">
-                {sendError}
-              </p>
-            )}
-            <div className="flex items-center gap-2 rounded-[22px] border border-white/15 bg-black/55 py-1 pr-1.5 pl-4 backdrop-blur-md sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
-              <div className="min-w-0 flex-1">
-                <label htmlFor={`chat-input-${conversation.id}`} className="sr-only">
-                  Message {conversation.peer.fullName}
-                </label>
-                <textarea
-                  ref={inputRef}
-                  id={`chat-input-${conversation.id}`}
-                  rows={1}
-                  maxLength={MESSAGE_LIMITS.bodyMax}
-                  value={draft}
-                  onChange={(e) => onDraftChange(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      if (canSubmit) {
-                        onSend();
-                      }
-                    }
-                  }}
-                  placeholder="Write a message..."
-                  className="no-scrollbar block max-h-32 w-full resize-none border-0 bg-transparent py-1.5 text-sm leading-6 text-white placeholder:text-white/45 focus:outline-none"
-                />
-              </div>
-              {draft.trim().length > MESSAGE_LIMITS.bodyMax / 2 && (
-                <span className="shrink-0 text-[11px] text-white/45">
-                  {draft.trim().length}/{MESSAGE_LIMITS.bodyMax}
-                </span>
-              )}
-              <button
-                type="submit"
-                disabled={!canSubmit}
-                aria-label="Send message"
-                title="Send message"
-                className="text-brand-400 hover:text-brand-300 focus-visible:outline-brand-400 inline-flex size-9 shrink-0 items-center justify-center focus-visible:outline-2 disabled:cursor-not-allowed disabled:text-white/25 motion-safe:transition-colors"
-              >
-                <SendIcon className="size-5" />
-              </button>
-            </div>
-          </form>
+          <ChatComposer
+            inputId={`chat-input-${conversation.id}`}
+            label={`Message ${conversation.peer.fullName}`}
+            placeholder="Write a message..."
+            draft={draft}
+            maxLength={MESSAGE_LIMITS.bodyMax}
+            canSubmit={canSubmit}
+            submitLabel="Send message"
+            sendError={sendError}
+            focusKey={conversation.id}
+            onDraftChange={onDraftChange}
+            onSend={onSend}
+          />
         )}
       </div>
     </section>
