@@ -51,3 +51,15 @@ export {
   submitWorkoutCompletionLog,
 } from './training/services/member-training.service';
 export type * from './training/types/member-training.types';
+export {
+  MemberProgressContent,
+  MemberProgressSkeleton,
+} from './progress/components/member-progress';
+export { computeMemberProgressData } from './progress/lib/progress-calculations';
+export {
+  buildMemberProgressPageData,
+  getMemberProgressPageData,
+  MemberProgressUnavailableError,
+  recordMemberMeasurement,
+} from './progress/services/member-progress.service';
+export type * from './progress/types/member-progress.types';
