@@ -1,15 +1,8 @@
 // Domain types for the Trainer Portal Dashboard, aligned with SRS v2.0
 // (FR-TRN-03, FR-APT-02..07, FR-RPT-11, FR-RPT-12, FR-AI-08, FR-AI-16, FR-TRN-12).
+import type { AppointmentStatus, AppointmentType } from '@/shared/utils/appointment-meta';
 
-export type AppointmentType = 'TRAINING_SESSION' | 'ASSESSMENT' | 'CONSULTATION';
-
-export type AppointmentStatus =
-  | 'PENDING_CONFIRMATION'
-  | 'CONFIRMED'
-  | 'COMPLETED'
-  | 'DECLINED'
-  | 'CANCELLED'
-  | 'NO_SHOW';
+export type { AppointmentStatus, AppointmentType };
 
 export type AttentionReasonKind = 'INACTIVE_CHECK_IN' | 'EXPIRING_MEMBERSHIP' | 'MISSED_SESSIONS';
 

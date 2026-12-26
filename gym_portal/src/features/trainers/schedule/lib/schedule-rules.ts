@@ -1,4 +1,10 @@
 import {
+  ACTIVE_APPOINTMENT_STATUSES,
+  timeIntervalContains,
+  timeIntervalsOverlap,
+  toTimeMinutes,
+} from '@/shared/utils/appointment-meta';
+import {
   addDaysIso,
   DAY_NAMES,
   DAY_SHORT_NAMES,
@@ -17,6 +23,7 @@ import type {
 } from '../types/trainer-schedule.types';
 
 export {
+  ACTIVE_APPOINTMENT_STATUSES,
   addDaysIso,
   DAY_NAMES,
   DAY_SHORT_NAMES,
@@ -24,11 +31,6 @@ export {
   WEEKDAY_ORDER,
   weekDatesFor,
 };
-
-export const ACTIVE_APPOINTMENT_STATUSES: AppointmentStatus[] = [
-  'PENDING_CONFIRMATION',
-  'CONFIRMED',
-];
 
 export const APPOINTMENT_TRANSITIONS: Record<AppointmentStatus, AppointmentStatus[]> = {
   PENDING_CONFIRMATION: ['CONFIRMED', 'DECLINED', 'CANCELLED'],
@@ -47,32 +49,11 @@ export const canTransitionAppointmentStatus = (
 export const isAppointmentEditable = (apt: Pick<ScheduledAppointment, 'status'>): boolean =>
   ACTIVE_APPOINTMENT_STATUSES.includes(apt.status);
 
-const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-export function toMinutes(hhmm: string): number {
-  const match = TIME_RE.exec(hhmm.trim());
-  if (!match) return NaN;
-  return Number(match[1]) * 60 + Number(match[2]);
-}
-
-export function timesOverlap(startA: string, endA: string, startB: string, endB: string): boolean {
-  const a1 = toMinutes(startA);
-  const a2 = toMinutes(endA);
-  const b1 = toMinutes(startB);
-  const b2 = toMinutes(endB);
-  if ([a1, a2, b1, b2].some(Number.isNaN)) return false;
-  return a1 < b2 && b1 < a2;
-}
-
-export function timeContains(outerStart: string, outerEnd: string, innerStart: string, innerEnd: string): boolean {
-  const o1 = toMinutes(outerStart);
-  const o2 = toMinutes(outerEnd);
-  const i1 = toMinutes(innerStart);
-  const i2 = toMinutes(innerEnd);
-  if ([o1, o2, i1, i2].some(Number.isNaN)) return false;
-  return o1 <= i1 && i2 <= o2;
-}
+export const toMinutes = toTimeMinutes;
+export const timesOverlap = timeIntervalsOverlap;
+export const timeContains = timeIntervalContains;
 
 // Date helpers re-exported from @/shared/utils/calendar-week.
 
