@@ -1,7 +1,8 @@
 // Trainer Portal Member Progress types, aligned with SRS v2.0 (FR-PRG, FR-LOG, FR-RPT-11,
 // FR-TRN-03). Trainers only view progress for members assigned to them within their active gym.
+import type { ProgressTimeRange } from '@/shared/utils/progress-metrics';
 
-export type ProgressTimeRange = '30d' | '90d' | 'all';
+export type { ProgressTimeRange };
 
 export type WorkoutSessionStatus = 'COMPLETED' | 'PARTIAL' | 'MISSED';
 
@@ -12,10 +13,16 @@ export type BodyMeasurementRecord = {
   memberId: string;
   recordedAt: string;
   weightKg: number | null;
+  heightCm?: number | null;
   bodyFatPercent: number | null;
   waistCm: number | null;
   chestCm: number | null;
+  hipsCm?: number | null;
+  armCm?: number | null;
+  thighCm?: number | null;
   notes: string | null;
+  supersededById?: string | null;
+  correctedFromId?: string | null;
 };
 
 export type LoggedExerciseSummary = {

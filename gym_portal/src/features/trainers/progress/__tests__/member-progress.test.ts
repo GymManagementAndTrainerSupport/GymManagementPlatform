@@ -1,12 +1,15 @@
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
   computeMeasurementDeltas,
   computeProgressOverview,
   formatDelta,
 } from '../lib/progress-metrics';
+import { resetMockTrainerProgressStore } from '../mocks/member-progress.mock';
 import {
+  correctTrainerMemberMeasurement,
   getAssignedProgressMembers,
   getMemberProgressDetail,
+  recordTrainerMemberMeasurement,
 } from '../services/member-progress.service';
 
 const ctx = { trainerId: 'demo-user-trainer', gymId: 'mock-gym-a' };
@@ -14,6 +17,7 @@ const fixedNow = new Date('2026-12-24T12:00:00Z');
 
 describe('member progress metrics & service (sample data)', () => {
   beforeAll(() => vi.stubEnv('USE_MOCK_DATA', 'true'));
+  afterEach(() => resetMockTrainerProgressStore());
 
   it('lists only members assigned to the trainer and enriches goal + active workout plan', async () => {
     const { members } = await getAssignedProgressMembers(ctx);
@@ -80,5 +84,46 @@ describe('member progress metrics & service (sample data)', () => {
       /not connected to a live backend API/i
     );
     vi.stubEnv('USE_MOCK_DATA', 'true');
+  });
+
+  it('lets a trainer add and correct measurements while preserving historical audit entries (FR-PRG-01/07)', async () => {
+    // Rejects recording for an unassigned member
+    const forbidden = await recordTrainerMemberMeasurement(
+      ctx,
+      'mem-901',
+      { recordedDate: '2026-12-24', weightKg: 70 },
+      '30d',
+      fixedNow
+    );
+    expect(forbidden.ok).toBe(false);
+
+    // Records new measurement for assigned member mem-101
+    const added = await recordTrainerMemberMeasurement(
+      ctx,
+      'mem-101',
+      { recordedDate: '2026-12-24', weightKg: 63.9, bodyFatPercent: 22.5, notes: 'Morning check' },
+      '30d',
+      fixedNow
+    );
+    expect(added.ok).toBe(true);
+    if (!added.ok) return;
+    expect(added.detail.overview.latestWeightKg).toBe(63.9);
+
+    // Corrects the newly added measurement while keeping the old record superseded in history
+    const corrected = await correctTrainerMemberMeasurement(
+      ctx,
+      'mem-101',
+      added.record.id,
+      { recordedDate: '2026-12-24', weightKg: 64.1, bodyFatPercent: 22.6, notes: 'Corrected scale' },
+      '30d',
+      fixedNow
+    );
+    expect(corrected.ok).toBe(true);
+    if (!corrected.ok) return;
+
+    expect(corrected.detail.overview.latestWeightKg).toBe(64.1);
+    const oldRow = corrected.detail.measurements.find((m) => m.id === added.record.id);
+    expect(oldRow?.supersededById).toBe(corrected.record.id);
+    expect(corrected.record.correctedFromId).toBe(added.record.id);
   });
 });

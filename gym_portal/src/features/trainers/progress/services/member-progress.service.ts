@@ -1,12 +1,19 @@
 import { isMockDataEnabled } from '@/shared/lib/mock-data';
+import {
+  type BodyMeasurementInput,
+  validateBodyMeasurementInput,
+} from '@/shared/utils/measurement-validation';
 import { getTrainerMembers } from '../../members/services/trainer-members.service';
 import { getTrainingPlans } from '../../training-plans/services/training-plans.service';
 import { computeProgressOverview, isWithinRange } from '../lib/progress-metrics';
 import {
-  createMockMemberMeasurements,
+  appendMockTrainerMeasurement,
   createMockWorkoutProgressLogs,
+  getMockTrainerMeasurementsStore,
+  supersedeMockTrainerMeasurement,
 } from '../mocks/member-progress.mock';
 import type {
+  BodyMeasurementRecord,
   MemberProgressDetail,
   ProgressMemberSummary,
   ProgressTimeRange,
@@ -81,7 +88,7 @@ export async function getMemberProgressDetail(
   const member = members.find((m) => m.id === memberId);
   if (!member) return null;
 
-  const measurements = createMockMemberMeasurements({
+  const measurements = getMockTrainerMeasurementsStore({
     trainerId: ctx.trainerId,
     gymId,
     referenceDate,
@@ -94,6 +101,8 @@ export async function getMemberProgressDetail(
         isWithinRange(record.recordedAt, range, referenceDate)
     )
     .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt));
+
+  const activeMeasurements = measurements.filter((record) => !record.supersededById);
 
   const workoutLogs = createMockWorkoutProgressLogs({
     trainerId: ctx.trainerId,
@@ -112,10 +121,135 @@ export async function getMemberProgressDetail(
   return structuredClone({
     member,
     range,
-    overview: computeProgressOverview(measurements, workoutLogs, range, referenceDate),
+    overview: computeProgressOverview(activeMeasurements, workoutLogs, range, referenceDate),
     measurements,
     workoutLogs,
     aiInsightsAvailable: false,
     source,
   });
+}
+
+export type TrainerMeasurementMutationResult =
+  | { ok: true; record: BodyMeasurementRecord; detail: MemberProgressDetail }
+  | { ok: false; message: string };
+
+/**
+ * Records a new body measurement for an assigned member (SRS FR-PRG-01, FR-PRG-02).
+ */
+export async function recordTrainerMemberMeasurement(
+  ctx: ProgressTrainerContext,
+  memberId: string,
+  input: BodyMeasurementInput,
+  range: ProgressTimeRange = '30d',
+  referenceDate: Date = new Date()
+): Promise<TrainerMeasurementMutationResult> {
+  if (!isMockDataEnabled()) {
+    return {
+      ok: false,
+      message: 'Measurement recording is not connected to a live backend API yet.',
+    };
+  }
+
+  const gymId = ctx.gymId ?? 'mock-gym-a';
+  const { members } = await getAssignedProgressMembers(ctx);
+  const member = members.find((m) => m.id === memberId);
+  if (!member) {
+    return { ok: false, message: 'This member is not assigned to you.' };
+  }
+
+  const validation = validateBodyMeasurementInput(input, referenceDate);
+  if (!validation.ok) {
+    return { ok: false, message: validation.message };
+  }
+
+  // Ensure store is initialized before appending
+  getMockTrainerMeasurementsStore({ trainerId: ctx.trainerId, gymId, referenceDate });
+
+  const record: BodyMeasurementRecord = {
+    id: `ms-trn-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    trainerId: ctx.trainerId,
+    gymId,
+    memberId: member.id,
+    recordedAt: validation.recordedAtIso,
+    ...validation.fields,
+    notes: validation.notes,
+  };
+
+  appendMockTrainerMeasurement(ctx.trainerId, gymId, record);
+
+  const detail = await getMemberProgressDetail(ctx, member.id, range, referenceDate);
+  if (!detail) {
+    return { ok: false, message: 'Unable to reload member progress after saving.' };
+  }
+  return { ok: true, record, detail };
+}
+
+/**
+ * Corrects a previously recorded measurement while preserving the superseded entry in history
+ * per SRS FR-PRG-07.
+ */
+export async function correctTrainerMemberMeasurement(
+  ctx: ProgressTrainerContext,
+  memberId: string,
+  targetRecordId: string,
+  input: BodyMeasurementInput,
+  range: ProgressTimeRange = '30d',
+  referenceDate: Date = new Date()
+): Promise<TrainerMeasurementMutationResult> {
+  if (!isMockDataEnabled()) {
+    return {
+      ok: false,
+      message: 'Measurement correction is not connected to a live backend API yet.',
+    };
+  }
+
+  const gymId = ctx.gymId ?? 'mock-gym-a';
+  const { members } = await getAssignedProgressMembers(ctx);
+  const member = members.find((m) => m.id === memberId);
+  if (!member) {
+    return { ok: false, message: 'This member is not assigned to you.' };
+  }
+
+  const existing = getMockTrainerMeasurementsStore({
+    trainerId: ctx.trainerId,
+    gymId,
+    referenceDate,
+  }).find(
+    (r) =>
+      r.id === targetRecordId &&
+      r.trainerId === ctx.trainerId &&
+      r.gymId === gymId &&
+      r.memberId === member.id
+  );
+
+  if (!existing) {
+    return { ok: false, message: 'Measurement record could not be found.' };
+  }
+  if (existing.supersededById) {
+    return { ok: false, message: 'This measurement entry has already been corrected.' };
+  }
+
+  const validation = validateBodyMeasurementInput(input, referenceDate);
+  if (!validation.ok) {
+    return { ok: false, message: validation.message };
+  }
+
+  const replacement: BodyMeasurementRecord = {
+    id: `ms-corr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    trainerId: ctx.trainerId,
+    gymId,
+    memberId: member.id,
+    recordedAt: validation.recordedAtIso,
+    ...validation.fields,
+    notes: validation.notes,
+    correctedFromId: existing.id,
+  };
+
+  supersedeMockTrainerMeasurement(ctx.trainerId, gymId, existing.id, replacement);
+
+  const detail = await getMemberProgressDetail(ctx, member.id, range, referenceDate);
+  if (!detail) {
+    return { ok: false, message: 'Unable to reload member progress after correcting.' };
+  }
+  return { ok: true, record: replacement, detail };
 }

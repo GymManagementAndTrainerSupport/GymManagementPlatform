@@ -3,11 +3,19 @@
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import { AlertCircleIcon, RefreshCwIcon, UserIcon } from '@/shared/ui/icons';
+import { portalPrimaryButton } from '@/shared/layout/portal/portal-styles';
+import { BodyMeasurementFormDialog } from '@/shared/ui/body-measurement-dialog';
+import { AlertCircleIcon, CheckIcon, PlusIcon, RefreshCwIcon, UserIcon } from '@/shared/ui/icons';
+import type { BodyMeasurementInput } from '@/shared/utils/measurement-validation';
 import { pageTitle, quietButton } from '../../members/components/styles';
-import { loadMemberProgressAction } from '../actions';
+import {
+  correctTrainerMeasurementAction,
+  loadMemberProgressAction,
+  recordTrainerMeasurementAction,
+} from '../actions';
 import { PROGRESS_RANGE_LABELS } from '../lib/progress-metrics';
 import type {
+  BodyMeasurementRecord,
   MemberProgressDetail,
   MemberProgressInitialData,
   ProgressTimeRange,
@@ -45,6 +53,12 @@ export function MemberProgressExplorer({
   const [detail, setDetail] = useState<MemberProgressDetail | null>(initialData.initialDetail);
   const [error, setError] = useState<string | null>(initialData.initialError);
   const [loading, startTransition] = useTransition();
+  const [dialogMode, setDialogMode] = useState<
+    { kind: 'closed' } | { kind: 'add' } | { kind: 'edit'; record: BodyMeasurementRecord }
+  >({ kind: 'closed' });
+  const [measurementError, setMeasurementError] = useState<string | null>(null);
+  const [measurementNotice, setMeasurementNotice] = useState<string | null>(null);
+  const [savingMeasurement, startSavingMeasurement] = useTransition();
 
   const progressBase = `/${locale}/trainer/progress`;
 
@@ -90,7 +104,45 @@ export function MemberProgressExplorer({
     setSelectedMemberId('');
     setDetail(null);
     setError(null);
+    setMeasurementNotice(null);
     syncUrl('', range);
+  };
+
+  const handleSaveMeasurement = (input: BodyMeasurementInput) => {
+    if (!selectedMemberId || dialogMode.kind === 'closed') return;
+    setMeasurementError(null);
+    setMeasurementNotice(null);
+
+    startSavingMeasurement(async () => {
+      const result =
+        dialogMode.kind === 'edit'
+          ? await correctTrainerMeasurementAction({
+              locale,
+              memberId: selectedMemberId,
+              recordId: dialogMode.record.id,
+              range,
+              input,
+            })
+          : await recordTrainerMeasurementAction({
+              locale,
+              memberId: selectedMemberId,
+              range,
+              input,
+            });
+
+      if (!result.ok) {
+        setMeasurementError(result.message);
+        return;
+      }
+
+      setDetail(result.detail);
+      setMeasurementNotice(
+        dialogMode.kind === 'edit'
+          ? 'Measurement corrected (previous entry kept in history).'
+          : `New measurement recorded for ${result.detail.member.fullName}.`
+      );
+      setDialogMode({ kind: 'closed' });
+    });
   };
 
   const handleChangeRange = (nextRange: ProgressTimeRange) => {
@@ -254,22 +306,55 @@ export function MemberProgressExplorer({
             No body measurements or workout logs were recorded during{' '}
             {PROGRESS_RANGE_LABELS[range].toLowerCase()}.
           </p>
-          {range !== 'all' && (
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button
               type="button"
-              onClick={() => handleChangeRange('all')}
-              className={`${quietButton} mt-4`}
+              onClick={() => {
+                setMeasurementError(null);
+                setDialogMode({ kind: 'add' });
+              }}
+              className={`${portalPrimaryButton} h-9 rounded px-3 text-xs`}
             >
-              Show all recorded history
+              <PlusIcon className="size-3.5" />
+              Record Measurement
             </button>
-          )}
+            {range !== 'all' && (
+              <button
+                type="button"
+                onClick={() => handleChangeRange('all')}
+                className={quietButton}
+              >
+                Show all recorded history
+              </button>
+            )}
+          </div>
         </section>
+      )}
+
+      {!loading && !error && measurementNotice && (
+        <div
+          role="status"
+          className="border-brand-400/40 bg-brand-400/15 text-brand-200 mb-4 flex items-center gap-2 rounded border px-4 py-2.5 text-sm font-medium"
+        >
+          <CheckIcon className="text-brand-300 size-4 shrink-0" />
+          <span>{measurementNotice}</span>
+        </div>
       )}
 
       {!loading && !error && detail && hasAnyProgress && (
         <>
           <ProgressOverview overview={detail.overview} periodLabel={PROGRESS_RANGE_LABELS[range]} />
-          <MeasurementHistory measurements={detail.measurements} />
+          <MeasurementHistory
+            measurements={detail.measurements}
+            onAddMeasurement={() => {
+              setMeasurementError(null);
+              setDialogMode({ kind: 'add' });
+            }}
+            onCorrectMeasurement={(record) => {
+              setMeasurementError(null);
+              setDialogMode({ kind: 'edit', record });
+            }}
+          />
           <WorkoutProgress workoutLogs={detail.workoutLogs} />
         </>
       )}
@@ -283,6 +368,49 @@ export function MemberProgressExplorer({
           range={range}
         />
       )}
+
+      <BodyMeasurementFormDialog
+        key={
+          dialogMode.kind === 'edit'
+            ? `edit-${dialogMode.record.id}`
+            : dialogMode.kind === 'add'
+              ? `add-${selectedMemberId}`
+              : 'closed'
+        }
+        open={dialogMode.kind !== 'closed'}
+        title={
+          dialogMode.kind === 'edit'
+            ? `Correct Measurement · ${activeMember?.fullName ?? 'Member'}`
+            : `Record Measurement · ${activeMember?.fullName ?? 'Member'}`
+        }
+        subtitle={
+          dialogMode.kind === 'edit'
+            ? 'SRS FR-PRG-07: saves a corrected entry while keeping the prior record marked as superseded.'
+            : 'Saved to trainer demo storage for this assigned member until Module 10 endpoints connect.'
+        }
+        submitLabel={dialogMode.kind === 'edit' ? 'Save Correction' : 'Save Measurement'}
+        todayIso={new Date().toISOString().slice(0, 10)}
+        initialValues={
+          dialogMode.kind === 'edit'
+            ? {
+                recordedDate: dialogMode.record.recordedAt.slice(0, 10),
+                weightKg: dialogMode.record.weightKg,
+                heightCm: dialogMode.record.heightCm ?? null,
+                bodyFatPercent: dialogMode.record.bodyFatPercent,
+                chestCm: dialogMode.record.chestCm,
+                waistCm: dialogMode.record.waistCm,
+                hipsCm: dialogMode.record.hipsCm ?? null,
+                armCm: dialogMode.record.armCm ?? null,
+                thighCm: dialogMode.record.thighCm ?? null,
+                notes: dialogMode.record.notes,
+              }
+            : null
+        }
+        pending={savingMeasurement}
+        errorMessage={measurementError}
+        onClose={() => setDialogMode({ kind: 'closed' })}
+        onSubmit={handleSaveMeasurement}
+      />
     </div>
   );
 }

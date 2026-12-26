@@ -217,3 +217,47 @@ export function createMockWorkoutProgressLogs(
     log('wl-901-1', 'mem-901', 2, 'Hidden Plan', 'Day 1', 'COMPLETED', 30, [], null, 'demo-user-other-trainer'),
   ];
 }
+
+const trainerMeasurementStore = new Map<string, BodyMeasurementRecord[]>();
+
+export function getMockTrainerMeasurementsStore(options: {
+  trainerId: string;
+  gymId: string;
+  referenceDate?: Date;
+}): BodyMeasurementRecord[] {
+  const key = `${options.trainerId}:${options.gymId}`;
+  let store = trainerMeasurementStore.get(key);
+  if (!store) {
+    store = createMockMemberMeasurements(options);
+    trainerMeasurementStore.set(key, store);
+  }
+  return store;
+}
+
+export function appendMockTrainerMeasurement(
+  trainerId: string,
+  gymId: string,
+  record: BodyMeasurementRecord
+): void {
+  const key = `${trainerId}:${gymId}`;
+  const current = trainerMeasurementStore.get(key) ?? [];
+  trainerMeasurementStore.set(key, [record, ...current]);
+}
+
+export function supersedeMockTrainerMeasurement(
+  trainerId: string,
+  gymId: string,
+  oldRecordId: string,
+  replacement: BodyMeasurementRecord
+): void {
+  const key = `${trainerId}:${gymId}`;
+  const current = trainerMeasurementStore.get(key) ?? [];
+  const updated = current.map((item) =>
+    item.id === oldRecordId ? { ...item, supersededById: replacement.id } : item
+  );
+  trainerMeasurementStore.set(key, [replacement, ...updated]);
+}
+
+export function resetMockTrainerProgressStore(): void {
+  trainerMeasurementStore.clear();
+}

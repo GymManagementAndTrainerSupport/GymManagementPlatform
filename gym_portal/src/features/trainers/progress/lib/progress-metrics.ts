@@ -1,31 +1,20 @@
+import {
+  formatMeasurementDelta,
+  isWithinProgressRange,
+  PROGRESS_RANGE_LABELS,
+  type ProgressTimeRange,
+} from '@/shared/utils/progress-metrics';
 import type {
   BodyMeasurementRecord,
   MeasurementDeltas,
   ProgressOverviewMetrics,
-  ProgressTimeRange,
   WorkoutProgressLog,
 } from '../types/member-progress.types';
 
-const RANGE_DAYS: Record<Exclude<ProgressTimeRange, 'all'>, number> = {
-  '30d': 30,
-  '90d': 90,
-};
+export { PROGRESS_RANGE_LABELS };
 
-export const PROGRESS_RANGE_LABELS: Record<ProgressTimeRange, string> = {
-  '30d': 'Last 30 days',
-  '90d': 'Last 90 days',
-  all: 'All recorded',
-};
-
-export function isWithinRange(
-  isoDate: string,
-  range: ProgressTimeRange,
-  referenceDate: Date = new Date()
-): boolean {
-  if (range === 'all') return true;
-  const cutoff = referenceDate.getTime() - RANGE_DAYS[range] * 86_400_000;
-  return new Date(isoDate).getTime() >= cutoff;
-}
+export const isWithinRange = isWithinProgressRange;
+export const formatDelta = formatMeasurementDelta;
 
 function numericDelta(latest: number | null, earliest: number | null): number | null {
   if (latest === null || earliest === null) return null;
@@ -87,11 +76,4 @@ export function computeProgressOverview(
     latestBodyFatPercent: latestMeasurement?.bodyFatPercent ?? null,
     measurementDeltas: computeMeasurementDeltas(measurementsNewestFirst),
   };
-}
-
-export function formatDelta(value: number | null, unit: string): string | null {
-  if (value === null) return null;
-  if (value === 0) return `0 ${unit}`;
-  const sign = value > 0 ? '+' : '';
-  return `${sign}${value} ${unit}`;
 }
