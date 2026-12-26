@@ -63,3 +63,16 @@ export {
   recordMemberMeasurement,
 } from './progress/services/member-progress.service';
 export type * from './progress/types/member-progress.types';
+export {
+  MemberAppointmentsContent,
+  MemberAppointmentsSkeleton,
+} from './appointments/components/member-appointments';
+export {
+  bookMemberAppointment,
+  buildMemberAppointmentsData,
+  cancelMemberAppointment,
+  getMemberAppointmentsPageData,
+  MemberAppointmentsUnavailableError,
+  rescheduleMemberAppointment,
+} from './appointments/services/member-appointments.service';
+export type * from './appointments/types/member-appointments.types';
