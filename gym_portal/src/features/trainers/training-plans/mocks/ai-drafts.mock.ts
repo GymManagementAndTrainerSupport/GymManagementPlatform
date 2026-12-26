@@ -120,6 +120,20 @@ export function mockDraftStore(trainerId: string, gymId: string): Store {
   return store;
 }
 
+export function upsertMemberSubmittedAiDraft(
+  trainerId: string,
+  gymId: string,
+  draft: AiDraft
+): void {
+  const store = mockDraftStore(trainerId, gymId);
+  const idx = store.drafts.findIndex((d) => d.id === draft.id);
+  if (idx >= 0) {
+    store.drafts[idx] = draft;
+  } else {
+    store.drafts.unshift(draft);
+  }
+}
+
 /** Adds a draft the (sample) generator produced. */
 export function addSampleDraft(trainerId: string, gymId: string, draft: AiDraft): void {
   mockDraftStore(trainerId, gymId).drafts.push(draft);

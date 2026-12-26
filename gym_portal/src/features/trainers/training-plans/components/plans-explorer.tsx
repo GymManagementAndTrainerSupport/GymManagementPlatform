@@ -30,7 +30,7 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
   const searchId = useId();
   const [query, setQuery] = useState<PlansQuery>(DEFAULT_PLANS_QUERY);
   const [page, setPage] = useState(1);
-  const { plans, members } = data;
+  const { plans, members, pendingDraftLinks = [] } = data;
 
   const visible = useMemo(() => filterPlans(plans, query), [plans, query]);
   const pages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
@@ -39,7 +39,15 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
   const filtered = isPlansFiltered(query);
   const statusCount = (status: WorkoutPlanStatus) =>
     plans.filter((p) => p.status === status).length;
-  const membersWithPlans = members.filter((m) => plans.some((p) => p.memberId === m.id));
+  const pendingDraftByPlanId = useMemo(() => {
+    const map = new Map<string, (typeof pendingDraftLinks)[number]>();
+    for (const draft of pendingDraftLinks) {
+      if (draft.targetPlanId && !map.has(draft.targetPlanId)) {
+        map.set(draft.targetPlanId, draft);
+      }
+    }
+    return map;
+  }, [pendingDraftLinks]);
 
   const set = <K extends keyof PlansQuery>(key: K, value: PlansQuery[K]) => {
     setQuery((q) => ({ ...q, [key]: value }));
@@ -75,14 +83,14 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
         </section>
       ) : (
         <>
-          <div className="mb-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_12rem_14rem]">
-            <div className="relative">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full sm:w-72">
               <label htmlFor={searchId} className="sr-only">
                 Search by plan or member name
               </label>
               <SearchIcon
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
+                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/50"
               />
               <input
                 id={searchId}
@@ -91,14 +99,14 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
                 onChange={(event) => set('search', event.target.value)}
                 placeholder="Search plan or member name"
                 autoComplete="off"
-                className={`${field} w-full pr-3 pl-9`}
+                className={`${field} w-full rounded-full pr-4 pl-10`}
               />
             </div>
             <select
               aria-label="Filter by status"
               value={query.status}
               onChange={(event) => set('status', event.target.value as PlansQuery['status'])}
-              className={`${field} px-3`}
+              className={`${field} px-3 sm:w-44`}
             >
               <option value="all" className="bg-zinc-900">
                 All statuses
@@ -110,21 +118,6 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
                     {PLAN_STATUS_LABELS[status]} ({statusCount(status)})
                   </option>
                 ))}
-            </select>
-            <select
-              aria-label="Filter by member"
-              value={query.memberId}
-              onChange={(event) => set('memberId', event.target.value)}
-              className={`${field} px-3`}
-            >
-              <option value="all" className="bg-zinc-900">
-                All members
-              </option>
-              {membersWithPlans.map((member) => (
-                <option key={member.id} value={member.id} className="bg-zinc-900">
-                  {member.fullName}
-                </option>
-              ))}
             </select>
           </div>
 
@@ -181,18 +174,30 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
                   </tr>
                 </thead>
                 <tbody>
-                  {shown.map((plan) => (
-                    <tr key={plan.id} className="group">
-                      <td className={`${cell} px-3.5 py-3`}>
-                        <Link
-                          href={plansPath(locale, `/${plan.id}`)}
-                          className="focus-visible:outline-brand-400 hover:text-brand-300 text-sm font-semibold text-white focus-visible:outline-2"
-                        >
-                          {plan.title}
-                        </Link>
-                        <p className="mt-0.5 text-xs text-white/55">{plan.goal}</p>
-                        <PlanOrigin plan={plan} />
-                      </td>
+                  {shown.map((plan) => {
+                    const pendingDraft = pendingDraftByPlanId.get(plan.id);
+                    return (
+                      <tr key={plan.id} className="group">
+                        <td className={`${cell} px-3.5 py-3`}>
+                          <Link
+                            href={plansPath(locale, `/${plan.id}`)}
+                            className="focus-visible:outline-brand-400 hover:text-brand-300 text-sm font-semibold text-white focus-visible:outline-2"
+                          >
+                            {plan.title}
+                          </Link>
+                          <p className="mt-0.5 text-xs text-white/55">{plan.goal}</p>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <PlanOrigin plan={plan} />
+                            {pendingDraft && (
+                              <Link
+                                href={plansPath(locale, `/ai-drafts/${pendingDraft.id}`)}
+                                className="text-brand-400 hover:text-brand-300 text-xs font-semibold hover:underline"
+                              >
+                                Pending approval →
+                              </Link>
+                            )}
+                          </div>
+                        </td>
                       <td className={`${cell} px-2.5 py-3 text-sm text-white/85`}>
                         {plan.memberName}
                       </td>
@@ -230,31 +235,40 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
                         </div>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
 
               <ul className="space-y-2 md:hidden">
-                {shown.map((plan) => (
-                  <li key={plan.id}>
-                    <Link
-                      href={plansPath(locale, `/${plan.id}`)}
-                      className="focus-visible:outline-brand-400 flex items-center gap-3 border border-white/15 bg-zinc-900/75 px-3.5 py-3 hover:bg-zinc-800/80 focus-visible:outline-2"
-                    >
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-semibold text-white">{plan.title}</span>
-                        <span className="mt-0.5 block truncate text-xs text-white/60">
-                          {plan.memberName} · {plan.goal}
+                {shown.map((plan) => {
+                  const pendingDraft = pendingDraftByPlanId.get(plan.id);
+                  return (
+                    <li key={plan.id}>
+                      <Link
+                        href={plansPath(locale, `/${plan.id}`)}
+                        className="focus-visible:outline-brand-400 flex items-center gap-3 border border-white/15 bg-zinc-900/75 px-3.5 py-3 hover:bg-zinc-800/80 focus-visible:outline-2"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold text-white">
+                            {plan.title}
+                          </span>
+                          <span className="mt-0.5 block truncate text-xs text-white/60">
+                            {plan.memberName} · {plan.goal}
+                          </span>
+                          <span className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/60">
+                            <PlanStatus status={plan.status} />
+                            <span>{formatPlanDate(plan.createdAt)}</span>
+                            {pendingDraft && (
+                              <span className="text-brand-400 font-semibold">Pending approval</span>
+                            )}
+                          </span>
                         </span>
-                        <span className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/60">
-                          <PlanStatus status={plan.status} />
-                          <span>{formatPlanDate(plan.createdAt)}</span>
-                        </span>
-                      </span>
-                      <ChevronRightIcon className="size-4 shrink-0 text-white/50" />
-                    </Link>
-                  </li>
-                ))}
+                        <ChevronRightIcon className="size-4 shrink-0 text-white/50" />
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
 
               {pages > 1 && (

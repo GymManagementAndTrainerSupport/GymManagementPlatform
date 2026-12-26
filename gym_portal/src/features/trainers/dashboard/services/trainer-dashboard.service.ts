@@ -1,4 +1,6 @@
 import { isMockDataEnabled } from '@/shared/lib/mock-data';
+import { mockDraftStore } from '../../training-plans/mocks/ai-drafts.mock';
+import { isAwaitingDecision } from '../../training-plans/types/ai-drafts.types';
 import { createMockTrainerDashboardDataset } from '../mocks/trainer-dashboard.mock';
 import type {
   AssignedMemberRecord,
@@ -200,6 +202,34 @@ export async function getTrainerDashboardData(context?: {
     gymId: context?.gymId,
     gymName: context?.gymName,
   });
+
+  // Merge any member-submitted FR-AI-16 drafts awaiting review for this trainer & gym.
+  const trainerId = context?.trainerId ?? dataset.trainer.id;
+  const gymId = context?.gymId ?? dataset.trainer.gymId;
+  const submittedDrafts = mockDraftStore(trainerId, gymId).drafts.filter(
+    (d) =>
+      d.id.startsWith('ai-draft-demo-') &&
+      d.trainerId === trainerId &&
+      d.gymId === gymId &&
+      isAwaitingDecision(d)
+  );
+  for (const draft of submittedDrafts) {
+    if (!dataset.pendingPlanReviews.some((r) => r.id === draft.id)) {
+      dataset.pendingPlanReviews.unshift({
+        id: draft.id,
+        trainerId: draft.trainerId,
+        gymId: draft.gymId,
+        memberId: draft.memberId,
+        memberName: draft.memberName,
+        planTitle: draft.title,
+        changeSummary: draft.rationale,
+        sourceLabel:
+          draft.kind === 'NEW_PLAN' ? 'AI-Generated Draft' : 'AI-Suggested Plan Change',
+        createdAt: draft.createdAt,
+        status: draft.state === 'NEEDS_REVISION' ? 'NEEDS_REVISION' : 'PENDING_REVIEW',
+      });
+    }
+  }
 
   return buildTrainerDashboardData(dataset, 'mock');
 }

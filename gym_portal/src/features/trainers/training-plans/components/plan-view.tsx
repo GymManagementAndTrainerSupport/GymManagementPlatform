@@ -1,16 +1,25 @@
 import Link from 'next/link';
 import type { Locale } from '@/shared/i18n/config';
+import { ChevronRightIcon, SparklesIcon } from '@/shared/ui/icons';
 import { formatRestDuration } from '@/shared/utils/format-duration';
 import { quietButton } from '../../members/components/styles';
 import { exercisesByDay, isEditable, trainingDays } from '../lib/plan-rules';
-import type { WorkoutPlan } from '../types/training-plans.types';
+import type { PendingPlanDraftLink, WorkoutPlan } from '../types/training-plans.types';
 import { PlanOrigin, PlanStatus, formatPlanDate } from './plan-status';
 import { PlanStatusActions } from './plan-status-actions';
 
 const rest = formatRestDuration;
 
 /** One plan, read-only: summary, actions and the exercises day by day. */
-export function PlanView({ locale, plan }: { locale: Locale; plan: WorkoutPlan }) {
+export function PlanView({
+  locale,
+  plan,
+  pendingDrafts = [],
+}: {
+  locale: Locale;
+  plan: WorkoutPlan;
+  pendingDrafts?: PendingPlanDraftLink[];
+}) {
   const base = `/${locale}/trainer/training-plans`;
   return (
     <div className="py-1 text-white sm:py-2">
@@ -53,15 +62,40 @@ export function PlanView({ locale, plan }: { locale: Locale; plan: WorkoutPlan }
             </div>
           </dl>
         </div>
-        <div className="flex shrink-0 flex-wrap items-start gap-2 sm:flex-col sm:items-end">
+        <div className="flex shrink-0 flex-wrap items-start gap-2 sm:justify-end">
           {isEditable(plan) && (
-            <Link href={`${base}/${plan.id}/edit`} className={quietButton}>
+            <Link href={`${base}/${plan.id}/edit`} className={`${quietButton} h-8 px-3 text-xs`}>
               Edit plan
             </Link>
           )}
           <PlanStatusActions locale={locale} plan={plan} />
         </div>
       </div>
+
+      {pendingDrafts.length > 0 && (
+        <div className="mb-5 space-y-2">
+          {pendingDrafts.map((draft) => (
+            <Link
+              key={draft.id}
+              href={`${base}/ai-drafts/${draft.id}`}
+              className="focus-visible:outline-brand-400 border-l-brand-400 flex items-center justify-between gap-3 border border-l-2 border-white/15 bg-black/60 px-4 py-3 hover:bg-black/75 focus-visible:outline-2"
+            >
+              <span className="flex min-w-0 items-center gap-2.5 text-sm">
+                <SparklesIcon className="text-brand-400 size-4 shrink-0" />
+                <span className="truncate font-semibold text-white">
+                  Pending approval ·{' '}
+                  {draft.kind === 'NEW_PLAN' ? 'New plan draft' : 'Proposed plan change'}:{' '}
+                  {draft.title}
+                </span>
+              </span>
+              <span className="text-brand-400 inline-flex shrink-0 items-center gap-1 text-xs font-semibold">
+                Review pending plan
+                <ChevronRightIcon className="size-3.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
 
       <p className="mb-3 text-sm font-semibold">
         {trainingDays(plan)} training {trainingDays(plan) === 1 ? 'day' : 'days'}{' '}

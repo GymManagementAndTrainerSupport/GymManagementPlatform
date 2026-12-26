@@ -47,11 +47,21 @@ export type WorkoutPlanInput = {
   exercises: Omit<WorkoutExercise, 'id'>[];
 };
 
+export type PendingPlanDraftLink = {
+  id: string;
+  kind: 'NEW_PLAN' | 'PLAN_CHANGE';
+  title: string;
+  memberId: string;
+  memberName: string;
+  targetPlanId: string | null;
+};
+
 export type TrainingPlansData = {
   plans: WorkoutPlan[];
   members: PlanMemberOption[];
   /** AI drafts waiting for this trainer's review (not plans yet). */
   pendingAiDrafts: number;
+  pendingDraftLinks?: PendingPlanDraftLink[];
   source: 'mock' | 'api';
 };
 

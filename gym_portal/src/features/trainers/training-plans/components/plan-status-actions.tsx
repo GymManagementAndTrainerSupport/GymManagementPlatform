@@ -24,16 +24,19 @@ export function PlanStatusActions({ locale, plan }: { locale: Locale; plan: Work
       router.refresh();
     });
 
+  const compactQuiet = `${quietButton} h-8 px-3 text-xs`;
+  const compactPrimary = `${primaryButton} h-8 px-3 text-xs`;
+
   if (plan.status === 'ARCHIVED') return null;
   return (
-    <div className="flex flex-col items-start gap-2 sm:items-end">
-      <div className="flex flex-wrap gap-2">
+    <div className="flex flex-col items-start gap-1.5 sm:items-end">
+      <div className="flex flex-wrap gap-1.5">
         {plan.status === 'DRAFT' && (
           <button
             type="button"
             disabled={pending}
             onClick={() => change('ACTIVE')}
-            className={primaryButton}
+            className={compactPrimary}
           >
             Activate plan
           </button>
@@ -44,7 +47,7 @@ export function PlanStatusActions({ locale, plan }: { locale: Locale; plan: Work
               type="button"
               disabled={pending}
               onClick={() => change('ARCHIVED')}
-              className={`${quietButton} border-rose-300/50`}
+              className={`${compactQuiet} border-rose-300/50`}
             >
               {pending ? 'Archiving…' : 'Yes, archive'}
             </button>
@@ -52,7 +55,7 @@ export function PlanStatusActions({ locale, plan }: { locale: Locale; plan: Work
               type="button"
               disabled={pending}
               onClick={() => setConfirmArchive(false)}
-              className={quietButton}
+              className={compactQuiet}
             >
               Keep plan
             </button>
@@ -62,7 +65,7 @@ export function PlanStatusActions({ locale, plan }: { locale: Locale; plan: Work
             type="button"
             disabled={pending}
             onClick={() => setConfirmArchive(true)}
-            className={quietButton}
+            className={compactQuiet}
           >
             Archive
           </button>

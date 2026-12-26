@@ -6,6 +6,7 @@ import { AlertCircleIcon } from '@/shared/ui/icons';
 import { DashboardRetryButton } from '../../dashboard/components/dashboard-retry-button';
 import { glassPanel, pageTitle } from '../../members/components/styles';
 import { isEditable } from '../lib/plan-rules';
+import { getAiDrafts } from '../services/ai-drafts.service';
 import {
   TrainingPlansUnavailableError,
   getTrainingPlans,
@@ -74,14 +75,19 @@ export async function TrainingPlansContent({
 
 export async function PlanViewContent({ locale, planId }: { locale: Locale; planId: string }) {
   const ctx = await trainer(locale);
-  let result;
+  let planResult: Awaited<ReturnType<typeof getWorkoutPlan>>;
+  let draftsResult: Awaited<ReturnType<typeof getAiDrafts>>;
   try {
-    result = await getWorkoutPlan(ctx, planId);
+    [planResult, draftsResult] = await Promise.all([getWorkoutPlan(ctx, planId), getAiDrafts(ctx)]);
   } catch (error) {
     return <PlansError error={error} />;
   }
-  if (!result.plan) notFound();
-  return <PlanView locale={locale} plan={result.plan} />;
+  const { plan } = planResult;
+  if (!plan) notFound();
+  const pendingDrafts = draftsResult.awaiting.filter(
+    (d) => d.targetPlanId === plan.id || d.memberId === plan.memberId
+  );
+  return <PlanView locale={locale} plan={plan} pendingDrafts={pendingDrafts} />;
 }
 
 export async function PlanFormContent({

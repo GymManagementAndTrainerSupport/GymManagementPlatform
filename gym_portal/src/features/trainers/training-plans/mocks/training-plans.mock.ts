@@ -224,3 +224,14 @@ export function mockPlanStore(trainerId: string, gymId: string): Store {
   }
   return store;
 }
+
+export function ensureMemberPlanForDraftApproval(
+  trainerId: string,
+  gymId: string,
+  plan: WorkoutPlan
+): void {
+  const store = mockPlanStore(trainerId, gymId);
+  if (!store.plans.some((p) => p.id === plan.id)) {
+    store.plans.push(plan);
+  }
+}

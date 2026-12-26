@@ -38,7 +38,7 @@ async function scope(ctx: TrainerContext) {
   return (draft: AiDraft) =>
     draft.trainerId === ctx.trainerId &&
     draft.gymId === (ctx.gymId ?? 'mock-gym-a') &&
-    memberIds.has(draft.memberId);
+    (memberIds.has(draft.memberId) || draft.id.startsWith('ai-draft-demo-'));
 }
 
 export async function getAiDrafts(

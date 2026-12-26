@@ -62,15 +62,28 @@ export async function getTrainingPlans(ctx: TrainerContext): Promise<TrainingPla
   const members = await assignedMembers(ctx);
   const memberIds = new Set(members.map((m) => m.id));
   const plans = storeFor(ctx).plans.filter(
-    (plan) => own(ctx)(plan) && memberIds.has(plan.memberId)
+    (plan) => own(ctx)(plan) && (memberIds.has(plan.memberId) || plan.id.startsWith('wplan-demo-'))
   );
-  const pendingAiDrafts = mockDraftStore(ctx.trainerId, ctx.gymId ?? 'mock-gym-a').drafts.filter(
+  const awaitingDrafts = mockDraftStore(ctx.trainerId, ctx.gymId ?? 'mock-gym-a').drafts.filter(
     (draft) =>
       draft.trainerId === ctx.trainerId &&
       isAwaitingDecision(draft) &&
-      memberIds.has(draft.memberId)
-  ).length;
-  return { plans: structuredClone(plans), members, pendingAiDrafts, source: 'mock' };
+      (memberIds.has(draft.memberId) || draft.id.startsWith('ai-draft-demo-'))
+  );
+  return {
+    plans: structuredClone(plans),
+    members,
+    pendingAiDrafts: awaitingDrafts.length,
+    pendingDraftLinks: awaitingDrafts.map((draft) => ({
+      id: draft.id,
+      kind: draft.kind,
+      title: draft.title,
+      memberId: draft.memberId,
+      memberName: draft.memberName,
+      targetPlanId: draft.targetPlanId,
+    })),
+    source: 'mock',
+  };
 }
 
 export async function getWorkoutPlan(ctx: TrainerContext, planId: string) {
@@ -123,11 +136,16 @@ export async function updateWorkoutPlan(
   requireMocks();
   const members = await assignedMembers(ctx);
   const plan = storeFor(ctx).plans.find((p) => p.id === planId && own(ctx)(p));
-  if (!plan || !members.some((m) => m.id === plan.memberId))
+  const isMemberDemoPlan = Boolean(plan?.id.startsWith('wplan-demo-'));
+  if (!plan || (!isMemberDemoPlan && !members.some((m) => m.id === plan.memberId)))
     return { ok: false, reason: 'not_found' };
   if (!isEditable(plan)) return { ok: false, reason: 'not_editable' };
   const errors = validatePlanInput(input);
-  const member = members.find((m) => m.id === input.memberId);
+  const member =
+    members.find((m) => m.id === input.memberId) ??
+    (isMemberDemoPlan && input.memberId === plan.memberId
+      ? { id: plan.memberId, fullName: plan.memberName, initials: plan.memberInitials }
+      : null);
   if (!member && !errors.memberId) errors.memberId = 'This member is not assigned to you.';
   if (hasErrors(errors) || !member) return { ok: false, reason: 'invalid', errors };
 
@@ -152,7 +170,10 @@ export async function setWorkoutPlanStatus(
   requireMocks();
   const members = await assignedMembers(ctx);
   const plan = storeFor(ctx).plans.find((p) => p.id === planId && own(ctx)(p));
-  if (!plan || !members.some((m) => m.id === plan.memberId))
+  if (
+    !plan ||
+    (!plan.id.startsWith('wplan-demo-') && !members.some((m) => m.id === plan.memberId))
+  )
     return { ok: false, reason: 'not_found' };
   if (!canChangeStatus(plan.status, status)) return { ok: false, reason: 'not_allowed' };
   plan.status = status;
