@@ -80,3 +80,23 @@ export {
   MemberMessagesContent,
   MemberMessagesSkeleton,
 } from './messages/components/member-messages';
+export {
+  MemberAdaptiveTrainingContent,
+  MemberAdaptiveTrainingSkeleton,
+  MemberAssistantContent,
+  MemberAssistantSkeleton,
+} from './assistant/components/member-assistant';
+export {
+  getMemberChatbotBootstrap,
+  sendMemberAssistantQuestion,
+} from './assistant/services/member-chatbot.service';
+export {
+  getMemberKnowledgeMetadata,
+  searchMemberGymKnowledge,
+} from './assistant/services/member-knowledge-retrieval.service';
+export {
+  getMemberAssistantPageData,
+  getMemberWorkoutRecommendation,
+  submitPlanChangeDraftForTrainerApproval,
+} from './assistant/services/workout-recommendations.service';
+export type * from './assistant/types/member-assistant.types';

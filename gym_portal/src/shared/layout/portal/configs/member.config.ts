@@ -321,6 +321,13 @@ export const memberPortalConfig: PortalConfig = {
       defaultTab: 'chatbot',
     },
     {
+      slug: 'assistant/adaptive-training',
+      label: 'Workout Advice',
+      icon: 'recommendations',
+      description: 'Personalized workout advice and trainer plan-change suggestions.',
+      activeNavSlug: 'assistant',
+    },
+    {
       slug: 'recommendations',
       label: 'AI Assistant',
       icon: 'recommendations',
