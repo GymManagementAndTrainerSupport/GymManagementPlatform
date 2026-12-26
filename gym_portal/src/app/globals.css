@@ -143,8 +143,75 @@ body:has([data-portal-full-bleed])::-webkit-scrollbar {
   height: 0;
 }
 
-/* Paint the dark trainer canvas immediately on html/body so reloads never flash white. */
-html:has([data-portal-area='trainer']),
-body:has([data-portal-area='trainer']) {
+/* Paint the dark portal canvas immediately on html/body so reloads never flash white. */
+html:has([data-portal-area]),
+body:has([data-portal-area]) {
   background-color: #09090b;
+  color-scheme: dark;
+}
+
+/* Slim, trackless dark scrollbars across authenticated portals and modal dialogs (no white bar or arrows). */
+@layer base {
+  html:has([data-portal-area]):not(:has([data-portal-full-bleed])),
+  body:has([data-portal-area]):not(:has([data-portal-full-bleed])),
+  [data-portal-area] *:not(.no-scrollbar),
+  dialog:not(.no-scrollbar),
+  dialog *:not(.no-scrollbar) {
+    scrollbar-gutter: auto;
+  }
+
+  html:has([data-portal-area])::-webkit-scrollbar,
+  body:has([data-portal-area])::-webkit-scrollbar,
+  [data-portal-area] *:not(.no-scrollbar)::-webkit-scrollbar,
+  dialog:not(.no-scrollbar)::-webkit-scrollbar,
+  dialog *:not(.no-scrollbar)::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  html:has([data-portal-area])::-webkit-scrollbar-track,
+  body:has([data-portal-area])::-webkit-scrollbar-track,
+  [data-portal-area] *:not(.no-scrollbar)::-webkit-scrollbar-track,
+  dialog:not(.no-scrollbar)::-webkit-scrollbar-track,
+  dialog *:not(.no-scrollbar)::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  html:has([data-portal-area])::-webkit-scrollbar-thumb,
+  body:has([data-portal-area])::-webkit-scrollbar-thumb,
+  [data-portal-area] *:not(.no-scrollbar)::-webkit-scrollbar-thumb,
+  dialog:not(.no-scrollbar)::-webkit-scrollbar-thumb,
+  dialog *:not(.no-scrollbar)::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  html:has([data-portal-area])::-webkit-scrollbar-thumb:hover,
+  body:has([data-portal-area])::-webkit-scrollbar-thumb:hover,
+  [data-portal-area] *:not(.no-scrollbar)::-webkit-scrollbar-thumb:hover,
+  dialog:not(.no-scrollbar)::-webkit-scrollbar-thumb:hover,
+  dialog *:not(.no-scrollbar)::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.38);
+  }
+
+  html:has([data-portal-area])::-webkit-scrollbar-button,
+  body:has([data-portal-area])::-webkit-scrollbar-button,
+  [data-portal-area] *:not(.no-scrollbar)::-webkit-scrollbar-button,
+  dialog:not(.no-scrollbar)::-webkit-scrollbar-button,
+  dialog *:not(.no-scrollbar)::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html:has([data-portal-area]):not(:has([data-portal-full-bleed])),
+    body:has([data-portal-area]):not(:has([data-portal-full-bleed])),
+    [data-portal-area] *:not(.no-scrollbar),
+    dialog:not(.no-scrollbar),
+    dialog *:not(.no-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+  }
 }
