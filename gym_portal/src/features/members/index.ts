@@ -76,3 +76,7 @@ export {
   rescheduleMemberAppointment,
 } from './appointments/services/member-appointments.service';
 export type * from './appointments/types/member-appointments.types';
+export {
+  MemberMessagesContent,
+  MemberMessagesSkeleton,
+} from './messages/components/member-messages';
