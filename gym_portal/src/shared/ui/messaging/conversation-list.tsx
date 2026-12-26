@@ -1,33 +1,40 @@
 'use client';
 
 import { PortalAvatar } from '@/shared/layout/portal/portal-avatar';
+import { portalField } from '@/shared/layout/portal/portal-styles';
 import { CloseIcon, MessageIcon, SearchIcon } from '@/shared/ui/icons';
-import { field } from '../../members/components/styles';
-import { filterConversations, formatConversationTime } from '../lib/messages-rules';
-import type { ConversationSummary } from '../types/trainer-messages.types';
+import { filterSharedConversations, formatConversationTime } from '@/shared/utils/messages-rules';
+import type { MessageSenderRole, SharedConversationSummary } from '@/shared/utils/messaging.types';
 
-export function ConversationList({
+export function SharedConversationList({
   conversations,
   selectedId,
+  viewerRole,
   search,
   onSearchChange,
   onSelect,
+  ariaLabel = 'Conversations',
+  searchLabel = 'Search conversations',
+  searchPlaceholder = 'Search conversations...',
+  emptyDescription = 'Conversations appear here for active coaching assignments.',
 }: {
-  conversations: ConversationSummary[];
+  conversations: SharedConversationSummary[];
   selectedId: string | null;
+  viewerRole: MessageSenderRole;
   search: string;
   onSearchChange: (value: string) => void;
   onSelect: (conversationId: string) => void;
+  ariaLabel?: string;
+  searchLabel?: string;
+  searchPlaceholder?: string;
+  emptyDescription?: string;
 }) {
   const totalUnread = conversations.reduce((sum, item) => sum + item.unreadCount, 0);
-  const filtered = filterConversations(conversations, search);
+  const filtered = filterSharedConversations(conversations, search);
 
   return (
-    <aside
-      aria-label="Member conversations"
-      className="flex h-full min-h-0 flex-col"
-    >
-      {/* Inbox Search & Filter Header */}
+    <aside aria-label={ariaLabel} className="flex h-full min-h-0 flex-col">
+      {/* Inbox Search & Unread Header */}
       <div className="shrink-0 space-y-3 border-b border-white/10 bg-black/25 p-3.5 sm:p-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-xs font-bold tracking-[0.1em] text-white/75 uppercase">
@@ -45,20 +52,20 @@ export function ConversationList({
         </div>
 
         <div className="relative">
-          <label htmlFor="messages-member-search" className="sr-only">
-            Search conversations by member name
+          <label htmlFor="messages-peer-search" className="sr-only">
+            {searchLabel}
           </label>
           <SearchIcon
             aria-hidden="true"
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
           />
           <input
-            id="messages-member-search"
+            id="messages-peer-search"
             type="search"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search member name or code..."
-            className={`${field} h-9 w-full rounded-full pr-8 pl-9 text-xs [&::-webkit-search-cancel-button]:hidden`}
+            placeholder={searchPlaceholder}
+            className={`${portalField} h-9 w-full rounded-full pr-8 pl-9 text-xs [&::-webkit-search-cancel-button]:hidden`}
           />
           {search && (
             <button
@@ -74,22 +81,20 @@ export function ConversationList({
       </div>
 
       {/* Conversation List Items */}
-      <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto divide-y divide-white/10">
+      <div className="no-scrollbar min-h-0 flex-1 divide-y divide-white/10 overflow-y-auto">
         {conversations.length === 0 ? (
           <div className="px-4 py-10 text-center">
             <span className="mx-auto grid size-10 place-items-center border border-white/15 bg-black/40 text-white/60">
               <MessageIcon className="size-4" />
             </span>
             <p className="mt-3 text-sm font-semibold text-white">No conversations yet</p>
-            <p className="mt-1 text-xs text-white/65">
-              Conversations appear here for members assigned to you.
-            </p>
+            <p className="mt-1 text-xs text-white/65">{emptyDescription}</p>
           </div>
         ) : filtered.length === 0 ? (
           <div className="px-4 py-10 text-center">
             <p className="text-sm font-semibold text-white">No matching conversations</p>
             <p className="mt-1 text-xs text-white/65">
-              Try another member name or clear your search.
+              Try another name or clear your search.
             </p>
             <button
               type="button"
@@ -105,7 +110,7 @@ export function ConversationList({
             const hasUnread = conv.unreadCount > 0;
             const isEnded = conv.assignmentStatus === 'ENDED';
             const preview = conv.lastMessagePreview
-              ? `${conv.lastMessageSenderRole === 'TRAINER' ? 'You: ' : ''}${conv.lastMessagePreview}`
+              ? `${conv.lastMessageSenderRole === viewerRole ? 'You: ' : ''}${conv.lastMessagePreview}`
               : 'No messages yet';
 
             return (
@@ -123,8 +128,8 @@ export function ConversationList({
                 } ${hasUnread ? 'border-l-brand-400 border-l-2' : 'border-l-2 border-l-transparent'}`}
               >
                 <PortalAvatar
-                  name={conv.member.fullName}
-                  avatarUrl={conv.member.avatarUrl}
+                  name={conv.peer.fullName}
+                  avatarUrl={conv.peer.avatarUrl}
                   sizeClass="size-10"
                   className={
                     hasUnread
@@ -140,7 +145,7 @@ export function ConversationList({
                         hasUnread ? 'font-bold text-white' : 'font-semibold text-white/95'
                       }`}
                     >
-                      {conv.member.fullName}
+                      {conv.peer.fullName}
                     </span>
                     {conv.lastMessageAt && (
                       <span
@@ -154,11 +159,15 @@ export function ConversationList({
                   </div>
 
                   <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-white/55">
-                    <span className="text-brand-400 font-mono font-semibold">
-                      {conv.member.memberCode}
-                    </span>
-                    <span>·</span>
-                    <span className="truncate">{conv.member.branchName}</span>
+                    {conv.peer.badgeLabel && (
+                      <>
+                        <span className="text-brand-400 font-mono font-semibold">
+                          {conv.peer.badgeLabel}
+                        </span>
+                        <span>·</span>
+                      </>
+                    )}
+                    <span className="truncate">{conv.peer.branchName}</span>
                     {isEnded && (
                       <span className="border border-white/20 bg-black/50 px-1.5 py-0.2 text-[10px] font-semibold text-white/60 uppercase">
                         Ended

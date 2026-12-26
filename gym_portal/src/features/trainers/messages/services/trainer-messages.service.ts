@@ -3,31 +3,37 @@ import {
   canSendInConversation,
   MESSAGE_LIMITS,
   sortConversations,
+  sortMemberConversations,
   validateMessageBody,
 } from '../lib/messages-rules';
-import { buildConversationSummary, mockMessagesStore } from '../mocks/trainer-messages.mock';
+import {
+  buildConversationSummary,
+  buildMemberConversationSummary,
+  mockMessagesStore,
+  type StoredConversation,
+} from '../mocks/trainer-messages.mock';
 import type {
   ChatMessage,
   ConversationSummary,
+  MemberConversationSummary,
+  MemberMessagesInboxData,
+  MessageSenderRole,
   MessagesInboxData,
+  MessagesMemberContext,
   MessagesPageResult,
   MessagesTrainerContext,
   SendMessageInput,
 } from '../types/trainer-messages.types';
 
-// Trainer Messages data-access layer.
+// Unified Trainer–Member Messaging data-access layer.
 //
 // TODO(api): gym_services (src/modules/messaging/messaging.service.ts is an empty stub) and
 // src/shared/lib/api-client.ts have no REST endpoints or WebSocket gateway for trainer-member
 // messaging yet (no OpenAPI contract). Expected contracts per SRS FR-MSG-01..05:
-//   GET  /trainer/conversations
-//        -> ConversationSummary[] (one per assignment, scoped to signed-in trainer & active gym)
-//   GET  /trainer/conversations/{id}/messages?beforeId={id}&limit=12
-//        -> MessagesPageResult (paginated history, oldest-to-newest chunk)
-//   POST /trainer/conversations/{id}/messages
-//        -> { body: string; clientTempId?: string } -> ChatMessage (only if assignment ACTIVE)
-//   POST /trainer/conversations/{id}/read
-//        -> { readAt: string } (marks incoming member messages as read, FR-MSG-03)
+//   GET  /trainer/conversations  | GET /member/conversations
+//   GET  /conversations/{id}/messages?beforeId={id}&limit=12
+//   POST /conversations/{id}/messages  -> { body: string; clientTempId?: string }
+//   POST /conversations/{id}/read      -> { readAt: string }
 //   WS   wss://.../messaging (events: `message.created`, `message.read`)
 //
 // Development sample data is strictly isolated and never used as a silent fallback when mocks
@@ -35,15 +41,25 @@ import type {
 
 export class TrainerMessagesUnavailableError extends Error {
   constructor(
-    message = 'Trainer Messaging is not connected to a live backend API or WebSocket gateway yet.'
+    message = 'Messaging is not connected to a live backend API or WebSocket gateway yet.'
   ) {
     super(message);
     this.name = 'TrainerMessagesUnavailableError';
   }
 }
 
+export const MemberMessagesUnavailableError = TrainerMessagesUnavailableError;
+
 export type SendMessageResult =
   | { ok: true; message: ChatMessage; conversation: ConversationSummary }
+  | {
+      ok: false;
+      reason: 'invalid' | 'not_found' | 'assignment_ended';
+      error: string;
+    };
+
+export type SendMemberMessageResult =
+  | { ok: true; message: ChatMessage; conversation: MemberConversationSummary }
   | {
       ok: false;
       reason: 'invalid' | 'not_found' | 'assignment_ended';
@@ -60,19 +76,131 @@ function requireMocks() {
   }
 }
 
-const isOwnConversation =
-  (ctx: MessagesTrainerContext) => (conv: { trainerId: string; gymId: string }) =>
-    conv.trainerId === ctx.trainerId && conv.gymId === (ctx.gymId ?? 'mock-gym-a');
-
-function getAuthorizedConversations(
+function getTrainerOwnedStore(
   ctx: MessagesTrainerContext,
   referenceDate: Date = new Date()
 ) {
   const gymId = ctx.gymId ?? 'mock-gym-a';
   const store = mockMessagesStore(ctx.trainerId, gymId, referenceDate);
-  const owned = store.conversations.filter(isOwnConversation(ctx));
+  const owned = store.conversations.filter(
+    (conv) => conv.trainerId === ctx.trainerId && conv.gymId === gymId
+  );
   return { gymId, store, owned };
 }
+
+function getMemberOwnedStore(
+  ctx: MessagesMemberContext,
+  referenceDate: Date = new Date()
+) {
+  const gymId = ctx.gymId ?? 'mock-gym-a';
+  // Share the primary gym store so member & trainer interactions stay coherent in dev sessions.
+  const store = mockMessagesStore('demo-user-trainer', gymId, referenceDate);
+  const owned = store.conversations.filter(
+    (conv) => conv.member.id === ctx.memberId && conv.gymId === gymId
+  );
+  return { gymId, store, owned };
+}
+
+function sliceConversationMessages(
+  messages: ChatMessage[],
+  target: StoredConversation,
+  beforeId?: string | null,
+  limitRaw?: number
+): MessagesPageResult {
+  const limit = Math.max(1, Math.min(50, limitRaw ?? MESSAGE_LIMITS.pageSize));
+  const sorted = messages
+    .filter((m) => m.conversationId === target.id)
+    .sort((a, b) => a.sentAt.localeCompare(b.sentAt) || a.id.localeCompare(b.id));
+
+  let endIndex = sorted.length;
+  if (beforeId) {
+    const cursorIndex = sorted.findIndex((m) => m.id === beforeId);
+    if (cursorIndex >= 0) {
+      endIndex = cursorIndex;
+    }
+  }
+
+  const startIndex = Math.max(0, endIndex - limit);
+  const slice = sorted.slice(startIndex, endIndex);
+
+  return {
+    conversationId: target.id,
+    messages: structuredClone(slice),
+    hasMoreOlder: startIndex > 0,
+    nextBeforeId: startIndex > 0 && slice[0] ? slice[0].id : null,
+    totalCount: sorted.length,
+  };
+}
+
+function markMessagesReadInStore(
+  allMessages: ChatMessage[],
+  conversationId: string,
+  viewerRole: MessageSenderRole
+): { readAt: string; updatedCount: number } {
+  const readAt = new Date().toISOString();
+  let updatedCount = 0;
+
+  for (const msg of allMessages) {
+    if (msg.conversationId === conversationId && msg.senderRole !== viewerRole && !msg.readAt) {
+      msg.readAt = readAt;
+      msg.deliveryStatus = 'READ';
+      updatedCount += 1;
+    }
+  }
+
+  return { readAt, updatedCount };
+}
+
+function persistMessageInStore(args: {
+  store: { messages: ChatMessage[]; seq: number };
+  target: StoredConversation;
+  senderId: string;
+  senderRole: MessageSenderRole;
+  input: SendMessageInput;
+}):
+  | { ok: true; message: ChatMessage }
+  | { ok: false; reason: 'invalid' | 'assignment_ended'; error: string } {
+  if (!canSendInConversation(args.target)) {
+    return {
+      ok: false,
+      reason: 'assignment_ended',
+      error:
+        'This coaching assignment has ended. Conversation history remains readable, but new messages cannot be sent.',
+    };
+  }
+
+  const validation = validateMessageBody(args.input.body);
+  if (!validation.ok) {
+    return { ok: false, reason: 'invalid', error: validation.error };
+  }
+
+  if (args.input.clientTempId) {
+    const existing = args.store.messages.find(
+      (m) =>
+        m.conversationId === args.target.id && m.clientTempId === args.input.clientTempId
+    );
+    if (existing) {
+      return { ok: true, message: existing };
+    }
+  }
+
+  const created: ChatMessage = {
+    id: `msg-${String(args.store.seq++).padStart(4, '0')}`,
+    clientTempId: args.input.clientTempId,
+    conversationId: args.target.id,
+    senderId: args.senderId,
+    senderRole: args.senderRole,
+    body: validation.body,
+    sentAt: new Date().toISOString(),
+    readAt: null,
+    deliveryStatus: 'SENT',
+  };
+
+  args.store.messages.push(created);
+  return { ok: true, message: created };
+}
+
+// ---------- Trainer Role Entry Points ----------
 
 export async function getTrainerMessagesInbox(
   ctx: MessagesTrainerContext,
@@ -84,7 +212,7 @@ export async function getTrainerMessagesInbox(
 ): Promise<MessagesInboxData> {
   requireMocks();
   const referenceDate = options.referenceDate ?? new Date();
-  const { gymId, store, owned } = getAuthorizedConversations(ctx, referenceDate);
+  const { gymId, store, owned } = getTrainerOwnedStore(ctx, referenceDate);
 
   const conversations = sortConversations(
     owned.map((conv) => buildConversationSummary(conv, store.messages))
@@ -99,7 +227,6 @@ export async function getTrainerMessagesInbox(
 
   let initialThread: MessagesPageResult | null = null;
   if (selected) {
-    // Opening a conversation via deep-link also marks its unread member messages as read (FR-MSG-03).
     await markConversationRead(ctx, selected.id, referenceDate);
     initialThread = await getConversationMessages(ctx, selected.id, {
       limit: MESSAGE_LIMITS.pageSize,
@@ -133,34 +260,12 @@ export async function getConversationMessages(
 ): Promise<MessagesPageResult | null> {
   requireMocks();
   const referenceDate = options.referenceDate ?? new Date();
-  const limit = Math.max(1, Math.min(50, options.limit ?? MESSAGE_LIMITS.pageSize));
-  const { store, owned } = getAuthorizedConversations(ctx, referenceDate);
+  const { store, owned } = getTrainerOwnedStore(ctx, referenceDate);
 
   const target = owned.find((c) => c.id === conversationId);
   if (!target) return null;
 
-  const sorted = store.messages
-    .filter((m) => m.conversationId === target.id)
-    .sort((a, b) => a.sentAt.localeCompare(b.sentAt) || a.id.localeCompare(b.id));
-
-  let endIndex = sorted.length;
-  if (options.beforeId) {
-    const cursorIndex = sorted.findIndex((m) => m.id === options.beforeId);
-    if (cursorIndex >= 0) {
-      endIndex = cursorIndex;
-    }
-  }
-
-  const startIndex = Math.max(0, endIndex - limit);
-  const slice = sorted.slice(startIndex, endIndex);
-
-  return {
-    conversationId: target.id,
-    messages: structuredClone(slice),
-    hasMoreOlder: startIndex > 0,
-    nextBeforeId: startIndex > 0 && slice[0] ? slice[0].id : null,
-    totalCount: sorted.length,
-  };
+  return sliceConversationMessages(store.messages, target, options.beforeId, options.limit);
 }
 
 export async function sendTrainerMessage(
@@ -169,7 +274,7 @@ export async function sendTrainerMessage(
   referenceDate: Date = new Date()
 ): Promise<SendMessageResult> {
   requireMocks();
-  const { store, owned } = getAuthorizedConversations(ctx, referenceDate);
+  const { store, owned } = getTrainerOwnedStore(ctx, referenceDate);
   const target = owned.find((c) => c.id === input.conversationId);
   if (!target) {
     return {
@@ -179,51 +284,21 @@ export async function sendTrainerMessage(
     };
   }
 
-  if (!canSendInConversation(target)) {
-    return {
-      ok: false,
-      reason: 'assignment_ended',
-      error: 'This coaching assignment has ended. Conversation history remains readable, but new messages cannot be sent.',
-    };
-  }
-
-  const validation = validateMessageBody(input.body);
-  if (!validation.ok) {
-    return { ok: false, reason: 'invalid', error: validation.error };
-  }
-
-  // Deduplicate if the same clientTempId already persisted on a retry.
-  if (input.clientTempId) {
-    const existing = store.messages.find(
-      (m) => m.conversationId === target.id && m.clientTempId === input.clientTempId
-    );
-    if (existing) {
-      return {
-        ok: true,
-        message: structuredClone(existing),
-        conversation: structuredClone(buildConversationSummary(target, store.messages)),
-      };
-    }
-  }
-
-  const sentAt = new Date().toISOString();
-  const created: ChatMessage = {
-    id: `msg-${String(store.seq++).padStart(4, '0')}`,
-    clientTempId: input.clientTempId,
-    conversationId: target.id,
+  const persisted = persistMessageInStore({
+    store,
+    target,
     senderId: ctx.trainerId,
     senderRole: 'TRAINER',
-    body: validation.body,
-    sentAt,
-    readAt: null,
-    deliveryStatus: 'SENT',
-  };
+    input,
+  });
 
-  store.messages.push(created);
+  if (!persisted.ok) {
+    return persisted;
+  }
 
   return {
     ok: true,
-    message: structuredClone(created),
+    message: structuredClone(persisted.message),
     conversation: structuredClone(buildConversationSummary(target, store.messages)),
   };
 }
@@ -234,20 +309,135 @@ export async function markConversationRead(
   referenceDate: Date = new Date()
 ): Promise<MarkReadResult> {
   requireMocks();
-  const { store, owned } = getAuthorizedConversations(ctx, referenceDate);
+  const { store, owned } = getTrainerOwnedStore(ctx, referenceDate);
   const target = owned.find((c) => c.id === conversationId);
   if (!target) return { ok: false, reason: 'not_found' };
 
-  const readAt = new Date().toISOString();
-  let updatedCount = 0;
+  const { readAt, updatedCount } = markMessagesReadInStore(
+    store.messages,
+    target.id,
+    'TRAINER'
+  );
+  return { ok: true, conversationId: target.id, readAt, updatedCount };
+}
 
-  for (const msg of store.messages) {
-    if (msg.conversationId === target.id && msg.senderRole === 'MEMBER' && !msg.readAt) {
-      msg.readAt = readAt;
-      msg.deliveryStatus = 'READ';
-      updatedCount += 1;
-    }
+// ---------- Member Role Entry Points (Reusing unified store & rules) ----------
+
+export async function getMemberMessagesInbox(
+  ctx: MessagesMemberContext,
+  options: {
+    initialConversationId?: string | null;
+    initialTrainerId?: string | null;
+    referenceDate?: Date;
+  } = {}
+): Promise<MemberMessagesInboxData> {
+  requireMocks();
+  const referenceDate = options.referenceDate ?? new Date();
+  const { gymId, store, owned } = getMemberOwnedStore(ctx, referenceDate);
+
+  const conversations = sortMemberConversations(
+    owned.map((conv) => buildMemberConversationSummary(conv, store.messages))
+  );
+
+  let selected = options.initialConversationId
+    ? conversations.find((c) => c.id === options.initialConversationId) ?? null
+    : null;
+  if (!selected && options.initialTrainerId) {
+    selected = conversations.find((c) => c.trainerId === options.initialTrainerId) ?? null;
   }
 
+  let initialThread: MessagesPageResult | null = null;
+  if (selected) {
+    await markMemberConversationRead(ctx, selected.id, referenceDate);
+    initialThread = await getMemberConversationMessages(ctx, selected.id, {
+      limit: MESSAGE_LIMITS.pageSize,
+      referenceDate,
+    });
+    const refreshedConv = buildMemberConversationSummary(
+      owned.find((c) => c.id === selected!.id)!,
+      store.messages
+    );
+    const idx = conversations.findIndex((c) => c.id === selected!.id);
+    if (idx !== -1) conversations[idx] = refreshedConv;
+  }
+
+  return {
+    memberId: ctx.memberId,
+    gymId,
+    conversations: structuredClone(conversations),
+    initialThread: structuredClone(initialThread),
+    source: 'mock',
+  };
+}
+
+export async function getMemberConversationMessages(
+  ctx: MessagesMemberContext,
+  conversationId: string,
+  options: {
+    beforeId?: string | null;
+    limit?: number;
+    referenceDate?: Date;
+  } = {}
+): Promise<MessagesPageResult | null> {
+  requireMocks();
+  const referenceDate = options.referenceDate ?? new Date();
+  const { store, owned } = getMemberOwnedStore(ctx, referenceDate);
+
+  const target = owned.find((c) => c.id === conversationId);
+  if (!target) return null;
+
+  return sliceConversationMessages(store.messages, target, options.beforeId, options.limit);
+}
+
+export async function sendMemberMessage(
+  ctx: MessagesMemberContext,
+  input: SendMessageInput,
+  referenceDate: Date = new Date()
+): Promise<SendMemberMessageResult> {
+  requireMocks();
+  const { store, owned } = getMemberOwnedStore(ctx, referenceDate);
+  const target = owned.find((c) => c.id === input.conversationId);
+  if (!target) {
+    return {
+      ok: false,
+      reason: 'not_found',
+      error: 'This conversation is unavailable or not assigned to you.',
+    };
+  }
+
+  const persisted = persistMessageInStore({
+    store,
+    target,
+    senderId: ctx.memberId,
+    senderRole: 'MEMBER',
+    input,
+  });
+
+  if (!persisted.ok) {
+    return persisted;
+  }
+
+  return {
+    ok: true,
+    message: structuredClone(persisted.message),
+    conversation: structuredClone(buildMemberConversationSummary(target, store.messages)),
+  };
+}
+
+export async function markMemberConversationRead(
+  ctx: MessagesMemberContext,
+  conversationId: string,
+  referenceDate: Date = new Date()
+): Promise<MarkReadResult> {
+  requireMocks();
+  const { store, owned } = getMemberOwnedStore(ctx, referenceDate);
+  const target = owned.find((c) => c.id === conversationId);
+  if (!target) return { ok: false, reason: 'not_found' };
+
+  const { readAt, updatedCount } = markMessagesReadInStore(
+    store.messages,
+    target.id,
+    'MEMBER'
+  );
   return { ok: true, conversationId: target.id, readAt, updatedCount };
 }

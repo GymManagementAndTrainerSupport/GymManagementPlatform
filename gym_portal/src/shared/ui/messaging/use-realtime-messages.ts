@@ -2,18 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
+  MessageSenderRole,
   RealtimeConnectionStatus,
   RealtimeMessageEvent,
-} from '../types/trainer-messages.types';
+} from '@/shared/utils/messaging.types';
 
 const BASE_BACKOFF_MS = 1000;
 const MAX_BACKOFF_MS = 30_000;
 
-function resolveWsUrl(trainerId: string, gymId: string): string | null {
+function resolveWsUrl(viewerId: string, viewerRole: MessageSenderRole, gymId: string): string | null {
   const base = process.env.NEXT_PUBLIC_WS_URL;
   if (!base) return null;
   const separator = base.includes('?') ? '&' : '?';
-  return `${base.replace(/\/$/, '')}/messaging${separator}trainerId=${encodeURIComponent(trainerId)}&gymId=${encodeURIComponent(gymId)}`;
+  const paramName = viewerRole === 'TRAINER' ? 'trainerId' : 'memberId';
+  return `${base.replace(/\/$/, '')}/messaging${separator}${paramName}=${encodeURIComponent(viewerId)}&gymId=${encodeURIComponent(gymId)}`;
 }
 
 function isRealtimeEvent(payload: unknown): payload is RealtimeMessageEvent {
@@ -33,18 +35,19 @@ function isRealtimeEvent(payload: unknown): payload is RealtimeMessageEvent {
 }
 
 /**
- * Manages the trainer messaging real-time channel.
- * When `source === 'mock'` (no live gym_services gateway yet), stays honestly in `mock_offline`
- * instead of simulating a fake WebSocket connection.
+ * Shared real-time WebSocket hook for Trainer and Member messaging workspaces.
+ * Stays honestly in `mock_offline` when `source === 'mock'` instead of simulating a fake socket.
  */
-export function useTrainerMessagesRealtime({
+export function useRealtimeMessages({
   source,
-  trainerId,
+  viewerId,
+  viewerRole,
   gymId,
   onEvent,
 }: {
   source: 'mock' | 'api';
-  trainerId: string;
+  viewerId: string;
+  viewerRole: MessageSenderRole;
   gymId: string;
   onEvent: (event: RealtimeMessageEvent) => void;
 }): {
@@ -63,7 +66,7 @@ export function useTrainerMessagesRealtime({
     onEventRef.current = onEvent;
   }, [onEvent]);
 
-  const wsUrl = source === 'api' ? resolveWsUrl(trainerId, gymId) : null;
+  const wsUrl = source === 'api' ? resolveWsUrl(viewerId, viewerRole, gymId) : null;
 
   useEffect(() => {
     if (source !== 'api' || !wsUrl) return;

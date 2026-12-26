@@ -1,13 +1,18 @@
-// ⚠️ DEVELOPMENT SAMPLE DATA — sample trainer-member conversations stored in memory for
+// ⚠️ DEVELOPMENT SAMPLE DATA — shared trainer-member conversations stored in memory for
 // local development while gym_services messaging endpoints and WebSocket gateway are not yet
-// implemented. Out-of-scope records (`conv-901`, `conv-902`) exist on purpose so the service
-// enforces strict participant, trainer, and gym isolation (FR-MSG-05).
+// implemented. Out-of-scope records (`conv-901`, `conv-902`, `conv-mbr-other`) exist on purpose so
+// the service enforces strict participant, trainer, member, and gym isolation (FR-MSG-05).
 import type {
   AssignmentMessagingStatus,
   ChatMessage,
   ConversationMemberProfile,
   ConversationSummary,
+  ConversationTrainerProfile,
+  MemberConversationSummary,
 } from '../types/trainer-messages.types';
+
+const YONAS_AVATAR =
+  'https://tse2.mm.bing.net/th/id/OIP.taxTb77SkUdS_z5P71BaKgHaHL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3';
 
 export type StoredConversation = {
   id: string;
@@ -16,6 +21,7 @@ export type StoredConversation = {
   assignmentId: string;
   assignmentStatus: AssignmentMessagingStatus;
   member: ConversationMemberProfile;
+  trainer: ConversationTrainerProfile;
 };
 
 type MessagesStore = {
@@ -36,6 +42,44 @@ function buildSeedStore(
   gymId: string,
   referenceDate: Date
 ): MessagesStore {
+  const yonasProfile: ConversationTrainerProfile = {
+    id: trainerId,
+    fullName: 'Yonas Trainer',
+    initials: 'YT',
+    avatarUrl: YONAS_AVATAR,
+    specialty: 'Strength & Lower-Body Conditioning',
+    branchName: 'Bole Main Branch',
+  };
+
+  const hannaProfile: ConversationTrainerProfile = {
+    id: 'trainer-hanna-coach',
+    fullName: 'Hanna Coach',
+    initials: 'HC',
+    avatarUrl: null,
+    specialty: 'Mobility, Core & Recovery',
+    branchName: 'Bole Main Branch',
+  };
+
+  const samuelFormerProfile: ConversationTrainerProfile = {
+    id: 'trainer-former-1',
+    fullName: 'Samuel Coach',
+    initials: 'SC',
+    avatarUrl: null,
+    specialty: 'Cardio Foundations',
+    branchName: 'Kazanchis Branch',
+  };
+
+  const mekdesProfile: ConversationMemberProfile = {
+    id: 'demo-user-member',
+    fullName: 'Mekdes Member',
+    initials: 'MM',
+    avatarUrl: null,
+    memberCode: 'SGA-4821',
+    branchName: 'Bole Main Branch',
+    fitnessGoal: 'Lower-body strength & hip mobility',
+    activePlanTitle: 'Lower & Core Strength 4-Day',
+  };
+
   const conversations: StoredConversation[] = [
     {
       id: 'conv-101',
@@ -43,6 +87,7 @@ function buildSeedStore(
       gymId,
       assignmentId: 'asgn-101',
       assignmentStatus: 'ACTIVE',
+      trainer: yonasProfile,
       member: {
         id: 'mem-101',
         fullName: 'Selamawit Bekele',
@@ -60,6 +105,7 @@ function buildSeedStore(
       gymId,
       assignmentId: 'asgn-102',
       assignmentStatus: 'ACTIVE',
+      trainer: yonasProfile,
       member: {
         id: 'mem-102',
         fullName: 'Dawit Tesfaye',
@@ -77,6 +123,7 @@ function buildSeedStore(
       gymId,
       assignmentId: 'asgn-105',
       assignmentStatus: 'ACTIVE',
+      trainer: yonasProfile,
       member: {
         id: 'mem-105',
         fullName: 'Ruth Alemayehu',
@@ -94,6 +141,7 @@ function buildSeedStore(
       gymId,
       assignmentId: 'asgn-106',
       assignmentStatus: 'ACTIVE',
+      trainer: yonasProfile,
       member: {
         id: 'mem-106',
         fullName: 'Natnael Kebede',
@@ -111,6 +159,7 @@ function buildSeedStore(
       gymId,
       assignmentId: 'asgn-103',
       assignmentStatus: 'ACTIVE',
+      trainer: yonasProfile,
       member: {
         id: 'mem-103',
         fullName: 'Hanna Girma',
@@ -128,6 +177,7 @@ function buildSeedStore(
       gymId,
       assignmentId: 'asgn-104',
       assignmentStatus: 'ACTIVE',
+      trainer: yonasProfile,
       member: {
         id: 'mem-104',
         fullName: 'Biniyam Tadesse',
@@ -146,6 +196,7 @@ function buildSeedStore(
       gymId,
       assignmentId: 'asgn-109-ended',
       assignmentStatus: 'ENDED',
+      trainer: yonasProfile,
       member: {
         id: 'mem-109',
         fullName: 'Abebe Mekonnen',
@@ -157,13 +208,49 @@ function buildSeedStore(
         activePlanTitle: null,
       },
     },
-    // Out-of-scope isolation records (other trainer & other gym).
+    // Demo Member Portal conversations for demo-user-member (Mekdes Member)
+    {
+      id: 'conv-mbr-yonas',
+      trainerId,
+      gymId,
+      assignmentId: 'asgn-mbr-yonas',
+      assignmentStatus: 'ACTIVE',
+      trainer: yonasProfile,
+      member: mekdesProfile,
+    },
+    {
+      id: 'conv-mbr-hanna',
+      trainerId: hannaProfile.id,
+      gymId,
+      assignmentId: 'asgn-mbr-hanna',
+      assignmentStatus: 'ACTIVE',
+      trainer: hannaProfile,
+      member: mekdesProfile,
+    },
+    {
+      id: 'conv-mbr-ended',
+      trainerId: samuelFormerProfile.id,
+      gymId,
+      assignmentId: 'asgn-mbr-ended',
+      assignmentStatus: 'ENDED',
+      trainer: samuelFormerProfile,
+      member: mekdesProfile,
+    },
+    // Out-of-scope isolation records (other trainer, other gym, other member).
     {
       id: 'conv-901',
       trainerId: 'demo-user-other-trainer',
       gymId,
       assignmentId: 'asgn-901',
       assignmentStatus: 'ACTIVE',
+      trainer: {
+        id: 'demo-user-other-trainer',
+        fullName: 'Other Trainer',
+        initials: 'OT',
+        avatarUrl: null,
+        specialty: 'Strength',
+        branchName: 'Bole Main Branch',
+      },
       member: {
         id: 'mem-901',
         fullName: 'Sample Other Trainer Client',
@@ -181,6 +268,7 @@ function buildSeedStore(
       gymId: 'mock-gym-b',
       assignmentId: 'asgn-902',
       assignmentStatus: 'ACTIVE',
+      trainer: yonasProfile,
       member: {
         id: 'mem-902',
         fullName: 'Sample Other Gym Member',
@@ -188,6 +276,24 @@ function buildSeedStore(
         avatarUrl: null,
         memberCode: 'SGB-0002',
         branchName: 'Piassa Branch',
+        fitnessGoal: null,
+        activePlanTitle: null,
+      },
+    },
+    {
+      id: 'conv-mbr-other',
+      trainerId: hannaProfile.id,
+      gymId,
+      assignmentId: 'asgn-mbr-other',
+      assignmentStatus: 'ACTIVE',
+      trainer: hannaProfile,
+      member: {
+        id: 'other-member-901',
+        fullName: 'Other Member',
+        initials: 'OM',
+        avatarUrl: null,
+        memberCode: 'SGA-9001',
+        branchName: 'Bole Main Branch',
         fitnessGoal: null,
         activePlanTitle: null,
       },
@@ -272,10 +378,42 @@ function buildSeedStore(
     msg('conv-109', 'TRAINER', trainerId, 'You built a solid baseline, Abebe. Feel free to book a new coaching assignment anytime you are back.', -25, 14, 0),
   ];
 
+  // Member Portal multi-page thread between Mekdes Member & Yonas Trainer (15 messages -> Load older + 2 unread from Yonas)
+  const mekdesYonasMessages: ChatMessage[] = [
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Welcome to your Lower & Core Strength 4-Day plan, Mekdes! Let me know how Day 1 feels.', -11, 9, 0),
+    msg('conv-mbr-yonas', 'MEMBER', 'demo-user-member', 'Thanks Yonas! Goblet squats at 24 kg felt smooth and balanced.', -11, 17, 15),
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Awesome—keep a 2-second pause at the bottom before driving up.', -10, 8, 30),
+    msg('conv-mbr-yonas', 'MEMBER', 'demo-user-member', 'Should I keep the same weight for hip thrusts on Friday?', -8, 12, 5),
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Yes, aim for crisp lockout at 50 kg before bumping to 52.5 kg next week.', -8, 12, 22),
+    msg('conv-mbr-yonas', 'MEMBER', 'demo-user-member', 'Completed Friday session! Hip thrust 4x10 at 52.5 kg felt controlled.', -6, 18, 10),
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Great jump. Remember to log your sets on My Training right after.', -6, 18, 40),
+    msg('conv-mbr-yonas', 'MEMBER', 'demo-user-member', 'Logged! Also felt a slight tightness in my left hip flexor after sled work.', -4, 15, 20),
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Good catch—add two slow sets of 90/90 hip switches before your next warm-up.', -4, 15, 45),
+    msg('conv-mbr-yonas', 'MEMBER', 'demo-user-member', 'Did the warm-up drills today and my hips felt much looser.', -2, 16, 10),
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Perfect. Your waist dropped another 0.8 cm on this week’s check-in too.', -2, 16, 35),
+    msg('conv-mbr-yonas', 'MEMBER', 'demo-user-member', 'See you at our Lower-Body Progression Check tomorrow morning!', -1, 19, 0),
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Confirmed! Wear flat lifting shoes so we can check squat depth.', -1, 19, 15),
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Also we can move goblet squats to 28 kg if your warm-up reps feel fast.', 0, 8, 25, false),
+    msg('conv-mbr-yonas', 'TRAINER', trainerId, 'Drop a message here if you want to adjust tomorrow’s start time.', 0, 8, 28, false),
+  ];
+
+  // Member Portal second active trainer thread with Hanna Coach (1 unread)
+  const mekdesHannaMessages: ChatMessage[] = [
+    msg('conv-mbr-hanna', 'MEMBER', 'demo-user-member', 'Hi Hanna, can we focus on hip flexor mobility during our consultation?', -2, 10, 30),
+    msg('conv-mbr-hanna', 'TRAINER', hannaProfile.id, 'Definitely! Bring a light resistance band if you have one, otherwise Studio 2 has spares.', 0, 9, 10, false),
+  ];
+
+  // Member Portal ended assignment thread (FR-MSG-04)
+  const mekdesEndedMessages: ChatMessage[] = [
+    msg('conv-mbr-ended', 'TRAINER', samuelFormerProfile.id, 'Great finishing your 6-week Cardio Foundations block, Mekdes!', -30, 14, 0),
+    msg('conv-mbr-ended', 'MEMBER', 'demo-user-member', 'Thank you Samuel! Looking forward to moving into strength work next month.', -30, 15, 10),
+  ];
+
   // Out-of-scope hidden messages.
   const hiddenMessages: ChatMessage[] = [
     msg('conv-901', 'MEMBER', 'mem-901', 'Private message to another trainer.', 0, 8, 0, false),
     msg('conv-902', 'MEMBER', 'mem-902', 'Private message from another gym.', 0, 8, 0, false),
+    msg('conv-mbr-other', 'TRAINER', hannaProfile.id, 'Private message to another member.', 0, 8, 30, false),
   ];
 
   return {
@@ -287,6 +425,9 @@ function buildSeedStore(
       ...natnaelMessages,
       ...hannaMessages,
       ...endedMessages,
+      ...mekdesYonasMessages,
+      ...mekdesHannaMessages,
+      ...mekdesEndedMessages,
       ...hiddenMessages,
     ],
     seq: msgIdx,
@@ -342,6 +483,31 @@ export function buildConversationSummary(
     assignmentId: conv.assignmentId,
     assignmentStatus: conv.assignmentStatus,
     member: conv.member,
+    lastMessagePreview: latest ? latest.body : null,
+    lastMessageAt: latest ? latest.sentAt : null,
+    lastMessageSenderRole: latest ? latest.senderRole : null,
+    unreadCount,
+  };
+}
+
+export function buildMemberConversationSummary(
+  conv: StoredConversation,
+  allMessages: ChatMessage[]
+): MemberConversationSummary {
+  const thread = allMessages
+    .filter((m) => m.conversationId === conv.id)
+    .sort((a, b) => a.sentAt.localeCompare(b.sentAt) || a.id.localeCompare(b.id));
+  const latest = thread[thread.length - 1] ?? null;
+  const unreadCount = thread.filter((m) => m.senderRole === 'TRAINER' && !m.readAt).length;
+
+  return {
+    id: conv.id,
+    trainerId: conv.trainerId,
+    memberId: conv.member.id,
+    gymId: conv.gymId,
+    assignmentId: conv.assignmentId,
+    assignmentStatus: conv.assignmentStatus,
+    trainer: conv.trainer,
     lastMessagePreview: latest ? latest.body : null,
     lastMessageAt: latest ? latest.sentAt : null,
     lastMessageSenderRole: latest ? latest.senderRole : null,

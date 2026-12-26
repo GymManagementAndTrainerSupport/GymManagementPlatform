@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import type { Locale } from '@/shared/i18n/config';
 import { PortalAvatar } from '@/shared/layout/portal/portal-avatar';
 import {
   AlertCircleIcon,
@@ -21,8 +20,13 @@ import {
   formatDayLabel,
   formatMessageTime,
   MESSAGE_LIMITS,
-} from '../lib/messages-rules';
-import type { ChatMessage, ConversationSummary } from '../types/trainer-messages.types';
+} from '@/shared/utils/messages-rules';
+import type {
+  ChatMessage,
+  MessageSenderRole,
+  SharedConversationPeer,
+  SharedConversationSummary,
+} from '@/shared/utils/messaging.types';
 
 function DeliveryIndicator({ status }: { status: ChatMessage['deliveryStatus'] }) {
   if (status === 'SENDING') {
@@ -65,8 +69,8 @@ function DeliveryIndicator({ status }: { status: ChatMessage['deliveryStatus'] }
   );
 }
 
-export function ChatThread({
-  locale,
+export function SharedChatThread({
+  viewerRole,
   conversation,
   messages,
   draft,
@@ -75,6 +79,9 @@ export function ChatThread({
   hasMoreOlder,
   loadError,
   sendError,
+  emptySelectionDescription = 'Choose a conversation from the list to view message history and send messages.',
+  emptyThreadDescription,
+  headerLinkResolver,
   onBackToList,
   onLoadOlder,
   onRetryLoad,
@@ -83,8 +90,8 @@ export function ChatThread({
   onRetryFailed,
   onDismissFailed,
 }: {
-  locale: Locale;
-  conversation: ConversationSummary | null;
+  viewerRole: MessageSenderRole;
+  conversation: SharedConversationSummary | null;
   messages: ChatMessage[];
   draft: string;
   loadingInitial: boolean;
@@ -92,6 +99,9 @@ export function ChatThread({
   hasMoreOlder: boolean;
   loadError: string | null;
   sendError: string | null;
+  emptySelectionDescription?: string;
+  emptyThreadDescription?: string;
+  headerLinkResolver?: (peer: SharedConversationPeer) => { href: string; label: string } | null;
   onBackToList: () => void;
   onLoadOlder: () => Promise<void>;
   onRetryLoad: () => void;
@@ -106,8 +116,8 @@ export function ChatThread({
   const lastConversationIdRef = useRef<string | null>(null);
   const lastTailMessageIdRef = useRef<string | null>(null);
 
-  // Maintain bottom scroll on conversation change or newly arrived/sent latest messages,
-  // while preserving visual position when prepending older messages.
+  // Maintain bottom scroll on conversation switch or newly arrived/sent latest messages,
+  // while preserving visual scroll position when prepending older messages.
   useLayoutEffect(() => {
     const container = scrollRef.current;
     if (!container || !conversation) return;
@@ -133,15 +143,14 @@ export function ChatThread({
     if (tailChanged) {
       const distanceFromBottom =
         container.scrollHeight - container.scrollTop - container.clientHeight;
-      const latestIsTrainer = messages[messages.length - 1]?.senderRole === 'TRAINER';
+      const latestIsOwn = messages[messages.length - 1]?.senderRole === viewerRole;
       lastTailMessageIdRef.current = tailId;
-      if (latestIsTrainer || distanceFromBottom < 140) {
+      if (latestIsOwn || distanceFromBottom < 140) {
         container.scrollTop = container.scrollHeight;
       }
     }
-  }, [conversation, messages, loadingInitial]);
+  }, [conversation, messages, loadingInitial, viewerRole]);
 
-  // Reset tracked scroll refs when switching back to empty desktop state.
   useEffect(() => {
     if (!conversation) {
       lastConversationIdRef.current = null;
@@ -149,7 +158,6 @@ export function ChatThread({
     }
   }, [conversation]);
 
-  // Auto-size the single-line composer textarea as multiline text grows.
   useEffect(() => {
     const el = inputRef.current;
     if (!el) return;
@@ -178,22 +186,21 @@ export function ChatThread({
           <MessageIcon className="size-5" />
         </span>
         <h3 className="mt-4 text-base font-semibold text-white">Select a conversation</h3>
-        <p className="mt-1.5 max-w-sm text-sm text-white/65">
-          Choose an assigned member from the list to view message history and send messages.
-        </p>
+        <p className="mt-1.5 max-w-sm text-sm text-white/65">{emptySelectionDescription}</p>
       </section>
     );
   }
 
   const writable = canSendInConversation(conversation);
   const canSubmit = writable && draft.trim().length > 0 && draft.trim().length <= MESSAGE_LIMITS.bodyMax;
+  const headerLink = headerLinkResolver ? headerLinkResolver(conversation.peer) : null;
 
   return (
     <section
-      aria-label={`Conversation with ${conversation.member.fullName}`}
+      aria-label={`Conversation with ${conversation.peer.fullName}`}
       className="flex h-full min-h-0 flex-col"
     >
-      {/* Selected Member Header */}
+      {/* Selected Participant Header */}
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-black/35 px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <button
@@ -206,8 +213,8 @@ export function ChatThread({
           </button>
 
           <PortalAvatar
-            name={conversation.member.fullName}
-            avatarUrl={conversation.member.avatarUrl}
+            name={conversation.peer.fullName}
+            avatarUrl={conversation.peer.avatarUrl}
             sizeClass="size-10"
             className="border-white/20 bg-white/10 text-white"
           />
@@ -215,11 +222,13 @@ export function ChatThread({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="truncate text-base font-semibold text-white">
-                {conversation.member.fullName}
+                {conversation.peer.fullName}
               </h3>
-              <span className="text-brand-400 font-mono text-xs font-semibold">
-                {conversation.member.memberCode}
-              </span>
+              {conversation.peer.badgeLabel && (
+                <span className="text-brand-400 font-mono text-xs font-semibold">
+                  {conversation.peer.badgeLabel}
+                </span>
+              )}
               {!writable && (
                 <span className="border border-white/20 bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white/75">
                   Assignment Ended
@@ -227,22 +236,21 @@ export function ChatThread({
               )}
             </div>
             <p className="mt-0.5 truncate text-xs text-white/65">
-              {conversation.member.branchName}
-              {conversation.member.fitnessGoal ? ` · Goal: ${conversation.member.fitnessGoal}` : ''}
-              {conversation.member.activePlanTitle
-                ? ` · ${conversation.member.activePlanTitle}`
-                : ''}
+              {conversation.peer.branchName}
+              {conversation.peer.detailLine ? ` · ${conversation.peer.detailLine}` : ''}
             </p>
           </div>
         </div>
 
-        <Link
-          href={`/${locale}/trainer/progress?memberId=${encodeURIComponent(conversation.member.id)}`}
-          className="text-brand-400 hover:text-brand-300 focus-visible:outline-brand-400 inline-flex shrink-0 items-center gap-1 text-xs font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <span>View Progress</span>
-          <ChevronRightIcon className="size-3.5" />
-        </Link>
+        {headerLink && (
+          <Link
+            href={headerLink.href}
+            className="text-brand-400 hover:text-brand-300 focus-visible:outline-brand-400 inline-flex shrink-0 items-center gap-1 text-xs font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <span>{headerLink.label}</span>
+            <ChevronRightIcon className="size-3.5" />
+          </Link>
+        )}
       </header>
 
       {/* Scrollable Chronological History */}
@@ -292,15 +300,15 @@ export function ChatThread({
               <div className="py-12 text-center">
                 <p className="text-sm font-semibold text-white">No messages yet</p>
                 <p className="mt-1 text-xs text-white/65">
-                  Send a message to start your private coaching conversation with{' '}
-                  {conversation.member.fullName}.
+                  {emptyThreadDescription ??
+                    `Send a message to start your private conversation with ${conversation.peer.fullName}.`}
                 </p>
               </div>
             ) : (
               messages.map((msg, index) => {
                 const prev = index > 0 ? messages[index - 1] : null;
                 const showDayHeader = !prev || prev.sentAt.slice(0, 10) !== msg.sentAt.slice(0, 10);
-                const isTrainer = msg.senderRole === 'TRAINER';
+                const isOwn = msg.senderRole === viewerRole;
                 const isFailed = msg.deliveryStatus === 'FAILED';
 
                 return (
@@ -315,14 +323,14 @@ export function ChatThread({
                       </div>
                     )}
 
-                    <div className={`flex flex-col ${isTrainer ? 'items-end' : 'items-start'}`}>
+                    <div className={`flex flex-col ${isOwn ? 'items-end' : 'items-start'}`}>
                       <div
                         className={`max-w-[85%] rounded-2xl border px-3.5 py-2.5 text-sm leading-relaxed sm:max-w-[75%] ${
-                          isTrainer ? 'rounded-br-[3px]' : 'rounded-bl-[3px]'
+                          isOwn ? 'rounded-br-[3px]' : 'rounded-bl-[3px]'
                         } ${
                           isFailed
                             ? 'border-rose-400/50 bg-rose-500/15 text-white'
-                            : isTrainer
+                            : isOwn
                               ? 'border-brand-400/35 bg-brand-400/15 text-white'
                               : 'border-white/15 bg-black/55 text-white/95'
                         }`}
@@ -330,11 +338,11 @@ export function ChatThread({
                         <p className="break-words whitespace-pre-wrap">{msg.body}</p>
                         <div
                           className={`mt-1.5 flex items-center gap-2 text-[11px] ${
-                            isTrainer ? 'justify-end' : 'justify-start'
+                            isOwn ? 'justify-end' : 'justify-start'
                           }`}
                         >
                           <span className="text-white/50">{formatMessageTime(msg.sentAt)}</span>
-                          {isTrainer && <DeliveryIndicator status={msg.deliveryStatus} />}
+                          {isOwn && <DeliveryIndicator status={msg.deliveryStatus} />}
                         </div>
                       </div>
 
@@ -394,7 +402,7 @@ export function ChatThread({
             <div className="flex items-center gap-2 rounded-[22px] border border-white/15 bg-black/55 py-1 pr-1.5 pl-4 backdrop-blur-md sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
               <div className="min-w-0 flex-1">
                 <label htmlFor={`chat-input-${conversation.id}`} className="sr-only">
-                  Message {conversation.member.fullName}
+                  Message {conversation.peer.fullName}
                 </label>
                 <textarea
                   ref={inputRef}

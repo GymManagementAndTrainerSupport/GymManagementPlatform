@@ -1,17 +1,30 @@
-export type MessageSenderRole = 'TRAINER' | 'MEMBER';
+import type {
+  AssignmentMessagingStatus,
+  ChatMessage,
+  ConversationFilter,
+  MessageDeliveryStatus,
+  MessageSenderRole,
+  MessagesPageResult,
+  RealtimeConnectionStatus,
+  RealtimeMessageEvent,
+  SendMessageInput,
+  SharedConversationPeer,
+  SharedConversationSummary,
+} from '@/shared/utils/messaging.types';
 
-export type MessageDeliveryStatus = 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED';
-
-export type AssignmentMessagingStatus = 'ACTIVE' | 'ENDED';
-
-export type RealtimeConnectionStatus =
-  | 'mock_offline'
-  | 'connecting'
-  | 'connected'
-  | 'reconnecting'
-  | 'disconnected';
-
-export type ConversationFilter = 'ALL' | 'UNREAD';
+export type {
+  AssignmentMessagingStatus,
+  ChatMessage,
+  ConversationFilter,
+  MessageDeliveryStatus,
+  MessageSenderRole,
+  MessagesPageResult,
+  RealtimeConnectionStatus,
+  RealtimeMessageEvent,
+  SendMessageInput,
+  SharedConversationPeer,
+  SharedConversationSummary,
+};
 
 export interface ConversationMemberProfile {
   id: string;
@@ -24,17 +37,13 @@ export interface ConversationMemberProfile {
   activePlanTitle: string | null;
 }
 
-export interface ChatMessage {
+export interface ConversationTrainerProfile {
   id: string;
-  clientTempId?: string;
-  conversationId: string;
-  senderId: string;
-  senderRole: MessageSenderRole;
-  body: string;
-  sentAt: string;
-  readAt: string | null;
-  deliveryStatus: MessageDeliveryStatus;
-  failureReason?: string | null;
+  fullName: string;
+  initials: string;
+  avatarUrl: string | null;
+  specialty: string;
+  branchName: string;
 }
 
 export interface ConversationSummary {
@@ -50,12 +59,18 @@ export interface ConversationSummary {
   unreadCount: number;
 }
 
-export interface MessagesPageResult {
-  conversationId: string;
-  messages: ChatMessage[];
-  hasMoreOlder: boolean;
-  nextBeforeId: string | null;
-  totalCount: number;
+export interface MemberConversationSummary {
+  id: string;
+  trainerId: string;
+  memberId: string;
+  gymId: string;
+  assignmentId: string;
+  assignmentStatus: AssignmentMessagingStatus;
+  trainer: ConversationTrainerProfile;
+  lastMessagePreview: string | null;
+  lastMessageAt: string | null;
+  lastMessageSenderRole: MessageSenderRole | null;
+  unreadCount: number;
 }
 
 export interface MessagesInboxData {
@@ -66,26 +81,20 @@ export interface MessagesInboxData {
   source: 'mock' | 'api';
 }
 
-export interface SendMessageInput {
-  conversationId: string;
-  body: string;
-  clientTempId?: string;
+export interface MemberMessagesInboxData {
+  memberId: string;
+  gymId: string;
+  conversations: MemberConversationSummary[];
+  initialThread: MessagesPageResult | null;
+  source: 'mock' | 'api';
 }
-
-export type RealtimeMessageEvent =
-  | {
-      type: 'message.created';
-      conversationId: string;
-      message: ChatMessage;
-    }
-  | {
-      type: 'message.read';
-      conversationId: string;
-      readerRole: MessageSenderRole;
-      readAt: string;
-    };
 
 export type MessagesTrainerContext = {
   trainerId: string;
+  gymId?: string;
+};
+
+export type MessagesMemberContext = {
+  memberId: string;
   gymId?: string;
 };

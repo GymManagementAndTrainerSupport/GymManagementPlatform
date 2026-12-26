@@ -129,15 +129,15 @@
   }
 }
 
-/* Lock outer document scrollbars on full-bleed portal pages (e.g. Messages). */
-html:has([data-portal-full-bleed]),
-body:has([data-portal-full-bleed]) {
+/* Lock outer document scrollbars only while an active full-bleed portal view is visible. */
+html[data-portal-full-bleed-lock='true'],
+html[data-portal-full-bleed-lock='true'] > body {
   height: 100dvh;
   overflow: hidden;
   scrollbar-width: none;
 }
-html:has([data-portal-full-bleed])::-webkit-scrollbar,
-body:has([data-portal-full-bleed])::-webkit-scrollbar {
+html[data-portal-full-bleed-lock='true']::-webkit-scrollbar,
+html[data-portal-full-bleed-lock='true'] > body::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
@@ -152,8 +152,8 @@ body:has([data-portal-area]) {
 
 /* Slim, trackless dark scrollbars across authenticated portals and modal dialogs (no white bar or arrows). */
 @layer base {
-  html:has([data-portal-area]):not(:has([data-portal-full-bleed])),
-  body:has([data-portal-area]):not(:has([data-portal-full-bleed])),
+  html:has([data-portal-area]):not([data-portal-full-bleed-lock='true']),
+  html:has([data-portal-area]):not([data-portal-full-bleed-lock='true']) > body,
   [data-portal-area] *:not(.no-scrollbar),
   dialog:not(.no-scrollbar),
   dialog *:not(.no-scrollbar) {
@@ -205,8 +205,8 @@ body:has([data-portal-area]) {
   }
 
   @supports not selector(::-webkit-scrollbar) {
-    html:has([data-portal-area]):not(:has([data-portal-full-bleed])),
-    body:has([data-portal-area]):not(:has([data-portal-full-bleed])),
+    html:has([data-portal-area]):not([data-portal-full-bleed-lock='true']),
+    html:has([data-portal-area]):not([data-portal-full-bleed-lock='true']) > body,
     [data-portal-area] *:not(.no-scrollbar),
     dialog:not(.no-scrollbar),
     dialog *:not(.no-scrollbar) {
