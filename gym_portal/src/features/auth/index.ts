@@ -7,3 +7,4 @@ export { ResetPasswordPage } from './pages/reset-password-page';
 export { ChangePasswordPage } from './pages/change-password-page';
 export { SignOutButton } from './components/sign-out-button';
 export { endSession } from './lib/end-session';
+export { requirePortalSession, type PortalSession } from './lib/portal-session';

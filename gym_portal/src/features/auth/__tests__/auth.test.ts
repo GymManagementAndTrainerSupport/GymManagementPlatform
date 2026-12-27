@@ -57,20 +57,23 @@ describe('sign-in form', () => {
 });
 
 describe('navigation after sign-in', () => {
-  it('sends each role to its portal, and roles without one nowhere', () => {
+  it('sends each role to its dedicated portal', () => {
     expect(portalHome('en', 'OWNER')).toBe('/en/owner/dashboard');
-    expect(portalHome('en', 'MANAGER')).toBe('/en/owner/dashboard');
+    expect(portalHome('en', 'MANAGER')).toBe('/en/manager/dashboard');
     expect(portalHome('am', 'TRAINER')).toBe('/am/trainer/dashboard');
     expect(portalHome('en', 'MEMBER')).toBe('/en/member/dashboard');
-    expect(portalHome('en', 'RECEPTIONIST')).toBeNull();
-    expect(portalHome('en', 'PLATFORM_ADMIN')).toBeNull();
+    expect(portalHome('en', 'RECEPTIONIST')).toBe('/en/desk/dashboard');
+    expect(portalHome('en', 'PLATFORM_ADMIN')).toBe('/en/admin/dashboard');
   });
 
   it('returns only to same-site portal paths the role may open (no open redirect)', () => {
     expect(safeNext('/en/owner/payments', 'OWNER')).toBe('/en/owner/payments');
-    expect(safeNext('/en/owner/members/abc?tab=plans', 'MANAGER')).toBe(
-      '/en/owner/members/abc?tab=plans'
+    expect(safeNext('/en/manager/memberships?tab=plans', 'MANAGER')).toBe(
+      '/en/manager/memberships?tab=plans'
     );
+    expect(safeNext('/en/owner/payments', 'MANAGER')).toBeNull();
+    expect(safeNext('/en/desk/check-in', 'RECEPTIONIST')).toBe('/en/desk/check-in');
+    expect(safeNext('/en/admin/gym-approvals', 'PLATFORM_ADMIN')).toBe('/en/admin/gym-approvals');
     for (const next of [
       '//evil.example/x',
       'https://evil.example',
@@ -85,8 +88,12 @@ describe('navigation after sign-in', () => {
       expect(safeNext(next, 'OWNER'), next).toBeNull();
     expect(safeNext('/en/owner/payments', 'MEMBER')).toBeNull();
     expect(isPortalPath('/en/member/progress')).toBe(true);
+    expect(isPortalPath('/en/desk/check-in')).toBe(true);
+    expect(isPortalPath('/en/manager/branches')).toBe(true);
+    expect(isPortalPath('/en/admin/gyms')).toBe(true);
     expect(isPortalPath('/en/login')).toBe(false);
     expect(areaOfPath('/am/trainer/clients/1')).toEqual({ locale: 'am', area: 'trainer' });
+    expect(areaOfPath('/en/desk')).toEqual({ locale: 'en', area: 'desk' });
   });
 
   it('keeps only real gym subdomains as the gym someone came from', () => {
@@ -163,4 +170,25 @@ describe('sample backend (development data)', () => {
     await expect(mockCheckReset('sample-reset-used')).rejects.toMatchObject({ status: 409 });
     await expect(mockReset('sample-reset-valid', 'weak')).rejects.toMatchObject({ status: 400 });
   });
+
+  it('authenticates all six development demo accounts with their expected roles', async () => {
+    const cases = [
+      ['admin@gmail.com', 'PLATFORM_ADMIN'],
+      ['owner@gmail.com', 'OWNER'],
+      ['manager@gmail.com', 'MANAGER'],
+      ['receptionist@gmail.com', 'RECEPTIONIST'],
+      ['trainer@gmail.com', 'TRAINER'],
+      ['member@gmail.com', 'MEMBER'],
+    ] as const;
+
+    for (const [email, expectedRole] of cases) {
+      const res = await mockLogin(email, '12345678');
+      expect(res.activeRelationshipId).toBeTruthy();
+      expect(res.relationships[0]?.role).toBe(expectedRole);
+    }
+
+    const wrong = await mockLogin('member@gmail.com', 'wrongpass').catch((e) => e);
+    expect(wrong).toBeInstanceOf(ApiError);
+    expect((wrong as ApiError).body).toEqual({ code: 'INVALID_CREDENTIALS' });
+  }, 15_000);
 });

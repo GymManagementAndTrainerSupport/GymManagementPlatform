@@ -1,19 +1,42 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Suspense } from 'react';
+import { siteConfig } from '@/shared/config/site';
 import { isLocale, locales } from '@/shared/i18n/config';
 import { platformFontVariables } from '@/shared/ui/platform-fonts';
+import { PwaInstallPrompt } from '@/shared/ui/pwa/pwa-install-prompt';
 import '../globals.css';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
+export const viewport: Viewport = {
+  themeColor: '#09090b',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export const metadata: Metadata = {
   // Absolute base for canonical and Open Graph URLs. Set NEXT_PUBLIC_SITE_URL in each environment.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  applicationName: siteConfig.name,
   title: 'Gym Management & Trainer Support Platform',
   description: 'Manage gyms, trainers and members in one place.',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: siteConfig.name,
+  },
+  icons: {
+    icon: [
+      { url: '/pwa/icon.svg', type: 'image/svg+xml' },
+      { url: '/pwa/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/pwa/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/pwa/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 };
 
 export function generateStaticParams() {
@@ -47,6 +70,7 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <div className={`${platformFontVariables} contents`}>{modal}</div>
         </Suspense>
+        <PwaInstallPrompt />
       </body>
     </html>
   );

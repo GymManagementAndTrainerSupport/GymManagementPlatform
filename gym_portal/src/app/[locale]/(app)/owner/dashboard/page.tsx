@@ -1,5 +1,8 @@
-import { PagePlaceholder } from '@/shared/ui/page-placeholder';
+import { defaultLocale, isLocale } from '@/shared/i18n/config';
+import { PortalFeaturePlaceholder } from '@/shared/layout/portal';
 
-export default function Page() {
-  return <PagePlaceholder title="Dashboard" />;
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : defaultLocale;
+  return <PortalFeaturePlaceholder area="owner" locale={locale} slug="dashboard" />;
 }

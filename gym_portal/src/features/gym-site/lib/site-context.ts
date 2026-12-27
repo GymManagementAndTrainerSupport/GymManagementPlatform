@@ -1,8 +1,15 @@
+import { headers } from 'next/headers';
 import { cache } from 'react';
 import { getDictionary, type Dictionary } from '@/shared/i18n/get-dictionary';
 import { getGymSite } from '../api/gym-site-api';
 import { isSiteTemplateId, type GymSite, type SitePageKey, type SiteTemplateId } from '../types';
-import { platformOrigin, siteOrigin } from './host';
+import {
+  buildGymSiteHref,
+  platformOrigin,
+  siteBasePath,
+  siteOrigin,
+  usesPathFallback,
+} from './host';
 
 export type GymSiteDictionary = Dictionary['gymSite'];
 export type NavItem = { key: SitePageKey; label: string; href: string };
@@ -48,7 +55,14 @@ export const getSiteContext = cache(
     const preview = view !== 'live' && isSiteTemplateId(view) && view !== site.website.template;
     const template: SiteTemplateId = isSiteTemplateId(view) ? view : site.website.template;
     const t = (await getDictionary(site.website.locale)).gymSite;
-    const href = (path: string) => (preview ? `${path}?template=${template}` : path);
+    const requestHost = (await headers()).get('host');
+    const pathMode = usesPathFallback(requestHost);
+    const basePath = pathMode ? siteBasePath(site.gym.subdomain, preview ? template : 'live') : '';
+    const href = (path: string) => buildGymSiteHref({ path, basePath, preview, template });
+    const origin = pathMode
+      ? `https://${requestHost ?? platformOrigin.replace(/^https?:\/\//, '')}`
+      : siteOrigin(site.gym.subdomain);
+    const signInBase = pathMode ? '' : platformOrigin;
     const pages = availablePages(site);
     const order: [SitePageKey, string, string][] = [
       ['home', t.nav.home, '/'],
@@ -64,13 +78,13 @@ export const getSiteContext = cache(
       site,
       template,
       preview,
-      origin: siteOrigin(site.gym.subdomain),
+      origin,
       t,
       href,
       nav: order
         .filter(([key]) => pages[key])
         .map(([key, label, path]) => ({ key, label, href: href(path) })),
-      signInHref: `${platformOrigin}/${site.website.locale}/login?gym=${encodeURIComponent(site.gym.subdomain)}`,
+      signInHref: `${signInBase}/${site.website.locale}/login?gym=${encodeURIComponent(site.gym.subdomain)}`,
     };
   }
 );

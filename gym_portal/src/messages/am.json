@@ -1270,6 +1270,12 @@
       "error": "Your password wasn't changed. Please try again."
     },
     "backToLogin": "Back to sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "demo": {
+      "badge": "Dev only",
+      "title": "Demo portal accounts",
+      "description": "Development-only quick fill for testing each portal role. Click a role to populate the form.",
+      "passwordLabel": "Password"
+    }
   }
 }

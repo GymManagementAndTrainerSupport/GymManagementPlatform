@@ -7,10 +7,12 @@ import type { Role } from '../types';
 
 // Where a signed-in person goes. A navigation aid only: the backend authorizes every request.
 
-/** The portal for a role. Null when that role has no portal yet (Admin and Desk portals). */
-const PORTAL: Partial<Record<Role, Area>> = {
+/** The portal for a role. Every role maps to its own portal area. */
+const PORTAL: Record<Role, Area> = {
+  PLATFORM_ADMIN: 'admin',
   OWNER: 'owner',
-  MANAGER: 'owner',
+  MANAGER: 'manager',
+  RECEPTIONIST: 'desk',
   TRAINER: 'trainer',
   MEMBER: 'member',
 };

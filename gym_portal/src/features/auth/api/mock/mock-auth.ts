@@ -20,6 +20,7 @@ import { randomBytes } from 'node:crypto';
 import { ApiError } from '@/shared/lib/api-client';
 import { normalizePhone, passwordOk } from '@/shared/utils/field-rules';
 import type { Account, ContextResponse, LoginResponse, Relationship, TokenPair } from '../../types';
+import { DEMO_ACCOUNTS } from './demo-accounts';
 
 const ACCESS_SECONDS = 15 * 60;
 const REFRESH_SECONDS = 7 * 24 * 60 * 60;
@@ -29,6 +30,7 @@ const LOCK_SECONDS = 60;
 type SampleUser = {
   id: string;
   fullName: string;
+  avatarUrl?: string | null;
   email: string | null;
   phone: string;
   password: string;
@@ -60,6 +62,17 @@ function sampleUsers(): SampleUser[] {
     ...extra,
   });
   return [
+    ...DEMO_ACCOUNTS.map((demo) => ({
+      id: demo.id,
+      fullName: demo.fullName,
+      avatarUrl: demo.avatarUrl ?? null,
+      email: demo.email,
+      phone: demo.phone,
+      password: demo.password,
+      mustChangePassword: false,
+      active: true,
+      relationships: demo.relationships,
+    })),
     user(1, 'Sample Owner', 'owner@sample.example', [
       { id: 'rel-1-owner-a', role: 'OWNER', gym: gymA },
     ]),
@@ -99,7 +112,7 @@ type Store = {
 };
 
 // On globalThis so server actions, the proxy and hot reloads share one store.
-const store: Store = ((globalThis as { __mockAuthStoreV2?: Store }).__mockAuthStoreV2 ??= {
+const store: Store = ((globalThis as { __mockAuthStoreV4?: Store }).__mockAuthStoreV4 ??= {
   users: sampleUsers(),
   access: new Map(),
   refresh: new Map(),
@@ -148,7 +161,11 @@ function issue(user: SampleUser, relationshipId: string | null): TokenPair {
 }
 
 const account = (user: SampleUser, relationshipId: string | null): Account => ({
-  user: { id: user.id, fullName: user.fullName },
+  user: {
+    id: user.id,
+    fullName: user.fullName,
+    ...(user.avatarUrl ? { avatarUrl: user.avatarUrl } : {}),
+  },
   mustChangePassword: user.mustChangePassword,
   relationships: user.relationships,
   activeRelationshipId: relationshipId,

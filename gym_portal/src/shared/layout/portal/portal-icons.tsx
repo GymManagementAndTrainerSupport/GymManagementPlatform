@@ -1,0 +1,85 @@
+import {
+  ActivityIcon,
+  BanIcon,
+  BarChartIcon,
+  BellIcon,
+  BuildingIcon,
+  CalendarIcon,
+  CheckSquareIcon,
+  ClipboardListIcon,
+  ClockIcon,
+  CompassIcon,
+  CreditCardIcon,
+  DumbbellIcon,
+  FileTextIcon,
+  GlobeIcon,
+  HeartPulseIcon,
+  HelpCircleIcon,
+  LayoutDashboardIcon,
+  MapPinIcon,
+  MessageIcon,
+  PackageIcon,
+  PaletteIcon,
+  QrCodeIcon,
+  ReceiptIcon,
+  SettingsIcon,
+  ShieldCheckIcon,
+  SlidersIcon,
+  SparklesIcon,
+  TrendingUpIcon,
+  UserCheckIcon,
+  UserIcon,
+  UserPlusIcon,
+  UsersIcon,
+  UtensilsIcon,
+  type IconComponent,
+} from '@/shared/ui/icons';
+
+export const PORTAL_ICONS = {
+  dashboard: LayoutDashboardIcon,
+  memberships: CreditCardIcon,
+  card: QrCodeIcon,
+  attendance: CheckSquareIcon,
+  payments: ReceiptIcon,
+  workout: DumbbellIcon,
+  diet: UtensilsIcon,
+  log: ClipboardListIcon,
+  progress: TrendingUpIcon,
+  fitness: HeartPulseIcon,
+  appointments: CalendarIcon,
+  chat: MessageIcon,
+  assistant: SparklesIcon,
+  recommendations: CompassIcon,
+  notifications: BellIcon,
+  settings: SettingsIcon,
+  profile: UserIcon,
+  reports: BarChartIcon,
+  subscription: PackageIcon,
+  managers: UsersIcon,
+  audit: ShieldCheckIcon,
+  branding: PaletteIcon,
+  policies: HelpCircleIcon,
+  branches: MapPinIcon,
+  staff: UserCheckIcon,
+  registration: UserPlusIcon,
+  equipment: ActivityIcon,
+  cancellations: BanIcon,
+  voids: FileTextIcon,
+  schedule: ClockIcon,
+  publicProfile: GlobeIcon,
+  gym: BuildingIcon,
+  limits: SlidersIcon,
+} satisfies Record<string, IconComponent>;
+
+export type PortalIconName = keyof typeof PORTAL_ICONS;
+
+export function PortalIcon({
+  name,
+  className = 'size-4',
+}: {
+  name: PortalIconName;
+  className?: string;
+}) {
+  const Icon = PORTAL_ICONS[name];
+  return <Icon className={className} />;
+}

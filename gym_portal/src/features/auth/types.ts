@@ -35,7 +35,7 @@ export type TokenPair = {
 
 /** Who is signed in and what they may continue as. */
 export type Account = {
-  user: { id: string; fullName: string };
+  user: { id: string; fullName: string; avatarUrl?: string | null };
   /** A temporary password must be replaced before anything else (FR-ACC-06). */
   mustChangePassword: boolean;
   /** Only active relationships with active gyms. */
