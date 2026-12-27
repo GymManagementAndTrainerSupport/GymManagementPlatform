@@ -24,7 +24,6 @@ describe('consolidated portal navigation config and RBAC', () => {
         'Appointments',
         'Messages',
         'AI Assistant',
-        'My Profile',
       ],
       owner: [
         'Dashboard',
@@ -86,9 +85,13 @@ describe('consolidated portal navigation config and RBAC', () => {
 
       const slugs = config.nav.map((item) => item.slug);
       expect(new Set(slugs).size).toBe(slugs.length);
-      expect(resolvePortalRoute(area, 'profile')).toMatchObject({
-        label: 'My Profile',
-      });
+      if (area === 'member') {
+        expect(resolvePortalRoute(area, 'profile')).toBeNull();
+      } else {
+        expect(resolvePortalRoute(area, 'profile')).toMatchObject({
+          label: 'My Profile',
+        });
+      }
     }
   });
 

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import type { PortalConfig } from './portal-config-shared';
 import { PortalHeader } from './portal-header';
+import { PortalProfileModalProvider } from './portal-profile-modal-context';
 import { PortalSidebar } from './portal-sidebar';
 
 type PortalShellClientProps = {
@@ -14,6 +15,7 @@ type PortalShellClientProps = {
   collapsedUserSlot: React.ReactNode;
   notificationsSlot?: React.ReactNode;
   headerUserSlot: React.ReactNode;
+  profileModalSlot?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -66,44 +68,49 @@ export function PortalShellClient({
   collapsedUserSlot,
   notificationsSlot,
   headerUserSlot,
+  profileModalSlot,
   children,
 }: PortalShellClientProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex min-h-dvh flex-1 bg-zinc-950 text-white has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden">
-      <PortalSidebar
-        locale={locale}
-        config={config}
-        collapsed={collapsed}
-        onToggleCollapse={() => setCollapsed((value) => !value)}
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
-        userSlot={userSlot}
-        collapsedUserSlot={collapsedUserSlot}
-      />
-
-      <div className="flex min-w-0 flex-1 flex-col bg-zinc-950 has-[[data-portal-full-bleed]]:min-h-0">
-        <PortalHeader
+    <PortalProfileModalProvider onBeforeOpen={() => setMobileOpen(false)}>
+      <div className="flex min-h-dvh flex-1 bg-zinc-950 text-white has-[[data-portal-full-bleed]]:h-dvh has-[[data-portal-full-bleed]]:max-h-dvh has-[[data-portal-full-bleed]]:overflow-hidden">
+        <PortalSidebar
           locale={locale}
           config={config}
-          onOpenMobileMenu={() => setMobileOpen(true)}
-          notificationsSlot={notificationsSlot}
-          headerUserSlot={headerUserSlot}
+          collapsed={collapsed}
+          onToggleCollapse={() => setCollapsed((value) => !value)}
+          mobileOpen={mobileOpen}
+          onCloseMobile={() => setMobileOpen(false)}
+          userSlot={userSlot}
+          collapsedUserSlot={collapsedUserSlot}
         />
 
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="relative isolate flex-1 bg-zinc-950 p-4 focus:outline-none has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden has-[[data-portal-full-bleed]]:p-0 sm:p-6 lg:p-8"
-        >
-          <PortalBackdrop />
-          <div className="relative z-10 mx-auto w-full max-w-6xl has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:max-w-none has-[[data-portal-full-bleed]]:flex-1 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden">
-            {children}
-          </div>
-        </main>
+        <div className="flex min-w-0 flex-1 flex-col bg-zinc-950 has-[[data-portal-full-bleed]]:min-h-0">
+          <PortalHeader
+            locale={locale}
+            config={config}
+            onOpenMobileMenu={() => setMobileOpen(true)}
+            notificationsSlot={notificationsSlot}
+            headerUserSlot={headerUserSlot}
+          />
+
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="relative isolate flex-1 bg-zinc-950 p-4 focus:outline-none has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden has-[[data-portal-full-bleed]]:p-0 sm:p-6 lg:p-8"
+          >
+            <PortalBackdrop />
+            <div className="relative z-10 mx-auto w-full max-w-6xl has-[[data-portal-full-bleed]]:flex has-[[data-portal-full-bleed]]:min-h-0 has-[[data-portal-full-bleed]]:max-w-none has-[[data-portal-full-bleed]]:flex-1 has-[[data-portal-full-bleed]]:flex-col has-[[data-portal-full-bleed]]:overflow-hidden">
+              {children}
+            </div>
+          </main>
+        </div>
       </div>
-    </div>
+
+      {profileModalSlot}
+    </PortalProfileModalProvider>
   );
 }

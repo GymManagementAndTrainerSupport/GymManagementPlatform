@@ -170,33 +170,6 @@ export const memberPortalConfig: PortalConfig = {
         ),
       ],
     },
-    {
-      slug: 'profile',
-      label: 'My Profile',
-      icon: 'profile',
-      description:
-        'Manage your personal details, fitness profile, and account settings from one profile hub.',
-      tabs: [
-        portalTab(
-          'personal',
-          'Personal Information',
-          'profile',
-          'Review and update your name, phone number, email address, and emergency contacts. Coming soon.'
-        ),
-        portalTab(
-          'fitness',
-          'Fitness Profile',
-          'fitness',
-          'Update your fitness goals, experience level, and training notes for your coach. Coming soon.'
-        ),
-        portalTab(
-          'settings',
-          'Account Settings',
-          'settings',
-          'Manage password security, language preference, and portal preferences. Coming soon.'
-        ),
-      ],
-    },
   ],
   aliases: [
     {
@@ -280,22 +253,6 @@ export const memberPortalConfig: PortalConfig = {
       description: 'Member Assistant chatbot and personalized recommendations.',
       activeNavSlug: 'assistant',
       defaultTab: 'recommendations',
-    },
-    {
-      slug: 'fitness-profile',
-      label: 'My Profile',
-      icon: 'fitness',
-      description: 'Personal information, fitness profile, and account settings.',
-      activeNavSlug: 'profile',
-      defaultTab: 'fitness',
-    },
-    {
-      slug: 'settings',
-      label: 'My Profile',
-      icon: 'settings',
-      description: 'Personal information, fitness profile, and account settings.',
-      activeNavSlug: 'profile',
-      defaultTab: 'settings',
     },
   ],
 };

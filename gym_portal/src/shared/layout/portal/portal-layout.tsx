@@ -3,6 +3,10 @@ import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { SignOutButton, requirePortalSession } from '@/features/auth';
 import {
+  getMemberProfileData,
+  MemberProfileModalHost,
+} from '@/features/members/profile';
+import {
   getUserNotifications,
   PortalNotificationsTrigger,
 } from '@/features/notifications';
@@ -14,7 +18,38 @@ import { platformFontVariables } from '@/shared/ui/platform-fonts';
 import { PortalAvatar } from './portal-avatar';
 import type { PortalConfig } from './portal-config-shared';
 import { PortalShellClient } from './portal-shell-client';
-import { PortalUserMenu } from './portal-user-menu';
+import { PortalHeaderProfileButton, PortalUserMenu } from './portal-user-menu';
+
+async function resolveProfileDisplay(
+  area: Area,
+  session: Awaited<ReturnType<typeof requirePortalSession>>
+) {
+  if (area !== 'member') {
+    return {
+      fullName: session.user.fullName,
+      avatarUrl: session.user.avatarUrl,
+    };
+  }
+
+  try {
+    const data = await getMemberProfileData({
+      memberId: session.user.id,
+      gymId: session.gym?.id,
+      gymName: session.gym?.name ?? null,
+      sessionFullName: session.user.fullName,
+      sessionAvatarUrl: session.user.avatarUrl,
+    });
+    return {
+      fullName: data.profile.personal.fullName,
+      avatarUrl: data.profile.avatarUrl,
+    };
+  } catch {
+    return {
+      fullName: session.user.fullName,
+      avatarUrl: session.user.avatarUrl,
+    };
+  }
+}
 
 async function SidebarUserSlot({
   area,
@@ -33,12 +68,13 @@ async function SidebarUserSlot({
     getDictionary(locale),
   ]);
   const signOutLabel = dictionary.auth.signOut;
-  const profileHref = `/${locale}/${area}/profile`;
+  const display = await resolveProfileDisplay(area, session);
+  const profileHref = area === 'member' ? undefined : `/${locale}/${area}/profile`;
 
   return (
     <PortalUserMenu
-      userName={session.user.fullName}
-      avatarUrl={session.user.avatarUrl}
+      userName={display.fullName}
+      avatarUrl={display.avatarUrl}
       roleLabel={roleLabel}
       gymName={session.gym?.name ?? null}
       subtitle="Profile"
@@ -104,9 +140,30 @@ function HeaderNotificationsFallback() {
   );
 }
 
+async function MemberProfileSlot({ locale }: { locale: Locale }) {
+  await connection();
+  const session = await requirePortalSession(locale, 'member');
+
+  let initialData: Awaited<ReturnType<typeof getMemberProfileData>> | null = null;
+  try {
+    initialData = await getMemberProfileData({
+      memberId: session.user.id,
+      gymId: session.gym?.id,
+      gymName: session.gym?.name ?? null,
+      sessionFullName: session.user.fullName,
+      sessionAvatarUrl: session.user.avatarUrl,
+    });
+  } catch {
+    return null;
+  }
+
+  return <MemberProfileModalHost locale={locale} initialData={initialData} />;
+}
+
 async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) {
   await connection();
   const session = await requirePortalSession(locale, area);
+  const display = await resolveProfileDisplay(area, session);
 
   return (
     <div className="flex items-center gap-3">
@@ -119,23 +176,30 @@ async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) 
           <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 md:block" />
         </>
       )}
-      <Link
-        href={`/${locale}/${area}/profile`}
-        title="My Profile"
-        className="group/profile focus-visible:outline-brand-400 flex items-center gap-2.5 rounded text-sm text-zinc-200 motion-safe:transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
-      >
-        <span className="hidden max-w-40 truncate font-medium sm:inline">
-          {session.user.fullName}
-        </span>
-        <PortalAvatar
-          name={session.user.fullName}
-          avatarUrl={session.user.avatarUrl}
-          sizeClass="size-10"
-          ring
-          ringSpacerClass="bg-black"
-          className="bg-brand-400/15 text-brand-300"
+      {area === 'member' ? (
+        <PortalHeaderProfileButton
+          userName={display.fullName}
+          avatarUrl={display.avatarUrl}
         />
-      </Link>
+      ) : (
+        <Link
+          href={`/${locale}/${area}/profile`}
+          title="My Profile"
+          className="group/profile focus-visible:outline-brand-400 flex items-center gap-2.5 rounded text-sm text-zinc-200 motion-safe:transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <span className="hidden max-w-40 truncate font-medium sm:inline">
+            {display.fullName}
+          </span>
+          <PortalAvatar
+            name={display.fullName}
+            avatarUrl={display.avatarUrl}
+            sizeClass="size-10"
+            ring
+            ringSpacerClass="bg-black"
+            className="bg-brand-400/15 text-brand-300"
+          />
+        </Link>
+      )}
     </div>
   );
 }
@@ -195,6 +259,13 @@ export function PortalLayout({
           <Suspense fallback={<HeaderUserFallback />}>
             <HeaderUserSlot area={area} locale={locale} />
           </Suspense>
+        }
+        profileModalSlot={
+          area === 'member' ? (
+            <Suspense fallback={null}>
+              <MemberProfileSlot locale={locale} />
+            </Suspense>
+          ) : null
         }
       >
         {children}
