@@ -12,6 +12,7 @@ type PortalShellClientProps = {
   config: PortalConfig;
   userSlot: React.ReactNode;
   collapsedUserSlot: React.ReactNode;
+  notificationsSlot?: React.ReactNode;
   headerUserSlot: React.ReactNode;
   children: React.ReactNode;
 };
@@ -63,6 +64,7 @@ export function PortalShellClient({
   config,
   userSlot,
   collapsedUserSlot,
+  notificationsSlot,
   headerUserSlot,
   children,
 }: PortalShellClientProps) {
@@ -87,6 +89,7 @@ export function PortalShellClient({
           locale={locale}
           config={config}
           onOpenMobileMenu={() => setMobileOpen(true)}
+          notificationsSlot={notificationsSlot}
           headerUserSlot={headerUserSlot}
         />
 

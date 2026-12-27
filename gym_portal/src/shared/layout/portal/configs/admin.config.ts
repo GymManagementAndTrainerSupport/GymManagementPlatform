@@ -5,6 +5,7 @@ export const adminPortalConfig: PortalConfig = {
   portalName: 'Admin Portal',
   roleLabel: 'Admin',
   accentLabel: 'Platform Administration',
+  showNotifications: true,
   nav: [
     {
       slug: 'dashboard',

@@ -5,6 +5,7 @@ export const deskPortalConfig: PortalConfig = {
   portalName: 'Receptionist Portal',
   roleLabel: 'Receptionist',
   accentLabel: 'Front Desk',
+  showNotifications: true,
   nav: [
     {
       slug: 'dashboard',

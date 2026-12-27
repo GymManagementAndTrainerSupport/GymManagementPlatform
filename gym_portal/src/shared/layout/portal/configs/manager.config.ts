@@ -5,6 +5,7 @@ export const managerPortalConfig: PortalConfig = {
   portalName: 'Manager Portal',
   roleLabel: 'Manager',
   accentLabel: 'Gym Operations',
+  showNotifications: true,
   nav: [
     {
       slug: 'dashboard',

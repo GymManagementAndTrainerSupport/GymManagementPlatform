@@ -24,8 +24,6 @@ describe('consolidated portal navigation config and RBAC', () => {
         'Appointments',
         'Messages',
         'AI Assistant',
-        'Payments',
-        'Notifications',
         'My Profile',
       ],
       owner: [

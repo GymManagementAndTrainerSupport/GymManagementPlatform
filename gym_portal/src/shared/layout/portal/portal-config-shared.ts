@@ -36,7 +36,7 @@ export type PortalConfig = {
   accentLabel: string;
   nav: PortalNavItem[];
   aliases?: PortalAlias[];
-  notificationsSlug?: string;
+  showNotifications?: boolean;
 };
 
 export type ResolvedPortalRoute = {

@@ -2,10 +2,14 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { SignOutButton, requirePortalSession } from '@/features/auth';
+import {
+  getUserNotifications,
+  PortalNotificationsTrigger,
+} from '@/features/notifications';
 import { defaultLocale, isLocale, type Locale } from '@/shared/i18n/config';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import type { Area } from '@/shared/lib/rbac';
-import { BuildingIcon, LogOutIcon } from '@/shared/ui/icons';
+import { BellIcon, BuildingIcon, LogOutIcon } from '@/shared/ui/icons';
 import { platformFontVariables } from '@/shared/ui/platform-fonts';
 import { PortalAvatar } from './portal-avatar';
 import type { PortalConfig } from './portal-config-shared';
@@ -72,6 +76,31 @@ function SidebarUserFallback({ collapsed = false }: { collapsed?: boolean }) {
       </div>
       <div className="size-8 shrink-0 rounded-md bg-white/5" />
     </div>
+  );
+}
+
+async function HeaderNotificationsSlot({ area, locale }: { area: Area; locale: Locale }) {
+  await connection();
+  const session = await requirePortalSession(locale, area);
+  const initialData = await getUserNotifications({
+    userId: session.user.id,
+    area,
+    gymId: session.gym?.id ?? null,
+  });
+
+  return (
+    <PortalNotificationsTrigger locale={locale} area={area} initialData={initialData} />
+  );
+}
+
+function HeaderNotificationsFallback() {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid size-9 place-items-center rounded-md border border-white/15 text-zinc-500"
+    >
+      <BellIcon className="size-4" />
+    </span>
   );
 }
 
@@ -154,6 +183,13 @@ export function PortalLayout({
           <Suspense fallback={<SidebarUserFallback collapsed />}>
             <SidebarUserSlot area={area} locale={locale} roleLabel={config.roleLabel} collapsed />
           </Suspense>
+        }
+        notificationsSlot={
+          config.showNotifications ? (
+            <Suspense fallback={<HeaderNotificationsFallback />}>
+              <HeaderNotificationsSlot area={area} locale={locale} />
+            </Suspense>
+          ) : null
         }
         headerUserSlot={
           <Suspense fallback={<HeaderUserFallback />}>

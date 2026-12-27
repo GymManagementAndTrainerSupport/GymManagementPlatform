@@ -5,6 +5,7 @@ export const trainerPortalConfig: PortalConfig = {
   portalName: 'Trainer Portal',
   roleLabel: 'Trainer',
   accentLabel: 'Coaching Workspace',
+  showNotifications: true,
   nav: [
     {
       slug: 'dashboard',

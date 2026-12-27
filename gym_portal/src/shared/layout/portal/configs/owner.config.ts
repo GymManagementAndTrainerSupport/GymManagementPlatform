@@ -5,6 +5,7 @@ export const ownerPortalConfig: PortalConfig = {
   portalName: 'Owner Portal',
   roleLabel: 'Owner',
   accentLabel: 'Business Governance',
+  showNotifications: true,
   nav: [
     {
       slug: 'dashboard',

@@ -1,10 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import { BellIcon, MenuIcon } from '@/shared/ui/icons';
+import { MenuIcon } from '@/shared/ui/icons';
 import { PortalBreadcrumbs, PortalBreadcrumbsFallback } from './portal-breadcrumbs';
 import {
   resolvePortalRouteFromConfigPathname,
@@ -15,6 +14,7 @@ type PortalHeaderProps = {
   locale: Locale;
   config: PortalConfig;
   onOpenMobileMenu: () => void;
+  notificationsSlot?: React.ReactNode;
   headerUserSlot: React.ReactNode;
 };
 
@@ -37,10 +37,9 @@ export function PortalHeader({
   locale,
   config,
   onOpenMobileMenu,
+  notificationsSlot,
   headerUserSlot,
 }: PortalHeaderProps) {
-  const area = config.area;
-
   return (
     <header className="sticky top-0 z-30 flex min-h-16 shrink-0 items-center justify-between gap-4 border-b border-white/10 bg-black py-3 pr-3 pl-4 text-white backdrop-blur-sm sm:pr-4 sm:pl-6 lg:pr-5 lg:pl-8">
       <div className="flex min-w-0 items-center gap-3">
@@ -72,16 +71,7 @@ export function PortalHeader({
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        {config.notificationsSlug && (
-          <Link
-            href={`/${locale}/${area}/${config.notificationsSlug}`}
-            aria-label="Notifications"
-            title="Notifications"
-            className="focus-visible:outline-brand-400 grid size-9 place-items-center rounded-md border border-white/15 text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-2"
-          >
-            <BellIcon className="size-4" />
-          </Link>
-        )}
+        {notificationsSlot}
 
         {headerUserSlot}
       </div>

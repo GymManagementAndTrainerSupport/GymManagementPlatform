@@ -5,7 +5,7 @@ export const memberPortalConfig: PortalConfig = {
   portalName: 'Member Portal',
   roleLabel: 'Member',
   accentLabel: 'Training & Membership',
-  notificationsSlug: 'notifications',
+  showNotifications: true,
   nav: [
     {
       slug: 'dashboard',
@@ -167,60 +167,6 @@ export const memberPortalConfig: PortalConfig = {
           'Recommendations',
           'recommendations',
           'Personalized workout, recovery, and habit recommendations tailored to your goals. Coming soon.'
-        ),
-      ],
-    },
-    {
-      slug: 'payments',
-      label: 'Payments',
-      icon: 'payments',
-      description:
-        'Review your membership payment history, download official receipts, and check transaction status in one place.',
-      tabs: [
-        portalTab(
-          'history',
-          'Payment History',
-          'payments',
-          'Browse all membership transactions across cash and online checkout payments. Coming soon.'
-        ),
-        portalTab(
-          'receipts',
-          'Receipts',
-          'voids',
-          'View and download official itemized payment receipts for your records. Coming soon.'
-        ),
-        portalTab(
-          'status',
-          'Payment Details & Status',
-          'memberships',
-          'Inspect payment confirmations, pending settlements, and billing cycle details. Coming soon.'
-        ),
-      ],
-    },
-    {
-      slug: 'notifications',
-      label: 'Notifications',
-      icon: 'notifications',
-      description:
-        'Stay updated on renewals, coaching sessions, and messages, and manage notification channels including Telegram.',
-      tabs: [
-        portalTab(
-          'history',
-          'Notification History',
-          'notifications',
-          'Review recent alerts, membership reminders, and trainer updates. Coming soon.'
-        ),
-        portalTab(
-          'preferences',
-          'Notification Preferences',
-          'settings',
-          'Choose which reminders and updates you want to receive and how they are delivered. Coming soon.'
-        ),
-        portalTab(
-          'telegram',
-          'Telegram Account Linking',
-          'chat',
-          'Link your Telegram account to receive gym reminders and updates when supported. Coming soon.'
         ),
       ],
     },
