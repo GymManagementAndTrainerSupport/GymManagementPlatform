@@ -56,7 +56,7 @@ export function WorkoutCompletionDialog({
       <div className="p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3 border-b border-white/15 pb-3">
           <div>
-            <p className="text-[10px] font-bold tracking-[0.12em] text-brand-400 uppercase">
+            <p className="text-brand-400 text-[10px] font-bold tracking-[0.12em] uppercase">
               Confirm Workout Log (Demo)
             </p>
             <h4 id={titleId} className="mt-1 text-base font-semibold text-white">

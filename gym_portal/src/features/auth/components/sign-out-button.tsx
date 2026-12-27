@@ -21,7 +21,12 @@ export function SignOutButton({
   return (
     <form action={signOut}>
       <input type="hidden" name="locale" value={locale} />
-      <button type="submit" className={className} aria-label={label} title={hideLabel ? label : undefined}>
+      <button
+        type="submit"
+        className={className}
+        aria-label={label}
+        title={hideLabel ? label : undefined}
+      >
         {icon}
         {!hideLabel && <span>{label}</span>}
       </button>

@@ -76,10 +76,7 @@ function requireMocks() {
   }
 }
 
-function getTrainerOwnedStore(
-  ctx: MessagesTrainerContext,
-  referenceDate: Date = new Date()
-) {
+function getTrainerOwnedStore(ctx: MessagesTrainerContext, referenceDate: Date = new Date()) {
   const gymId = ctx.gymId ?? 'mock-gym-a';
   const store = mockMessagesStore(ctx.trainerId, gymId, referenceDate);
   const owned = store.conversations.filter(
@@ -88,10 +85,7 @@ function getTrainerOwnedStore(
   return { gymId, store, owned };
 }
 
-function getMemberOwnedStore(
-  ctx: MessagesMemberContext,
-  referenceDate: Date = new Date()
-) {
+function getMemberOwnedStore(ctx: MessagesMemberContext, referenceDate: Date = new Date()) {
   const gymId = ctx.gymId ?? 'mock-gym-a';
   // Share the primary gym store so member & trainer interactions stay coherent in dev sessions.
   const store = mockMessagesStore('demo-user-trainer', gymId, referenceDate);
@@ -176,8 +170,7 @@ function persistMessageInStore(args: {
 
   if (args.input.clientTempId) {
     const existing = args.store.messages.find(
-      (m) =>
-        m.conversationId === args.target.id && m.clientTempId === args.input.clientTempId
+      (m) => m.conversationId === args.target.id && m.clientTempId === args.input.clientTempId
     );
     if (existing) {
       return { ok: true, message: existing };
@@ -219,7 +212,7 @@ export async function getTrainerMessagesInbox(
   );
 
   let selected = options.initialConversationId
-    ? conversations.find((c) => c.id === options.initialConversationId) ?? null
+    ? (conversations.find((c) => c.id === options.initialConversationId) ?? null)
     : null;
   if (!selected && options.initialMemberId) {
     selected = conversations.find((c) => c.member.id === options.initialMemberId) ?? null;
@@ -313,11 +306,7 @@ export async function markConversationRead(
   const target = owned.find((c) => c.id === conversationId);
   if (!target) return { ok: false, reason: 'not_found' };
 
-  const { readAt, updatedCount } = markMessagesReadInStore(
-    store.messages,
-    target.id,
-    'TRAINER'
-  );
+  const { readAt, updatedCount } = markMessagesReadInStore(store.messages, target.id, 'TRAINER');
   return { ok: true, conversationId: target.id, readAt, updatedCount };
 }
 
@@ -340,7 +329,7 @@ export async function getMemberMessagesInbox(
   );
 
   let selected = options.initialConversationId
-    ? conversations.find((c) => c.id === options.initialConversationId) ?? null
+    ? (conversations.find((c) => c.id === options.initialConversationId) ?? null)
     : null;
   if (!selected && options.initialTrainerId) {
     selected = conversations.find((c) => c.trainerId === options.initialTrainerId) ?? null;
@@ -434,10 +423,6 @@ export async function markMemberConversationRead(
   const target = owned.find((c) => c.id === conversationId);
   if (!target) return { ok: false, reason: 'not_found' };
 
-  const { readAt, updatedCount } = markMessagesReadInStore(
-    store.messages,
-    target.id,
-    'MEMBER'
-  );
+  const { readAt, updatedCount } = markMessagesReadInStore(store.messages, target.id, 'MEMBER');
   return { ok: true, conversationId: target.id, readAt, updatedCount };
 }

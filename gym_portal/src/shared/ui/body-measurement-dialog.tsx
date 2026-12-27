@@ -49,9 +49,7 @@ export function BodyMeasurementFormDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
-  const [recordedDate, setRecordedDate] = useState(
-    initialValues?.recordedDate ?? todayIso
-  );
+  const [recordedDate, setRecordedDate] = useState(initialValues?.recordedDate ?? todayIso);
   const [weightKg, setWeightKg] = useState(fmtInitial(initialValues?.weightKg));
   const [heightCm, setHeightCm] = useState(fmtInitial(initialValues?.heightCm));
   const [bodyFatPercent, setBodyFatPercent] = useState(fmtInitial(initialValues?.bodyFatPercent));
@@ -114,14 +112,62 @@ export function BodyMeasurementFormDialog({
   };
 
   const fields = [
-    { id: 'meas-weight', label: 'Weight (kg)', value: weightKg, setValue: setWeightKg, placeholder: 'e.g. 64.0' },
-    { id: 'meas-bf', label: 'Body Fat (%)', value: bodyFatPercent, setValue: setBodyFatPercent, placeholder: 'e.g. 22.5' },
-    { id: 'meas-waist', label: 'Waist (cm)', value: waistCm, setValue: setWaistCm, placeholder: 'e.g. 71.8' },
-    { id: 'meas-chest', label: 'Chest (cm)', value: chestCm, setValue: setChestCm, placeholder: 'e.g. 91.5' },
-    { id: 'meas-hips', label: 'Hips (cm)', value: hipsCm, setValue: setHipsCm, placeholder: 'e.g. 96.2' },
-    { id: 'meas-arm', label: 'Arm (cm)', value: armCm, setValue: setArmCm, placeholder: 'e.g. 29.5' },
-    { id: 'meas-thigh', label: 'Thigh (cm)', value: thighCm, setValue: setThighCm, placeholder: 'e.g. 55.0' },
-    { id: 'meas-height', label: 'Height (cm)', value: heightCm, setValue: setHeightCm, placeholder: 'e.g. 165' },
+    {
+      id: 'meas-weight',
+      label: 'Weight (kg)',
+      value: weightKg,
+      setValue: setWeightKg,
+      placeholder: 'e.g. 64.0',
+    },
+    {
+      id: 'meas-bf',
+      label: 'Body Fat (%)',
+      value: bodyFatPercent,
+      setValue: setBodyFatPercent,
+      placeholder: 'e.g. 22.5',
+    },
+    {
+      id: 'meas-waist',
+      label: 'Waist (cm)',
+      value: waistCm,
+      setValue: setWaistCm,
+      placeholder: 'e.g. 71.8',
+    },
+    {
+      id: 'meas-chest',
+      label: 'Chest (cm)',
+      value: chestCm,
+      setValue: setChestCm,
+      placeholder: 'e.g. 91.5',
+    },
+    {
+      id: 'meas-hips',
+      label: 'Hips (cm)',
+      value: hipsCm,
+      setValue: setHipsCm,
+      placeholder: 'e.g. 96.2',
+    },
+    {
+      id: 'meas-arm',
+      label: 'Arm (cm)',
+      value: armCm,
+      setValue: setArmCm,
+      placeholder: 'e.g. 29.5',
+    },
+    {
+      id: 'meas-thigh',
+      label: 'Thigh (cm)',
+      value: thighCm,
+      setValue: setThighCm,
+      placeholder: 'e.g. 55.0',
+    },
+    {
+      id: 'meas-height',
+      label: 'Height (cm)',
+      value: heightCm,
+      setValue: setHeightCm,
+      placeholder: 'e.g. 165',
+    },
   ];
 
   const displayError = localError ?? errorMessage;
@@ -229,11 +275,7 @@ export function BodyMeasurementFormDialog({
           >
             Cancel
           </button>
-          <button
-            type="submit"
-            disabled={pending}
-            className={`${portalPrimaryButton} rounded`}
-          >
+          <button type="submit" disabled={pending} className={`${portalPrimaryButton} rounded`}>
             {pending ? 'Saving…' : submitLabel}
           </button>
         </div>

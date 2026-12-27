@@ -20,7 +20,8 @@ import { AppointmentDetailsModal } from './appointment-details-modal';
 import { AppointmentsList } from './appointments-list';
 import { BookAppointmentModal } from './book-appointment-modal';
 
-type HistoryFilter = 'ALL' | Extract<AppointmentStatus, 'COMPLETED' | 'CANCELLED' | 'DECLINED' | 'NO_SHOW'>;
+type HistoryFilter =
+  'ALL' | Extract<AppointmentStatus, 'COMPLETED' | 'CANCELLED' | 'DECLINED' | 'NO_SHOW'>;
 
 const HISTORY_FILTERS: { value: HistoryFilter; label: string }[] = [
   { value: 'ALL', label: 'All' },
@@ -52,10 +53,7 @@ export function MemberAppointmentsWorkspace({
   const [notice, setNotice] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const referenceDate = useMemo(
-    () => new Date(initialData.generatedAt),
-    [initialData.generatedAt]
-  );
+  const referenceDate = useMemo(() => new Date(initialData.generatedAt), [initialData.generatedAt]);
 
   const { upcoming, past } = useMemo(
     () => splitUpcomingAndPastAppointments(appointments, referenceDate),
@@ -63,13 +61,13 @@ export function MemberAppointmentsWorkspace({
   );
 
   const filteredPast = useMemo(
-    () =>
-      historyFilter === 'ALL' ? past : past.filter((apt) => apt.status === historyFilter),
+    () => (historyFilter === 'ALL' ? past : past.filter((apt) => apt.status === historyFilter)),
     [past, historyFilter]
   );
 
-  const selectedAppointment =
-    selectedId ? appointments.find((apt) => apt.id === selectedId) ?? null : null;
+  const selectedAppointment = selectedId
+    ? (appointments.find((apt) => apt.id === selectedId) ?? null)
+    : null;
 
   const upsertLocal = (updated: MemberAppointmentRecord) => {
     setAppointments((prev) => {
@@ -203,11 +201,7 @@ export function MemberAppointmentsWorkspace({
       )}
 
       {activeTab === 'past' && past.length > 0 && (
-        <div
-          role="group"
-          aria-label="Filter past appointments"
-          className="flex flex-wrap gap-1.5"
-        >
+        <div role="group" aria-label="Filter past appointments" className="flex flex-wrap gap-1.5">
           {HISTORY_FILTERS.map((f) => {
             const active = f.value === historyFilter;
             return (

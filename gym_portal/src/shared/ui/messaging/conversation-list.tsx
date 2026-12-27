@@ -93,9 +93,7 @@ export function SharedConversationList({
         ) : filtered.length === 0 ? (
           <div className="px-4 py-10 text-center">
             <p className="text-sm font-semibold text-white">No matching conversations</p>
-            <p className="mt-1 text-xs text-white/65">
-              Try another name or clear your search.
-            </p>
+            <p className="mt-1 text-xs text-white/65">Try another name or clear your search.</p>
             <button
               type="button"
               onClick={() => onSearchChange('')}
@@ -169,7 +167,7 @@ export function SharedConversationList({
                     )}
                     <span className="truncate">{conv.peer.branchName}</span>
                     {isEnded && (
-                      <span className="border border-white/20 bg-black/50 px-1.5 py-0.2 text-[10px] font-semibold text-white/60 uppercase">
+                      <span className="py-0.2 border border-white/20 bg-black/50 px-1.5 text-[10px] font-semibold text-white/60 uppercase">
                         Ended
                       </span>
                     )}

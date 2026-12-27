@@ -1,5 +1,8 @@
 import { Suspense } from 'react';
-import { NotesFollowUpsContent, NotesFollowUpsSkeleton } from '@/features/trainers/notes-followups/components/notes-followups';
+import {
+  NotesFollowUpsContent,
+  NotesFollowUpsSkeleton,
+} from '@/features/trainers/notes-followups/components/notes-followups';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default function Page({
@@ -13,10 +16,7 @@ export default function Page({
   );
 }
 
-async function Content({
-  params,
-  searchParams,
-}: PageProps<'/[locale]/trainer/notes-followups'>) {
+async function Content({ params, searchParams }: PageProps<'/[locale]/trainer/notes-followups'>) {
   const { locale: raw } = await params;
   const { tab, followUpId } = await searchParams;
   return (

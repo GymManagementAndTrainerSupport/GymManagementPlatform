@@ -99,6 +99,8 @@ describe('trainer dashboard service', () => {
     expect(mockResult.trainer.fullName).toBe('Yonas Trainer');
 
     vi.stubEnv('USE_MOCK_DATA', 'false');
-    await expect(getTrainerDashboardData()).rejects.toBeInstanceOf(TrainerDashboardUnavailableError);
+    await expect(getTrainerDashboardData()).rejects.toBeInstanceOf(
+      TrainerDashboardUnavailableError
+    );
   });
 });

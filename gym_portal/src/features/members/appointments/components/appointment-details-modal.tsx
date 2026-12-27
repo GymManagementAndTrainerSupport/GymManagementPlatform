@@ -51,10 +51,7 @@ export function AppointmentDetailsModal({
 
   if (!open || !appointment) return null;
 
-  const perms = canMemberManageAppointment(
-    appointment,
-    new Date(`${todayDate}T00:00:00.000Z`)
-  );
+  const perms = canMemberManageAppointment(appointment, new Date(`${todayDate}T00:00:00.000Z`));
 
   const handleSubmitCancel = (event: React.FormEvent) => {
     event.preventDefault();
@@ -151,7 +148,7 @@ export function AppointmentDetailsModal({
 
           {appointment.trainerInstructions && (
             <div className="col-span-2 rounded border border-white/10 bg-white/[0.03] p-3">
-              <dt className="text-[11px] font-medium tracking-[0.06em] text-brand-300 uppercase">
+              <dt className="text-brand-300 text-[11px] font-medium tracking-[0.06em] uppercase">
                 Trainer Instructions
               </dt>
               <dd className="mt-1 text-xs leading-relaxed text-white/85">
@@ -189,7 +186,10 @@ export function AppointmentDetailsModal({
         )}
 
         {cancelling ? (
-          <form onSubmit={handleSubmitCancel} className="mt-5 space-y-3 border-t border-white/15 pt-4">
+          <form
+            onSubmit={handleSubmitCancel}
+            className="mt-5 space-y-3 border-t border-white/15 pt-4"
+          >
             <div>
               <label htmlFor="cancel-reason" className="block text-xs font-medium text-white/80">
                 Reason for cancellation (required by SRS FR-APT-05)

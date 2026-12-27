@@ -2,14 +2,8 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { SignOutButton, requirePortalSession } from '@/features/auth';
-import {
-  getMemberProfileData,
-  MemberProfileModalHost,
-} from '@/features/members/profile';
-import {
-  getUserNotifications,
-  PortalNotificationsTrigger,
-} from '@/features/notifications';
+import { getMemberProfileData, MemberProfileModalHost } from '@/features/members/profile';
+import { getUserNotifications, PortalNotificationsTrigger } from '@/features/notifications';
 import { defaultLocale, isLocale, type Locale } from '@/shared/i18n/config';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import type { Area } from '@/shared/lib/rbac';
@@ -86,7 +80,7 @@ async function SidebarUserSlot({
           label={signOutLabel}
           hideLabel
           icon={<LogOutIcon className="size-4 shrink-0" />}
-          className="focus-visible:outline-brand-400 grid size-8 place-items-center rounded-md text-zinc-400 motion-safe:transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2"
+          className="focus-visible:outline-brand-400 grid size-8 place-items-center rounded-md text-zinc-400 hover:bg-white/10 hover:text-white focus-visible:outline-2 motion-safe:transition-colors"
         />
       }
     />
@@ -124,9 +118,7 @@ async function HeaderNotificationsSlot({ area, locale }: { area: Area; locale: L
     gymId: session.gym?.id ?? null,
   });
 
-  return (
-    <PortalNotificationsTrigger locale={locale} area={area} initialData={initialData} />
-  );
+  return <PortalNotificationsTrigger locale={locale} area={area} initialData={initialData} />;
 }
 
 function HeaderNotificationsFallback() {
@@ -177,19 +169,14 @@ async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) 
         </>
       )}
       {area === 'member' ? (
-        <PortalHeaderProfileButton
-          userName={display.fullName}
-          avatarUrl={display.avatarUrl}
-        />
+        <PortalHeaderProfileButton userName={display.fullName} avatarUrl={display.avatarUrl} />
       ) : (
         <Link
           href={`/${locale}/${area}/profile`}
           title="My Profile"
-          className="group/profile focus-visible:outline-brand-400 flex items-center gap-2.5 rounded text-sm text-zinc-200 motion-safe:transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="group/profile focus-visible:outline-brand-400 flex items-center gap-2.5 rounded text-sm text-zinc-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:transition-colors"
         >
-          <span className="hidden max-w-40 truncate font-medium sm:inline">
-            {display.fullName}
-          </span>
+          <span className="hidden max-w-40 truncate font-medium sm:inline">{display.fullName}</span>
           <PortalAvatar
             name={display.fullName}
             avatarUrl={display.avatarUrl}

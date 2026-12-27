@@ -1,8 +1,5 @@
 import type { Area } from '@/shared/lib/rbac';
-import type {
-  NotificationRecord,
-  NotificationUserContext,
-} from '../types/notifications.types';
+import type { NotificationRecord, NotificationUserContext } from '../types/notifications.types';
 
 function minutesAgoIso(minutes: number): string {
   return new Date(Date.now() - minutes * 60_000).toISOString();
@@ -117,8 +114,7 @@ function buildTrainerNotifications(ctx: NotificationUserContext): NotificationRe
       id: `notif-${ctx.area}-appointment-request`,
       title: 'New Appointment Request',
       preview: 'Samuel Kebede requested tomorrow at 11:00 AM.',
-      fullMessage:
-        'Samuel Kebede requested a 1-hour Mobility Assessment for tomorrow at 11:00 AM.',
+      fullMessage: 'Samuel Kebede requested a 1-hour Mobility Assessment for tomorrow at 11:00 AM.',
       category: 'appointment',
       severity: 'info',
       createdAt: minutesAgoIso(320),
@@ -144,10 +140,7 @@ function buildTrainerNotifications(ctx: NotificationUserContext): NotificationRe
 
 function buildStaffNotifications(ctx: NotificationUserContext): NotificationRecord[] {
   const base = { userId: ctx.userId, area: ctx.area, gymId: ctx.gymId };
-  const areaTitleMap: Record<
-    Exclude<Area, 'member' | 'trainer'>,
-    NotificationRecord[]
-  > = {
+  const areaTitleMap: Record<Exclude<Area, 'member' | 'trainer'>, NotificationRecord[]> = {
     desk: [
       {
         ...base,
@@ -258,9 +251,7 @@ function buildStaffNotifications(ctx: NotificationUserContext): NotificationReco
  * Generates realistic SRS-aligned initial mock notifications scoped strictly
  * to the authenticated user, portal area, and gym context.
  */
-export function createSeedMockNotifications(
-  ctx: NotificationUserContext
-): NotificationRecord[] {
+export function createSeedMockNotifications(ctx: NotificationUserContext): NotificationRecord[] {
   if (ctx.area === 'member') return buildMemberNotifications(ctx);
   if (ctx.area === 'trainer') return buildTrainerNotifications(ctx);
   return buildStaffNotifications(ctx);

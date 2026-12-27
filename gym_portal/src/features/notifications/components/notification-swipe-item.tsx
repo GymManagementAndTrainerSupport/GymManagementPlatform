@@ -3,10 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import {
-  CheckCheckIcon,
-  ChevronRightIcon,
-} from '@/shared/ui/icons';
+import { CheckCheckIcon, ChevronRightIcon } from '@/shared/ui/icons';
 import {
   evaluatePointerGestureMove,
   evaluateWheelSwipeStep,

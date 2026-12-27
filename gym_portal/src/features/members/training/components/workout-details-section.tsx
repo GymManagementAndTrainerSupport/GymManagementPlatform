@@ -75,7 +75,9 @@ export function WorkoutDetailsSection({
 
   const updateEntry = (
     exerciseId: string,
-    patch: Partial<Pick<LoggedExerciseEntry, 'completed' | 'actualSets' | 'actualReps' | 'actualWeightKg'>>
+    patch: Partial<
+      Pick<LoggedExerciseEntry, 'completed' | 'actualSets' | 'actualReps' | 'actualWeightKg'>
+    >
   ) => {
     if (isLockedCompleted) return;
     setValidationError(null);
@@ -166,7 +168,7 @@ export function WorkoutDetailsSection({
               key={exercise.id}
               className={`rounded p-4 motion-safe:transition-colors ${
                 entry.completed
-                  ? 'border border-brand-400/45 bg-brand-400/15 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] backdrop-blur-md'
+                  ? 'border-brand-400/45 bg-brand-400/15 border text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] backdrop-blur-md'
                   : portalGlassPanel
               }`}
             >
@@ -195,7 +197,8 @@ export function WorkoutDetailsSection({
                     </label>
 
                     <p className="mt-1 text-xs text-white/75 tabular-nums">
-                      Target: <span className="font-medium text-white">{exercise.targetSets} sets</span>
+                      Target:{' '}
+                      <span className="font-medium text-white">{exercise.targetSets} sets</span>
                       {' × '}
                       <span className="font-medium text-white">{exercise.targetReps}</span>
                       {exercise.targetWeightKg !== null && (

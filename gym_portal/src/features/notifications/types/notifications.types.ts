@@ -1,12 +1,7 @@
 import type { Area } from '@/shared/lib/rbac';
 
 export type NotificationCategory =
-  | 'membership'
-  | 'appointment'
-  | 'message'
-  | 'training'
-  | 'billing'
-  | 'system';
+  'membership' | 'appointment' | 'message' | 'training' | 'billing' | 'system';
 
 export type NotificationSeverity = 'info' | 'warning' | 'success';
 
@@ -50,5 +45,4 @@ export type MarkNotificationReadResult =
   | { ok: false; message: string };
 
 export type MarkAllNotificationsReadResult =
-  | { ok: true; unreadCount: number }
-  | { ok: false; message: string };
+  { ok: true; unreadCount: number } | { ok: false; message: string };

@@ -4,18 +4,9 @@ import { useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import type { Area } from '@/shared/lib/rbac';
 import { BellIcon } from '@/shared/ui/icons';
-import {
-  markAllNotificationsReadAction,
-  markNotificationReadAction,
-} from '../actions';
-import {
-  applyMarkAllReadTransition,
-  applyMarkReadTransition,
-} from '../lib/notification-rules';
-import type {
-  NotificationRecord,
-  NotificationsInboxData,
-} from '../types/notifications.types';
+import { markAllNotificationsReadAction, markNotificationReadAction } from '../actions';
+import { applyMarkAllReadTransition, applyMarkReadTransition } from '../lib/notification-rules';
+import type { NotificationRecord, NotificationsInboxData } from '../types/notifications.types';
 import { NotificationsModal } from './notifications-modal';
 
 /**
@@ -101,8 +92,7 @@ export function PortalNotificationsTrigger({
   };
 
   const badgeText = unreadCount > 9 ? '9+' : String(unreadCount);
-  const buttonLabel =
-    unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications';
+  const buttonLabel = unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications';
 
   return (
     <>

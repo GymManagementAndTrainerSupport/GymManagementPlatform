@@ -38,10 +38,7 @@ export function ProgressOverviewSection({
       : PROGRESS_RANGE_LABELS[range];
 
   return (
-    <section
-      aria-labelledby="progress-overview-heading"
-      className="border-b border-white/10 pb-6"
-    >
+    <section aria-labelledby="progress-overview-heading" className="border-b border-white/10 pb-6">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
         <div>
           <h2

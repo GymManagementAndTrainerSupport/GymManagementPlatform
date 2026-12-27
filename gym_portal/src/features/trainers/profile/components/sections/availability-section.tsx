@@ -5,7 +5,11 @@ import { useEffect, useId, useMemo, useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import { CalendarIcon, ChevronRightIcon, PlusIcon } from '@/shared/ui/icons';
 import { field } from '../../../members/components/styles';
-import { DAY_NAMES, validateAvailabilityInput, WEEKDAY_ORDER } from '../../../schedule/lib/schedule-rules';
+import {
+  DAY_NAMES,
+  validateAvailabilityInput,
+  WEEKDAY_ORDER,
+} from '../../../schedule/lib/schedule-rules';
 import type {
   AvailabilityFieldErrors,
   AvailabilitySlot,
@@ -200,7 +204,9 @@ export function AvailabilitySection({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-medium text-white">
                     {DAY_NAMES[slot.dayOfWeek]} ·{' '}
-                    <span className="font-mono text-xs">{slot.startTime}–{slot.endTime}</span>
+                    <span className="font-mono text-xs">
+                      {slot.startTime}–{slot.endTime}
+                    </span>
                   </span>
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
@@ -267,7 +273,10 @@ export function AvailabilitySection({
             </h4>
 
             {message && (
-              <p role="alert" className="mt-3 rounded-md bg-rose-500/15 px-3 py-2 text-xs text-rose-200">
+              <p
+                role="alert"
+                className="mt-3 rounded-md bg-rose-500/15 px-3 py-2 text-xs text-rose-200"
+              >
                 {message}
               </p>
             )}

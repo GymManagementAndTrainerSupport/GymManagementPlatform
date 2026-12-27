@@ -91,9 +91,7 @@ function seedMemberAppointments(
     trainerInitials: 'YT',
     trainerAvatarUrl: YONAS_AVATAR,
     locationDetail:
-      overrides.branchName === 'Kazanchis Branch'
-        ? 'Studio Floor 2'
-        : 'Strength & Coaching Zone B',
+      overrides.branchName === 'Kazanchis Branch' ? 'Studio Floor 2' : 'Strength & Coaching Zone B',
     trainerInstructions: null,
     memberNote: null,
     cancellationReason: null,
@@ -208,11 +206,13 @@ function seedMemberAppointments(
   ];
 }
 
-export function getMockAppointmentsForMember(options: {
-  memberId?: string;
-  gymId?: string;
-  referenceDate?: Date;
-} = {}): MemberAppointmentRecord[] {
+export function getMockAppointmentsForMember(
+  options: {
+    memberId?: string;
+    gymId?: string;
+    referenceDate?: Date;
+  } = {}
+): MemberAppointmentRecord[] {
   const memberId = options.memberId ?? 'demo-user-member';
   const gymId = options.gymId ?? 'mock-gym-a';
   const key = `${memberId}:${gymId}`;

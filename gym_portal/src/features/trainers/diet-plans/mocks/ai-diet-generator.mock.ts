@@ -18,7 +18,10 @@ const EMPTY_PROFILE: FitnessProfile = {
 
 /** Sample dietary preferences / restrictions recorded per demo member. */
 export const SAMPLE_DIETARY_PREFERENCES: Record<string, string[]> = {
-  'mem-101': ['Prefers high-protein whole foods', 'Enjoys Ethiopian staples (teff injera, lentils)'],
+  'mem-101': [
+    'Prefers high-protein whole foods',
+    'Enjoys Ethiopian staples (teff injera, lentils)',
+  ],
   'mem-102': ['Lactose-sensitive: avoid cow milk'],
   'mem-103': ['Prefers lighter pre-cardio meals', 'No shellfish'],
   'mem-104': [],
@@ -261,9 +264,7 @@ export function sampleGenerateDiet(
 
   const dailyTotal =
     Math.round(
-      meals
-        .filter((m) => m.day === 1)
-        .reduce((sum, m) => sum + (m.calories ?? 0), 0) / 10
+      meals.filter((m) => m.day === 1).reduce((sum, m) => sum + (m.calories ?? 0), 0) / 10
     ) * 10;
 
   const reasons = [

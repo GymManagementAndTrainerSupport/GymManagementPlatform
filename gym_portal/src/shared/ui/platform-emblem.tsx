@@ -4,12 +4,7 @@
  */
 export function PlatformEmblem({ className = 'size-8' }: { className?: string }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="8 12 50 37"
-      className={className}
-      fill="none"
-    >
+    <svg aria-hidden="true" viewBox="8 12 50 37" className={className} fill="none">
       {/* Back dumbbell plate */}
       <circle cx="21" cy="25" r="11" fill="currentColor" opacity="0.5" />
 

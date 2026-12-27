@@ -55,8 +55,7 @@ async function fileToOptimizedDataUrl(file: File): Promise<string> {
 }
 
 export type SharedProfileImageSaveResult =
-  | { ok: true; avatarUrl: string | null }
-  | { ok: false; message: string };
+  { ok: true; avatarUrl: string | null } | { ok: false; message: string };
 
 /**
  * Shared Profile Photo editor with file browser upload, optional URL input,

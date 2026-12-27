@@ -5,11 +5,7 @@ const INTL_LOCALES: Record<Locale, string> = {
   am: 'am-ET',
 };
 
-function formatUtcDate(
-  value: string,
-  locale: Locale,
-  month: 'short' | 'long'
-): string {
+function formatUtcDate(value: string, locale: Locale, month: 'short' | 'long'): string {
   const iso = value.length === 10 ? `${value}T12:00:00Z` : value;
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return value;

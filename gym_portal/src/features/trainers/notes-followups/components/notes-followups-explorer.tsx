@@ -117,11 +117,7 @@ export function NotesFollowUpsExplorer({
       )}
 
       {tab === 'notes' ? (
-        <ClientNotesPanel
-          locale={locale}
-          notes={initialData.notes}
-          members={initialData.members}
-        />
+        <ClientNotesPanel locale={locale} notes={initialData.notes} members={initialData.members} />
       ) : (
         <FollowUpsPanel
           locale={locale}

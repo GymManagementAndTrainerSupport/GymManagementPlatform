@@ -1,10 +1,7 @@
 'use client';
 
 import type { Locale } from '@/shared/i18n/config';
-import {
-  portalGlassPanel,
-  portalInteractiveCard,
-} from '@/shared/layout/portal/portal-styles';
+import { portalGlassPanel, portalInteractiveCard } from '@/shared/layout/portal/portal-styles';
 import {
   addDaysIso,
   DAY_NAMES,
@@ -117,7 +114,7 @@ export function WorkoutScheduleSection({
             type="button"
             onClick={() => onChangeWeekAnchor(addDaysIso(weekAnchorDate, -7))}
             aria-label="Previous week"
-            className="focus-visible:outline-brand-400 inline-flex h-8 shrink-0 items-center justify-center rounded border border-white/20 bg-black/30 px-2.5 text-[11px] font-semibold whitespace-nowrap text-white motion-safe:transition-colors hover:border-white/40 hover:bg-white/10 focus-visible:outline-2"
+            className="focus-visible:outline-brand-400 inline-flex h-8 shrink-0 items-center justify-center rounded border border-white/20 bg-black/30 px-2.5 text-[11px] font-semibold whitespace-nowrap text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 motion-safe:transition-colors"
           >
             ← Prev
           </button>
@@ -125,7 +122,7 @@ export function WorkoutScheduleSection({
             <button
               type="button"
               onClick={() => onChangeWeekAnchor(todayDate)}
-              className="focus-visible:outline-brand-400 inline-flex h-8 shrink-0 items-center justify-center rounded border border-white/20 bg-black/30 px-2.5 text-[11px] font-semibold whitespace-nowrap text-white motion-safe:transition-colors hover:border-white/40 hover:bg-white/10 focus-visible:outline-2"
+              className="focus-visible:outline-brand-400 inline-flex h-8 shrink-0 items-center justify-center rounded border border-white/20 bg-black/30 px-2.5 text-[11px] font-semibold whitespace-nowrap text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 motion-safe:transition-colors"
             >
               Today
             </button>
@@ -134,7 +131,7 @@ export function WorkoutScheduleSection({
             type="button"
             onClick={() => onChangeWeekAnchor(addDaysIso(weekAnchorDate, 7))}
             aria-label="Next week"
-            className="focus-visible:outline-brand-400 inline-flex h-8 shrink-0 items-center justify-center rounded border border-white/20 bg-black/30 px-2.5 text-[11px] font-semibold whitespace-nowrap text-white motion-safe:transition-colors hover:border-white/40 hover:bg-white/10 focus-visible:outline-2"
+            className="focus-visible:outline-brand-400 inline-flex h-8 shrink-0 items-center justify-center rounded border border-white/20 bg-black/30 px-2.5 text-[11px] font-semibold whitespace-nowrap text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 motion-safe:transition-colors"
           >
             Next →
           </button>
@@ -211,7 +208,7 @@ export function WorkoutScheduleSection({
               >
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-white/70">{DAY_SHORT_NAMES[dow]}</span>
-                  <span className="tabular-nums text-white/50">{dayNum}</span>
+                  <span className="text-white/50 tabular-nums">{dayNum}</span>
                 </div>
                 <p className="mt-4 text-[11px] text-white/45">Rest day</p>
               </div>
@@ -227,9 +224,9 @@ export function WorkoutScheduleSection({
               type="button"
               aria-pressed={selected}
               onClick={() => onSelectDate(isoDate)}
-              className={`focus-visible:outline-brand-400 flex flex-col justify-between rounded border px-3 py-3 text-left motion-safe:transition-colors focus-visible:outline-2 ${
+              className={`focus-visible:outline-brand-400 flex flex-col justify-between rounded border px-3 py-3 text-left focus-visible:outline-2 motion-safe:transition-colors ${
                 selected
-                  ? 'border-brand-400 bg-brand-400/15 ring-1 ring-brand-400/50'
+                  ? 'border-brand-400 bg-brand-400/15 ring-brand-400/50 ring-1'
                   : isToday
                     ? 'border-brand-400/55 bg-white/10 hover:bg-white/15'
                     : 'border-white/15 bg-black/40 hover:border-white/30 hover:bg-white/[0.08]'
@@ -250,7 +247,7 @@ export function WorkoutScheduleSection({
                   )}
                 </div>
 
-                <p className="mt-2 text-[11px] font-semibold text-brand-300">
+                <p className="text-brand-300 mt-2 text-[11px] font-semibold">
                   Day {session.dayNumber}
                 </p>
                 <p className="mt-0.5 line-clamp-2 text-xs font-medium text-white">

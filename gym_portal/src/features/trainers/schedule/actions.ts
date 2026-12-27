@@ -97,7 +97,8 @@ export async function saveAppointmentAction(args: {
   try {
     const ctx = await context(args.locale);
     const input = readAppointmentInput(args.input);
-    const id = typeof args.appointmentId === 'string' && args.appointmentId ? args.appointmentId : null;
+    const id =
+      typeof args.appointmentId === 'string' && args.appointmentId ? args.appointmentId : null;
     const result = id
       ? await updateScheduledAppointment(ctx, id, input)
       : await createScheduledAppointment(ctx, input);

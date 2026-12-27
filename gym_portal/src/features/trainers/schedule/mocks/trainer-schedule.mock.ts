@@ -239,7 +239,16 @@ function seedAvailability(trainerId: string, gymId: string): AvailabilitySlot[] 
     slot('av-114', 0, '00:00', '23:59', 'Bole Main Branch', false, 'Day Off (Rest Day)'),
 
     // Out-of-scope trainer availability
-    slot('av-901', 1, '09:00', '12:00', 'Bole Main Branch', true, undefined, 'demo-user-other-trainer'),
+    slot(
+      'av-901',
+      1,
+      '09:00',
+      '12:00',
+      'Bole Main Branch',
+      true,
+      undefined,
+      'demo-user-other-trainer'
+    ),
   ];
 }
 
@@ -248,8 +257,9 @@ export function mockScheduleStore(
   gymId: string,
   todayIso: string
 ): ScheduleStore {
-  const all = ((globalThis as { __mockTrainerSchedule?: Map<string, ScheduleStore> })
-    .__mockTrainerSchedule ??= new Map());
+  const all = ((
+    globalThis as { __mockTrainerSchedule?: Map<string, ScheduleStore> }
+  ).__mockTrainerSchedule ??= new Map());
   const key = `${trainerId}:${gymId}`;
   let store = all.get(key);
   if (!store) {

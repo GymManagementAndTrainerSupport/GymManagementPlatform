@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  CalendarIcon,
-  ChevronRightIcon,
-  ClockIcon,
-  MapPinIcon,
-  PlusIcon,
-} from '@/shared/ui/icons';
+import { CalendarIcon, ChevronRightIcon, ClockIcon, MapPinIcon, PlusIcon } from '@/shared/ui/icons';
 import { quietButton } from '../../members/components/styles';
 import {
   addDaysIso,
@@ -165,7 +159,10 @@ export function ScheduleCalendar({
                       {slot.startTime}–{slot.endTime}
                     </span>{' '}
                     <span className="text-white/70">
-                      · {slot.isAvailable ? `Available (${slot.branchName})` : `Unavailable${slot.label ? ` · ${slot.label}` : ''}`}
+                      ·{' '}
+                      {slot.isAvailable
+                        ? `Available (${slot.branchName})`
+                        : `Unavailable${slot.label ? ` · ${slot.label}` : ''}`}
                     </span>
                   </li>
                 ))}

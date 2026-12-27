@@ -1,5 +1,8 @@
 import { Suspense } from 'react';
-import { TrainingPlansContent, TrainingPlansSkeleton } from '@/features/trainers/training-plans/components/training-plans';
+import {
+  TrainingPlansContent,
+  TrainingPlansSkeleton,
+} from '@/features/trainers/training-plans/components/training-plans';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default function Page({

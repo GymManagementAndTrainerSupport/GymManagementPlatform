@@ -24,8 +24,7 @@ export function ProgressOverview({
   const cards = [
     {
       label: 'Workout Completion',
-      value:
-        overview.completionRatePercent !== null ? `${overview.completionRatePercent}%` : '—',
+      value: overview.completionRatePercent !== null ? `${overview.completionRatePercent}%` : '—',
       subtext:
         overview.scheduledWorkouts > 0
           ? `${overview.completedWorkouts} of ${overview.scheduledWorkouts} logged sessions completed`
@@ -72,7 +71,7 @@ export function ProgressOverview({
         {cards.map(({ label, value, subtext, icon: Icon }) => (
           <div
             key={label}
-            className="border border-white/20 bg-white/10 p-4 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/15 ring-inset backdrop-blur-md"
+            className="border border-white/20 bg-white/10 p-4 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/15 backdrop-blur-md ring-inset"
           >
             <div className="flex items-start justify-between gap-2">
               <p className="text-[11px] font-semibold tracking-[0.08em] text-white/65 uppercase">

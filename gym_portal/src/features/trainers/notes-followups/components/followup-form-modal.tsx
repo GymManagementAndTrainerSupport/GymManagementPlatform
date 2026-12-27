@@ -41,7 +41,7 @@ export function FollowUpFormModal({
     editing?.memberId ??
       (defaultMemberId && members.some((m) => m.id === defaultMemberId)
         ? defaultMemberId
-        : members[0]?.id ?? '')
+        : (members[0]?.id ?? ''))
   );
   const [dueDate, setDueDate] = useState(editing?.dueDate ?? todayDate);
   const [reason, setReason] = useState(editing?.reason ?? '');

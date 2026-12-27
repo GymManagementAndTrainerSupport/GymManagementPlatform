@@ -1,8 +1,5 @@
 import { AppointmentStatusBadge } from '@/shared/layout/portal/appointment-status-badge';
-import {
-  APPOINTMENT_STATUS_META,
-  APPOINTMENT_TYPE_LABELS,
-} from '@/shared/utils/appointment-meta';
+import { APPOINTMENT_STATUS_META, APPOINTMENT_TYPE_LABELS } from '@/shared/utils/appointment-meta';
 
 export { APPOINTMENT_STATUS_META, APPOINTMENT_TYPE_LABELS, AppointmentStatusBadge };
 

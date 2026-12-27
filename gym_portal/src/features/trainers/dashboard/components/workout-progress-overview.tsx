@@ -52,7 +52,7 @@ export function WorkoutProgressOverview({
           <Link
             key={member.memberId}
             href={`/${locale}/trainer/progress?memberId=${encodeURIComponent(member.memberId)}`}
-            className="focus-visible:outline-brand-600 rounded-lg border border-zinc-200 bg-zinc-50/50 p-3.5 motion-safe:transition-colors hover:border-zinc-300 hover:bg-white focus-visible:outline-2"
+            className="focus-visible:outline-brand-600 rounded-lg border border-zinc-200 bg-zinc-50/50 p-3.5 hover:border-zinc-300 hover:bg-white focus-visible:outline-2 motion-safe:transition-colors"
           >
             <div className="flex items-baseline justify-between gap-2">
               <p className="truncate text-sm font-semibold text-zinc-950">{member.memberName}</p>

@@ -125,7 +125,7 @@ export function TrendLineChart({
     }
   }
 
-  const activePoint = hoveredId ? coords.find((c) => c.id === hoveredId) ?? null : null;
+  const activePoint = hoveredId ? (coords.find((c) => c.id === hoveredId) ?? null) : null;
   const tokens = ACCENT_TOKENS[accent];
   const unitSuffix = unit === '%' ? '%' : ` ${unit}`;
 

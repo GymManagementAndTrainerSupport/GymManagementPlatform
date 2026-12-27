@@ -114,7 +114,12 @@ describe('member progress metrics & service (sample data)', () => {
       ctx,
       'mem-101',
       added.record.id,
-      { recordedDate: '2026-12-24', weightKg: 64.1, bodyFatPercent: 22.6, notes: 'Corrected scale' },
+      {
+        recordedDate: '2026-12-24',
+        weightKg: 64.1,
+        bodyFatPercent: 22.6,
+        notes: 'Corrected scale',
+      },
       '30d',
       fixedNow
     );

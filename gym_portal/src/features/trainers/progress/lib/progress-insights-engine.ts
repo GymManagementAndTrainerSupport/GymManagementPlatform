@@ -81,9 +81,15 @@ export function analyzeMemberProgressForInsights({
   const attendanceDropped = priorVisits > 0 && latestVisits < priorVisits * 0.7;
   const attendanceIncreased = priorVisits > 0 && latestVisits > priorVisits * 1.25;
   const completionDropped =
-    earlierRate !== null && latestRate !== null && workoutLogsNewestFirst.length >= 4 && latestRate < earlierRate;
+    earlierRate !== null &&
+    latestRate !== null &&
+    workoutLogsNewestFirst.length >= 4 &&
+    latestRate < earlierRate;
   const completionImproved =
-    earlierRate !== null && latestRate !== null && workoutLogsNewestFirst.length >= 4 && latestRate > earlierRate;
+    earlierRate !== null &&
+    latestRate !== null &&
+    workoutLogsNewestFirst.length >= 4 &&
+    latestRate > earlierRate;
 
   if (attendanceDropped || completionDropped) {
     insights.push({

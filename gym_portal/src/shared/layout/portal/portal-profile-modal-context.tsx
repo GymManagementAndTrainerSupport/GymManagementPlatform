@@ -33,9 +33,7 @@ export function PortalProfileModalProvider({
   }, []);
 
   return (
-    <PortalProfileModalContext.Provider
-      value={{ open, openProfileModal, closeProfileModal }}
-    >
+    <PortalProfileModalContext.Provider value={{ open, openProfileModal, closeProfileModal }}>
       {children}
     </PortalProfileModalContext.Provider>
   );

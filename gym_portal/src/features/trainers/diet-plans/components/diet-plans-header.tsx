@@ -8,13 +8,7 @@ import { primaryButton } from './diet-plan-status';
  * Diet Plans header with manual plan creation and a clearly separated entry point to the
  * AI Diet Plan Generator (subject to package permissions and usage limits; Coming Soon).
  */
-export function DietPlansHeader({
-  locale,
-  canCreate,
-}: {
-  locale: Locale;
-  canCreate: boolean;
-}) {
+export function DietPlansHeader({ locale, canCreate }: { locale: Locale; canCreate: boolean }) {
   return (
     <>
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

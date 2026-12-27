@@ -3,10 +3,7 @@
 import { isMockDataEnabled } from '@/shared/lib/mock-data';
 import { retrieveGymKnowledge } from '../lib/knowledge-retrieval';
 import { getMockGymKnowledgeDocuments } from '../mocks/gym-knowledge-base.mock';
-import type {
-  AssistantLanguage,
-  RetrievedKnowledgeSource,
-} from '../types/member-assistant.types';
+import type { AssistantLanguage, RetrievedKnowledgeSource } from '../types/member-assistant.types';
 
 export class MemberKnowledgeRetrievalError extends Error {
   constructor(message = 'Knowledge retrieval service is temporarily unavailable.') {
@@ -47,9 +44,7 @@ export async function searchMemberGymKnowledge(options: {
   maxResults?: number;
 }): Promise<RetrievedKnowledgeSource[]> {
   if (!isMockDataEnabled()) {
-    throw new MemberKnowledgeRetrievalError(
-      'Backend RAG knowledge service is not connected yet.'
-    );
+    throw new MemberKnowledgeRetrievalError('Backend RAG knowledge service is not connected yet.');
   }
 
   const docs = getMockGymKnowledgeDocuments({

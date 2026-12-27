@@ -71,7 +71,9 @@ export function MeasurementHistoryTrigger({
   const getPrev = usePreviousLookup(allMeasurementsNewestFirst);
   const latest = measurementsInRange[0] ?? null;
   const prev = latest ? getPrev(latest) : null;
-  const latestWeightDelta = latest ? computeRecordDelta(latest.weightKg, prev?.weightKg ?? null) : null;
+  const latestWeightDelta = latest
+    ? computeRecordDelta(latest.weightKg, prev?.weightKg ?? null)
+    : null;
   const totalCount = measurementsInRange.length;
 
   return (
@@ -99,20 +101,24 @@ export function MeasurementHistoryTrigger({
               <span>Latest: {formatShortDate(latest.recordedAt, locale)}</span>
               {latest.weightKg !== null && (
                 <>
-                  <span aria-hidden="true" className="text-white/35">·</span>
+                  <span aria-hidden="true" className="text-white/35">
+                    ·
+                  </span>
                   <span className="font-medium text-white">{fmtMetric(latest.weightKg, 'kg')}</span>
-                  {latestWeightDelta !== null && (
-                    <DeltaBadge delta={latestWeightDelta} unit="kg" />
-                  )}
+                  {latestWeightDelta !== null && <DeltaBadge delta={latestWeightDelta} unit="kg" />}
                 </>
               )}
               {latest.bodyFatPercent !== null && (
                 <>
-                  <span aria-hidden="true" className="text-white/35">·</span>
+                  <span aria-hidden="true" className="text-white/35">
+                    ·
+                  </span>
                   <span>{fmtMetric(latest.bodyFatPercent, '%')} body fat</span>
                 </>
               )}
-              <span aria-hidden="true" className="text-white/35">·</span>
+              <span aria-hidden="true" className="text-white/35">
+                ·
+              </span>
               <RecorderTag role={latest.recordedByRole} />
             </div>
           ) : (
@@ -124,7 +130,7 @@ export function MeasurementHistoryTrigger({
 
         <ChevronRightIcon
           strokeWidth={2}
-          className="group-hover:text-brand-300 size-6 shrink-0 text-white/75 group-hover:translate-x-1 sm:size-7 motion-safe:transition-all"
+          className="group-hover:text-brand-300 size-6 shrink-0 text-white/75 group-hover:translate-x-1 motion-safe:transition-all sm:size-7"
         />
       </button>
     </section>

@@ -10,7 +10,11 @@ import type {
 const BASE_BACKOFF_MS = 1000;
 const MAX_BACKOFF_MS = 30_000;
 
-function resolveWsUrl(viewerId: string, viewerRole: MessageSenderRole, gymId: string): string | null {
+function resolveWsUrl(
+  viewerId: string,
+  viewerRole: MessageSenderRole,
+  gymId: string
+): string | null {
   const base = process.env.NEXT_PUBLIC_WS_URL;
   if (!base) return null;
   const separator = base.includes('?') ? '&' : '?';

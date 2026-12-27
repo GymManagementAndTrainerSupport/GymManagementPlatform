@@ -1,10 +1,6 @@
 import { Suspense } from 'react';
-import {
-  MemberDashboardContent,
-} from '@/features/members/dashboard/components/member-dashboard';
-import {
-  MemberDashboardSkeleton,
-} from '@/features/members/dashboard/components/member-dashboard-skeleton';
+import { MemberDashboardContent } from '@/features/members/dashboard/components/member-dashboard';
+import { MemberDashboardSkeleton } from '@/features/members/dashboard/components/member-dashboard-skeleton';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

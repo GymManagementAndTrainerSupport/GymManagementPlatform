@@ -1,10 +1,11 @@
 import { Suspense } from 'react';
-import { DietPlanFormContent, DietPlansSkeleton } from '@/features/trainers/diet-plans/components/diet-plans';
+import {
+  DietPlanFormContent,
+  DietPlansSkeleton,
+} from '@/features/trainers/diet-plans/components/diet-plans';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
-export default function Page({
-  params,
-}: PageProps<'/[locale]/trainer/diet-plans/[planId]/edit'>) {
+export default function Page({ params }: PageProps<'/[locale]/trainer/diet-plans/[planId]/edit'>) {
   return (
     <Suspense fallback={<DietPlansSkeleton />}>
       <Content params={params} />

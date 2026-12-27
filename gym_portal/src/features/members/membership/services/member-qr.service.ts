@@ -214,7 +214,10 @@ export function verifyMemberQrPayload(
 
   // Step 3: Active today
   const membershipExpiredByDate = Date.parse(matchedRecord.expiresAt) < referenceDate.getTime();
-  if (matchedRecord.status === 'EXPIRED' || (matchedRecord.status === 'ACTIVE' && membershipExpiredByDate)) {
+  if (
+    matchedRecord.status === 'EXPIRED' ||
+    (matchedRecord.status === 'ACTIVE' && membershipExpiredByDate)
+  ) {
     checks.push({
       step: '3. Active membership today',
       passed: false,

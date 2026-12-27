@@ -282,7 +282,7 @@ export function MembershipRenewalSection({
               </div>
               <div className="flex justify-between gap-4 border-t border-white/15 pt-2.5">
                 <dt className="text-white/65">Total Due</dt>
-                <dd className="text-base font-bold text-brand-300 tabular-nums">
+                <dd className="text-brand-300 text-base font-bold tabular-nums">
                   {formatPrice(selectedPlan.feeAmount, selectedPlan.currency, locale)}
                 </dd>
               </div>

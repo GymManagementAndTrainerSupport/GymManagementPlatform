@@ -15,12 +15,15 @@ import type {
 } from './types/trainer-messages.types';
 
 export type LoadMessagesActionResult =
-  | { ok: true; page: MessagesPageResult; readAt: string | null }
-  | { ok: false; message: string };
+  { ok: true; page: MessagesPageResult; readAt: string | null } | { ok: false; message: string };
 
 export type SendMessageActionResult =
   | { ok: true; message: ChatMessage; conversation: ConversationSummary }
-  | { ok: false; reason: 'invalid' | 'not_found' | 'assignment_ended' | 'unavailable'; error: string };
+  | {
+      ok: false;
+      reason: 'invalid' | 'not_found' | 'assignment_ended' | 'unavailable';
+      error: string;
+    };
 
 const str = (value: unknown, max = 2500) => (typeof value === 'string' ? value.slice(0, max) : '');
 
@@ -39,7 +42,8 @@ export async function loadConversationMessagesAction(args: {
   try {
     const ctx = await trainerContext(args.locale);
     const conversationId = str(args.conversationId, 64);
-    const beforeId = typeof args.beforeId === 'string' && args.beforeId ? str(args.beforeId, 64) : null;
+    const beforeId =
+      typeof args.beforeId === 'string' && args.beforeId ? str(args.beforeId, 64) : null;
 
     let readAt: string | null = null;
     if (args.markAsRead && !beforeId) {

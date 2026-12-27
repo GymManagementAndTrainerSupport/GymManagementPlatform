@@ -109,9 +109,9 @@ describe('notifications service and swipe rules', () => {
     expect(
       resolveSwipeDismissDirection({ offsetX: -50, containerWidth: 340, velocityX: -0.7 })
     ).toBe('left');
-    expect(
-      resolveSwipeDismissDirection({ offsetX: 50, containerWidth: 340, velocityX: 0.7 })
-    ).toBe('right');
+    expect(resolveSwipeDismissDirection({ offsetX: 50, containerWidth: 340, velocityX: 0.7 })).toBe(
+      'right'
+    );
   });
 
   it('handles pure transition helpers cleanly including unknown IDs', async () => {

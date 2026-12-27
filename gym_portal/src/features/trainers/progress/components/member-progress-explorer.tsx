@@ -153,8 +153,7 @@ export function MemberProgressExplorer({
     }
   };
 
-  const activeMember =
-    detail?.member ?? members.find((m) => m.id === selectedMemberId) ?? null;
+  const activeMember = detail?.member ?? members.find((m) => m.id === selectedMemberId) ?? null;
 
   const hasAnyProgress =
     !!detail && (detail.measurements.length > 0 || detail.workoutLogs.length > 0);
@@ -169,11 +168,7 @@ export function MemberProgressExplorer({
           </p>
         </div>
 
-        <MemberProgressList
-          locale={locale}
-          members={members}
-          onSelectMember={handleSelectMember}
-        />
+        <MemberProgressList locale={locale} members={members} onSelectMember={handleSelectMember} />
       </div>
     );
   }
@@ -213,9 +208,7 @@ export function MemberProgressExplorer({
                   Fitness goal
                 </dt>
                 <dd className="mt-0.5 text-white">
-                  {activeMember.fitnessGoal ?? (
-                    <span className="text-white/45">Not set yet</span>
-                  )}
+                  {activeMember.fitnessGoal ?? <span className="text-white/45">Not set yet</span>}
                 </dd>
               </div>
               <div>

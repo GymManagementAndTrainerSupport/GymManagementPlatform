@@ -54,7 +54,9 @@ export function MembersRequiringAttention({
           <div className="border-brand-500/25 bg-brand-400/15 text-brand-700 mx-auto grid size-11 place-items-center rounded-lg border">
             <UserCheckIcon className="size-5" />
           </div>
-          <p className="mt-3 text-sm font-semibold text-zinc-900">All assigned members are on track</p>
+          <p className="mt-3 text-sm font-semibold text-zinc-900">
+            All assigned members are on track
+          </p>
           <p className="mt-1 text-xs text-zinc-500">
             None of your assigned clients currently meet the follow-up alert criteria.
           </p>
@@ -72,7 +74,9 @@ export function MembersRequiringAttention({
                     {member.initials}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-zinc-950">{member.fullName}</p>
+                    <p className="truncate text-sm font-semibold text-zinc-950">
+                      {member.fullName}
+                    </p>
                     <p className="text-xs text-zinc-500">{member.branchName}</p>
                   </div>
                 </div>
@@ -100,7 +104,8 @@ export function MembersRequiringAttention({
               <p className="mt-2 text-xs text-zinc-500">
                 Last check-in:{' '}
                 <span className="font-medium text-zinc-700">
-                  {member.daysSinceLastCheckIn} {member.daysSinceLastCheckIn === 1 ? 'day' : 'days'} ago
+                  {member.daysSinceLastCheckIn} {member.daysSinceLastCheckIn === 1 ? 'day' : 'days'}{' '}
+                  ago
                 </span>
                 {member.consecutiveMissedSessions > 0 && (
                   <>

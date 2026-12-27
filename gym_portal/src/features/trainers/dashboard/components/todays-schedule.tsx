@@ -108,7 +108,7 @@ export function TodaysSchedule({
                     className={`shrink-0 rounded-lg border px-2.5 py-1.5 text-center font-mono text-xs tabular-nums ${
                       status.isUpcoming
                         ? 'border-brand-500/25 bg-brand-400/10 text-brand-800 font-bold'
-                        : 'border-zinc-200 bg-zinc-100 text-zinc-500 font-medium'
+                        : 'border-zinc-200 bg-zinc-100 font-medium text-zinc-500'
                     }`}
                   >
                     {apt.startTime}

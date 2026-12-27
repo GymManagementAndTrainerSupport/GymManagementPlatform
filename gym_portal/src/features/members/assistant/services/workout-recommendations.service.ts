@@ -5,7 +5,10 @@ import { createMockActiveWorkoutPlan } from '@/features/members/training/mocks/w
 import { upsertMemberSubmittedAiDraft } from '@/features/trainers/training-plans/mocks/ai-drafts.mock';
 import { ensureMemberPlanForDraftApproval } from '@/features/trainers/training-plans/mocks/training-plans.mock';
 import type { AiDraft } from '@/features/trainers/training-plans/types/ai-drafts.types';
-import type { WorkoutExercise, WorkoutPlan } from '@/features/trainers/training-plans/types/training-plans.types';
+import type {
+  WorkoutExercise,
+  WorkoutPlan,
+} from '@/features/trainers/training-plans/types/training-plans.types';
 import { isMockDataEnabled } from '@/shared/lib/mock-data';
 import { computeAdaptiveWorkoutRecommendation } from '../lib/adaptive-recommendations';
 import {
@@ -191,7 +194,11 @@ export async function submitPlanChangeDraftForTrainerApproval(options: {
   ensureMemberPlanForDraftApproval(trainerId, options.gymId, trainerPlanRecord);
 
   const proposedExercises: WorkoutExercise[] = baseExercises.map((ex, idx) => {
-    if (options.scenarioKey === 'FATIGUE_AND_INJURY' && ex.day === 1 && ex.exercise === 'Goblet Squat') {
+    if (
+      options.scenarioKey === 'FATIGUE_AND_INJURY' &&
+      ex.day === 1 &&
+      ex.exercise === 'Goblet Squat'
+    ) {
       return {
         id: `${draftId}-ex-${idx + 1}`,
         day: ex.day,

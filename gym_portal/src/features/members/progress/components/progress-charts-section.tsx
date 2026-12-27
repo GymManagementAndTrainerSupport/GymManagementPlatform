@@ -42,15 +42,15 @@ export function ProgressTrendsTrigger({
     () =>
       [...measurementsNewestFirst]
         .reverse()
-        .filter((r): r is MemberBodyMeasurementRecord & { weightKg: number } => r.weightKg !== null),
+        .filter(
+          (r): r is MemberBodyMeasurementRecord & { weightKg: number } => r.weightKg !== null
+        ),
     [measurementsNewestFirst]
   );
 
   const latestWeight = weightPoints[weightPoints.length - 1]?.weightKg ?? null;
   const weightDelta =
-    weightPoints.length >= 2
-      ? computeRecordDelta(latestWeight, weightPoints[0].weightKg)
-      : null;
+    weightPoints.length >= 2 ? computeRecordDelta(latestWeight, weightPoints[0].weightKg) : null;
   const weightDeltaText = formatRecordDelta(weightDelta, 'kg');
 
   const trackedExercises = exerciseSeries.filter((s) => s.sessionCount >= 2).length;
@@ -73,7 +73,9 @@ export function ProgressTrendsTrigger({
             <span>{PROGRESS_RANGE_LABELS[range]}</span>
             {latestWeight !== null && (
               <>
-                <span aria-hidden="true" className="text-white/35">·</span>
+                <span aria-hidden="true" className="text-white/35">
+                  ·
+                </span>
                 <span>
                   Weight:{' '}
                   <span className="font-medium text-white">{latestWeight.toFixed(1)} kg</span>
@@ -83,17 +85,18 @@ export function ProgressTrendsTrigger({
                 </span>
               </>
             )}
-            <span aria-hidden="true" className="text-white/35">·</span>
+            <span aria-hidden="true" className="text-white/35">
+              ·
+            </span>
             <span>
-              {trackedExercises}{' '}
-              {trackedExercises === 1 ? 'exercise' : 'exercises'} with trend data
+              {trackedExercises} {trackedExercises === 1 ? 'exercise' : 'exercises'} with trend data
             </span>
           </p>
         </div>
 
         <ChevronRightIcon
           strokeWidth={2}
-          className="group-hover:text-brand-300 size-6 shrink-0 text-white/75 group-hover:translate-x-1 sm:size-7 motion-safe:transition-all"
+          className="group-hover:text-brand-300 size-6 shrink-0 text-white/75 group-hover:translate-x-1 motion-safe:transition-all sm:size-7"
         />
       </button>
     </section>
@@ -125,7 +128,7 @@ function ProgressTrendsBody({
 
   const activeMetricKey: MeasurementMetricKey = availableMetrics.includes(selectedMetric)
     ? selectedMetric
-    : availableMetrics[0] ?? 'weightKg';
+    : (availableMetrics[0] ?? 'weightKg');
   const metricMeta = getMeasurementMetricMeta(activeMetricKey);
 
   const measurementPoints = useMemo<TrendChartPoint[]>(() => {
@@ -151,7 +154,9 @@ function ProgressTrendsBody({
   const measurementDeltaText = formatRecordDelta(measurementDelta, metricMeta.unit);
 
   const activeExercise =
-    exerciseSeries.find((s) => s.exerciseName === selectedExerciseName) ?? exerciseSeries[0] ?? null;
+    exerciseSeries.find((s) => s.exerciseName === selectedExerciseName) ??
+    exerciseSeries[0] ??
+    null;
 
   const exerciseChartPoints = useMemo<TrendChartPoint[]>(() => {
     if (!activeExercise) return [];
@@ -206,43 +211,41 @@ function ProgressTrendsBody({
         </div>
 
         {/* Active value & period change */}
-        {isMeasurements ? (
-          measurementPoints.length > 0 && (
-            <div className="text-right">
-              <p className="text-sm font-semibold text-white tabular-nums">
-                {measurementPoints[measurementPoints.length - 1].value}
-                {metricMeta.unit === '%' ? '%' : ` ${metricMeta.unit}`}
-              </p>
-              {measurementDeltaText && (
-                <p className="text-brand-300 text-xs font-medium tabular-nums">
-                  {measurementDeltaText}
+        {isMeasurements
+          ? measurementPoints.length > 0 && (
+              <div className="text-right">
+                <p className="text-sm font-semibold text-white tabular-nums">
+                  {measurementPoints[measurementPoints.length - 1].value}
+                  {metricMeta.unit === '%' ? '%' : ` ${metricMeta.unit}`}
                 </p>
-              )}
-            </div>
-          )
-        ) : (
-          activeExercise &&
-          activeExercise.latestValue !== null && (
-            <div className="text-right">
-              <p className="text-sm font-semibold text-white tabular-nums">
-                {activeExercise.latestValue} {activeExercise.unit}
-              </p>
-              {exerciseDeltaText && (
-                <p
-                  className={`text-xs font-medium tabular-nums ${
-                    (activeExercise.deltaValue ?? 0) > 0
-                      ? 'text-brand-300'
-                      : (activeExercise.deltaValue ?? 0) < 0
-                        ? 'text-amber-200'
-                        : 'text-white/65'
-                  }`}
-                >
-                  {exerciseDeltaText}
+                {measurementDeltaText && (
+                  <p className="text-brand-300 text-xs font-medium tabular-nums">
+                    {measurementDeltaText}
+                  </p>
+                )}
+              </div>
+            )
+          : activeExercise &&
+            activeExercise.latestValue !== null && (
+              <div className="text-right">
+                <p className="text-sm font-semibold text-white tabular-nums">
+                  {activeExercise.latestValue} {activeExercise.unit}
                 </p>
-              )}
-            </div>
-          )
-        )}
+                {exerciseDeltaText && (
+                  <p
+                    className={`text-xs font-medium tabular-nums ${
+                      (activeExercise.deltaValue ?? 0) > 0
+                        ? 'text-brand-300'
+                        : (activeExercise.deltaValue ?? 0) < 0
+                          ? 'text-amber-200'
+                          : 'text-white/65'
+                    }`}
+                  >
+                    {exerciseDeltaText}
+                  </p>
+                )}
+              </div>
+            )}
       </div>
 
       {/* Sub-metric or Exercise Pills */}
@@ -412,7 +415,8 @@ export function ProgressTrendsModal({
               Progress Trends
             </h2>
             <p className="mt-0.5 text-xs text-white/65">
-              Compare body measurement changes and exercise working load across {PROGRESS_RANGE_LABELS[range].toLowerCase()}.
+              Compare body measurement changes and exercise working load across{' '}
+              {PROGRESS_RANGE_LABELS[range].toLowerCase()}.
             </p>
           </div>
           <button

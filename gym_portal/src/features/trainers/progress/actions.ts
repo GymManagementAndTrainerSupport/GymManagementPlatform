@@ -20,8 +20,7 @@ import type { AiProgressInsightsResponse } from './types/ai-progress-insights.ty
 import type { MemberProgressDetail, ProgressTimeRange } from './types/member-progress.types';
 
 export type MemberProgressActionResult =
-  | { ok: true; detail: MemberProgressDetail }
-  | { ok: false; message: string };
+  { ok: true; detail: MemberProgressDetail } | { ok: false; message: string };
 
 const RANGES: ProgressTimeRange[] = ['30d', '90d', 'all'];
 const normalizeRange = (raw: unknown): ProgressTimeRange =>

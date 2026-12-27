@@ -64,7 +64,10 @@ export function DietPlanView({ locale, plan }: { locale: Locale; plan: DietPlan 
               </dt>
               <dd className="mt-0.5 text-white">
                 {formatDietPlanDate(plan.createdAt)}
-                <span className="text-white/50"> · updated {formatDietPlanDate(plan.updatedAt)}</span>
+                <span className="text-white/50">
+                  {' '}
+                  · updated {formatDietPlanDate(plan.updatedAt)}
+                </span>
               </dd>
             </div>
           </dl>

@@ -34,12 +34,15 @@ type InboxState = {
 };
 
 export type LoadSharedMessagesActionResult =
-  | { ok: true; page: MessagesPageResult; readAt: string | null }
-  | { ok: false; message: string };
+  { ok: true; page: MessagesPageResult; readAt: string | null } | { ok: false; message: string };
 
 export type SendSharedMessageActionResult =
   | { ok: true; message: ChatMessage; conversation: SharedConversationSummary }
-  | { ok: false; reason: 'invalid' | 'not_found' | 'assignment_ended' | 'unavailable'; error: string };
+  | {
+      ok: false;
+      reason: 'invalid' | 'not_found' | 'assignment_ended' | 'unavailable';
+      error: string;
+    };
 
 function ConnectionStatusFooter({
   status,
@@ -393,7 +396,9 @@ export function SharedMessagesWorkspace({
 
       setInbox((prev) => ({
         conversations: sortSharedConversations(
-          prev.conversations.map((conv) => (conv.id === conversationId ? result.conversation : conv))
+          prev.conversations.map((conv) =>
+            conv.id === conversationId ? result.conversation : conv
+          )
         ),
         messagesByConversation: {
           ...prev.messagesByConversation,

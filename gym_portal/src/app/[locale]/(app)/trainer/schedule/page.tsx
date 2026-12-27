@@ -1,11 +1,11 @@
 import { Suspense } from 'react';
-import { TrainerScheduleContent, TrainerScheduleSkeleton } from '@/features/trainers/schedule/components/trainer-schedule';
+import {
+  TrainerScheduleContent,
+  TrainerScheduleSkeleton,
+} from '@/features/trainers/schedule/components/trainer-schedule';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
-export default function Page({
-  params,
-  searchParams,
-}: PageProps<'/[locale]/trainer/schedule'>) {
+export default function Page({ params, searchParams }: PageProps<'/[locale]/trainer/schedule'>) {
   return (
     <Suspense fallback={<TrainerScheduleSkeleton />}>
       <Content params={params} searchParams={searchParams} />
@@ -13,10 +13,7 @@ export default function Page({
   );
 }
 
-async function Content({
-  params,
-  searchParams,
-}: PageProps<'/[locale]/trainer/schedule'>) {
+async function Content({ params, searchParams }: PageProps<'/[locale]/trainer/schedule'>) {
   const { locale: raw } = await params;
   const { tab, appointmentId } = await searchParams;
   return (

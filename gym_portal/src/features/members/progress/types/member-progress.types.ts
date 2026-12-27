@@ -3,13 +3,7 @@ import type { ProgressTimeRange } from '@/shared/utils/progress-metrics';
 export type { ProgressTimeRange };
 
 export type MeasurementMetricKey =
-  | 'weightKg'
-  | 'bodyFatPercent'
-  | 'waistCm'
-  | 'chestCm'
-  | 'hipsCm'
-  | 'armCm'
-  | 'thighCm';
+  'weightKg' | 'bodyFatPercent' | 'waistCm' | 'chestCm' | 'hipsCm' | 'armCm' | 'thighCm';
 
 export type MeasurementRecorderRole = 'TRAINER' | 'MEMBER';
 
@@ -145,5 +139,4 @@ export type RecordMeasurementInput = {
 };
 
 export type RecordMeasurementResult =
-  | { ok: true; record: MemberBodyMeasurementRecord }
-  | { ok: false; message: string };
+  { ok: true; record: MemberBodyMeasurementRecord } | { ok: false; message: string };

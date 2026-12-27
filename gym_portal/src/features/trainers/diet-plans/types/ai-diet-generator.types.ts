@@ -82,10 +82,7 @@ export type GenerateDietDraftResult =
 
 /** Development samples only: simulate how the backend handles AI errors or quota limits. */
 export type SimulatedDietOutcome =
-  | 'success'
-  | 'AI_UNAVAILABLE'
-  | 'QUOTA_EXCEEDED'
-  | 'INVALID_OUTPUT';
+  'success' | 'AI_UNAVAILABLE' | 'QUOTA_EXCEEDED' | 'INVALID_OUTPUT';
 
 export type DietAiPayloadPreview = {
   feature: 'diet_plan_generator';

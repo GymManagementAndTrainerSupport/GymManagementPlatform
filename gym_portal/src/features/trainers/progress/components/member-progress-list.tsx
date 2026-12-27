@@ -28,10 +28,7 @@ export function MemberProgressList({
   const [branch, setBranch] = useState('all');
   const [planFilter, setPlanFilter] = useState<'all' | 'with-plan' | 'without-plan'>('all');
 
-  const branches = useMemo(
-    () => [...new Set(members.map((m) => m.branchName))].sort(),
-    [members]
-  );
+  const branches = useMemo(() => [...new Set(members.map((m) => m.branchName))].sort(), [members]);
 
   const visible = useMemo(() => {
     const term = search.trim().toLowerCase();

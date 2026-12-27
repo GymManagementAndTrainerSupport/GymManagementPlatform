@@ -119,16 +119,7 @@ function seed(trainerId: string, gymId: string): DietPlan[] {
           58,
           20,
         ],
-        [
-          1,
-          'SNACK',
-          'Plain yogurt with mixed nuts',
-          '200 g yogurt, 20 g almonds',
-          280,
-          14,
-          14,
-          16,
-        ],
+        [1, 'SNACK', 'Plain yogurt with mixed nuts', '200 g yogurt, 20 g almonds', 280, 14, 14, 16],
         [
           2,
           'BREAKFAST',

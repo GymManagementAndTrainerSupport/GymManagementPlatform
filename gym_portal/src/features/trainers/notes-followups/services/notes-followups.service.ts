@@ -36,9 +36,7 @@ import type {
 //   PATCH  /trainer/follow-ups/{id}/status -> { status: FollowUpTaskStatus } -> FollowUpTask
 
 export class NotesFollowUpsUnavailableError extends Error {
-  constructor(
-    message = 'Client Notes & Follow-ups is not connected to a live backend API yet.'
-  ) {
+  constructor(message = 'Client Notes & Follow-ups is not connected to a live backend API yet.') {
     super(message);
     this.name = 'NotesFollowUpsUnavailableError';
   }
@@ -102,7 +100,7 @@ export async function getClientNote(
 ): Promise<{ note: ClientNote | null; member: NotesMemberOption | null }> {
   const data = await getNotesFollowUpsData(ctx, referenceDate);
   const note = data.notes.find((n) => n.id === noteId) ?? null;
-  const member = note ? data.members.find((m) => m.id === note.memberId) ?? null : null;
+  const member = note ? (data.members.find((m) => m.id === note.memberId) ?? null) : null;
   return { note, member };
 }
 

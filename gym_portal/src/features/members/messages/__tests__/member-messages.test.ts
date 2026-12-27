@@ -26,9 +26,9 @@ describe('Member Portal — Messages (unified service & shared rules)', () => {
     const inbox = await getMemberMessagesInbox(ctx, { referenceDate: fixedNow });
 
     expect(inbox.conversations.length).toBeGreaterThanOrEqual(3);
-    expect(inbox.conversations.every((c) => c.memberId === ctx.memberId && c.gymId === ctx.gymId)).toBe(
-      true
-    );
+    expect(
+      inbox.conversations.every((c) => c.memberId === ctx.memberId && c.gymId === ctx.gymId)
+    ).toBe(true);
     expect(inbox.conversations.map((c) => c.id)).not.toContain('conv-mbr-other');
     expect(inbox.conversations.map((c) => c.id)).not.toContain('conv-101');
 

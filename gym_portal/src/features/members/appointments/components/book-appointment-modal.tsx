@@ -54,12 +54,8 @@ export function BookAppointmentModal({
   const titleId = useId();
   const isReschedule = rescheduling !== null;
 
-  const [trainerId, setTrainerId] = useState(
-    rescheduling?.trainerId ?? trainers[0]?.id ?? ''
-  );
-  const [type, setType] = useState<AppointmentType>(
-    rescheduling?.type ?? 'TRAINING_SESSION'
-  );
+  const [trainerId, setTrainerId] = useState(rescheduling?.trainerId ?? trainers[0]?.id ?? '');
+  const [type, setType] = useState<AppointmentType>(rescheduling?.type ?? 'TRAINING_SESSION');
   const initialDuration = rescheduling
     ? Math.max(
         30,
@@ -69,15 +65,12 @@ export function BookAppointmentModal({
   const [durationMinutes, setDurationMinutes] = useState<number>(initialDuration);
   const [durationTouched, setDurationTouched] = useState<boolean>(isReschedule);
 
-  const selectedTrainer =
-    trainers.find((t) => t.id === trainerId) ?? trainers[0] ?? null;
+  const selectedTrainer = trainers.find((t) => t.id === trainerId) ?? trainers[0] ?? null;
 
   const [branchName, setBranchName] = useState(
     rescheduling?.branchName ?? selectedTrainer?.branchNames[0] ?? 'Bole Main Branch'
   );
-  const [date, setDate] = useState(
-    rescheduling?.date ?? addDaysIso(todayDate, 2)
-  );
+  const [date, setDate] = useState(rescheduling?.date ?? addDaysIso(todayDate, 2));
   const [memberNote, setMemberNote] = useState(rescheduling?.memberNote ?? '');
 
   const availableSlots = useMemo(() => {
@@ -409,11 +402,7 @@ export function BookAppointmentModal({
             disabled={pending || !hasActiveMembership || !activeSlot}
             className={`${portalPrimaryButton} rounded`}
           >
-            {pending
-              ? 'Submitting…'
-              : isReschedule
-                ? 'Request Reschedule'
-                : 'Request Appointment'}
+            {pending ? 'Submitting…' : isReschedule ? 'Request Reschedule' : 'Request Appointment'}
           </button>
         </div>
       </form>

@@ -198,43 +198,45 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
                             )}
                           </div>
                         </td>
-                      <td className={`${cell} px-2.5 py-3 text-sm text-white/85`}>
-                        {plan.memberName}
-                      </td>
-                      <td
-                        className={`${cell} hidden px-2.5 py-3 text-sm whitespace-nowrap text-white/85 lg:table-cell`}
-                      >
-                        {trainingDays(plan)} {trainingDays(plan) === 1 ? 'day' : 'days'} ·{' '}
-                        {plan.exercises.length} exercises
-                      </td>
-                      <td className={`${cell} px-2.5 py-3 text-sm whitespace-nowrap text-white/85`}>
-                        {formatPlanDate(plan.createdAt)}
-                      </td>
-                      <td className={`${cell} px-2.5 py-3`}>
-                        <PlanStatus status={plan.status} />
-                      </td>
-                      <td className={`${cell} px-3.5 py-3`}>
-                        <div className="flex justify-end gap-2">
-                          {plan.status !== 'ARCHIVED' && (
+                        <td className={`${cell} px-2.5 py-3 text-sm text-white/85`}>
+                          {plan.memberName}
+                        </td>
+                        <td
+                          className={`${cell} hidden px-2.5 py-3 text-sm whitespace-nowrap text-white/85 lg:table-cell`}
+                        >
+                          {trainingDays(plan)} {trainingDays(plan) === 1 ? 'day' : 'days'} ·{' '}
+                          {plan.exercises.length} exercises
+                        </td>
+                        <td
+                          className={`${cell} px-2.5 py-3 text-sm whitespace-nowrap text-white/85`}
+                        >
+                          {formatPlanDate(plan.createdAt)}
+                        </td>
+                        <td className={`${cell} px-2.5 py-3`}>
+                          <PlanStatus status={plan.status} />
+                        </td>
+                        <td className={`${cell} px-3.5 py-3`}>
+                          <div className="flex justify-end gap-2">
+                            {plan.status !== 'ARCHIVED' && (
+                              <Link
+                                href={plansPath(locale, `/${plan.id}/edit`)}
+                                className={rowLink}
+                                aria-label={`Edit ${plan.title}`}
+                              >
+                                Edit
+                              </Link>
+                            )}
                             <Link
-                              href={plansPath(locale, `/${plan.id}/edit`)}
+                              href={plansPath(locale, `/${plan.id}`)}
                               className={rowLink}
-                              aria-label={`Edit ${plan.title}`}
+                              aria-label={`View ${plan.title}`}
                             >
-                              Edit
+                              View
+                              <ChevronRightIcon className="size-3.5" />
                             </Link>
-                          )}
-                          <Link
-                            href={plansPath(locale, `/${plan.id}`)}
-                            className={rowLink}
-                            aria-label={`View ${plan.title}`}
-                          >
-                            View
-                            <ChevronRightIcon className="size-3.5" />
-                          </Link>
-                        </div>
-                      </td>
-                    </tr>
+                          </div>
+                        </td>
+                      </tr>
                     );
                   })}
                 </tbody>

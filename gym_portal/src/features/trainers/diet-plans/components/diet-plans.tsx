@@ -55,13 +55,7 @@ async function trainer(locale: Locale): Promise<DietTrainerContext> {
  * Diet Plans list. `?tab=ai-generator` routes to the AI Diet Plan Generator Coming Soon page;
  * `?tab=editor` opens manual creation.
  */
-export async function DietPlansContent({
-  locale,
-  tab,
-}: {
-  locale: Locale;
-  tab: string | null;
-}) {
+export async function DietPlansContent({ locale, tab }: { locale: Locale; tab: string | null }) {
   if (tab === 'ai-generator') redirect(`/${locale}/trainer/diet-plans/generate`);
   if (tab === 'editor') redirect(`/${locale}/trainer/diet-plans/new`);
 
@@ -75,13 +69,7 @@ export async function DietPlansContent({
   return <DietPlansExplorer locale={locale} data={data} />;
 }
 
-export async function DietPlanViewContent({
-  locale,
-  planId,
-}: {
-  locale: Locale;
-  planId: string;
-}) {
+export async function DietPlanViewContent({ locale, planId }: { locale: Locale; planId: string }) {
   const ctx = await trainer(locale);
   let result;
   try {
@@ -105,9 +93,7 @@ export async function DietPlanFormContent({
   const ctx = await trainer(locale);
   let data;
   try {
-    data = planId
-      ? await getDietPlan(ctx, planId)
-      : { ...(await getDietPlans(ctx)), plan: null };
+    data = planId ? await getDietPlan(ctx, planId) : { ...(await getDietPlans(ctx)), plan: null };
   } catch (error) {
     return <DietPlansError error={error} />;
   }
@@ -155,7 +141,10 @@ export async function AiDietGeneratorContent({
     return (
       <div className="py-1 text-white sm:py-2">
         <h2 className={`${pageTitle} mb-6`}>Generate Diet Plan with AI</h2>
-        <section role="alert" className={`${glassPanel} border-rose-300/40 p-6 text-center sm:p-10`}>
+        <section
+          role="alert"
+          className={`${glassPanel} border-rose-300/40 p-6 text-center sm:p-10`}
+        >
           <span className="mx-auto grid size-11 place-items-center border border-rose-300/40 bg-rose-500/20 text-rose-200">
             <AlertCircleIcon className="size-5" />
           </span>

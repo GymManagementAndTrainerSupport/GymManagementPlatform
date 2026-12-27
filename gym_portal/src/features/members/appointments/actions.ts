@@ -62,10 +62,7 @@ export async function cancelMemberAppointmentAction({
   const session = await requirePortalSession(locale, 'member');
   const gymId = session.gym?.id ?? 'mock-gym-a';
 
-  const result = await cancelMemberAppointment(
-    { memberId: session.user.id, gymId },
-    input
-  );
+  const result = await cancelMemberAppointment({ memberId: session.user.id, gymId }, input);
 
   if (result.ok) {
     revalidatePath(`/${locale}/member/appointments`);

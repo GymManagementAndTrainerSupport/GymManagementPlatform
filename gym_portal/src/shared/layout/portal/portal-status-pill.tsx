@@ -1,9 +1,5 @@
 export type SharedMembershipStatus =
-  | 'ACTIVE'
-  | 'EXPIRING_SOON'
-  | 'PENDING'
-  | 'EXPIRED'
-  | 'CANCELLED';
+  'ACTIVE' | 'EXPIRING_SOON' | 'PENDING' | 'EXPIRED' | 'CANCELLED';
 
 export const MEMBERSHIP_STATUS_META: Record<
   SharedMembershipStatus,

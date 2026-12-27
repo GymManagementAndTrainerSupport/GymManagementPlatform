@@ -59,7 +59,7 @@ export function UpcomingFollowUps({
             <li key={item.id}>
               <Link
                 href={`/${locale}/trainer/notes-followups?tab=reminders&followUpId=${encodeURIComponent(item.id)}`}
-                className={`focus-visible:outline-brand-600 block px-5 py-3.5 motion-safe:transition-colors hover:bg-zinc-50 focus-visible:outline-2 sm:px-6 ${
+                className={`focus-visible:outline-brand-600 block px-5 py-3.5 hover:bg-zinc-50 focus-visible:outline-2 motion-safe:transition-colors sm:px-6 ${
                   item.isOverdue ? 'border-l-2 border-l-rose-500 bg-rose-50/30' : ''
                 }`}
               >

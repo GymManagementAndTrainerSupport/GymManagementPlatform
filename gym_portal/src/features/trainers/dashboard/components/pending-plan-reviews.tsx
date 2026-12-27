@@ -73,7 +73,9 @@ export function PendingPlanReviews({
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold text-zinc-700">{review.memberName}</span>
+                      <span className="text-xs font-semibold text-zinc-700">
+                        {review.memberName}
+                      </span>
                       <span className="inline-flex items-center gap-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">
                         <SparklesIcon className="text-brand-600 size-3" />
                         <span>{review.sourceLabel}</span>

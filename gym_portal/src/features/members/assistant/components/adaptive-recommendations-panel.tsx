@@ -62,7 +62,10 @@ export function AdaptiveRecommendationsPanel({
       ) : activeSnapshot ? (
         <ul className="space-y-1 text-xs text-white/75">
           <li className="flex items-start gap-2">
-            <span aria-hidden="true" className="bg-brand-400 mt-1.5 size-1.5 shrink-0 rounded-full" />
+            <span
+              aria-hidden="true"
+              className="bg-brand-400 mt-1.5 size-1.5 shrink-0 rounded-full"
+            />
             <span>
               <span className="font-semibold text-white">
                 {activeSnapshot.completedSessionsLast14Days}/
@@ -85,7 +88,10 @@ export function AdaptiveRecommendationsPanel({
           ))}
           {activeSnapshot.trainerConstraints.map((constraint) => (
             <li key={constraint} className="flex items-start gap-2 text-white/70">
-              <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-white/45" />
+              <span
+                aria-hidden="true"
+                className="mt-1.5 size-1.5 shrink-0 rounded-full bg-white/45"
+              />
               <span>Constraint: {constraint}</span>
             </li>
           ))}
@@ -216,7 +222,8 @@ export function AdaptiveRecommendationsPanel({
                 {recommendation.draftApprovalStatus === 'PENDING_TRAINER_APPROVAL' ? (
                   <div className="space-y-1.5 text-xs text-white/75">
                     <p>
-                      Draft <span className="font-mono text-white/90">{recommendation.draftId}</span>{' '}
+                      Draft{' '}
+                      <span className="font-mono text-white/90">{recommendation.draftId}</span>{' '}
                       queued for {activeSnapshot.trainerName}. Your active plan remains unchanged
                       until trainer approval.
                     </p>

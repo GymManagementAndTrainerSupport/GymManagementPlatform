@@ -5,12 +5,7 @@ import { useEffect, useRef } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import { portalQuietButton } from '@/shared/layout/portal/portal-styles';
 import { usePortalFullBleed } from '@/shared/layout/portal/use-portal-full-bleed';
-import {
-  AlertCircleIcon,
-  ChevronRightIcon,
-  DumbbellIcon,
-  RefreshCwIcon,
-} from '@/shared/ui/icons';
+import { AlertCircleIcon, ChevronRightIcon, DumbbellIcon, RefreshCwIcon } from '@/shared/ui/icons';
 import { ChatComposer, ChatMessageBubble } from '@/shared/ui/messaging/chat-primitives';
 import { ASSISTANT_PROMPT_LIMIT } from '../services/member-chatbot.service';
 import type { AssistantChatMessage } from '../types/member-assistant.types';
@@ -72,9 +67,7 @@ export function MemberAssistantChatPanel({
   }, [messages.length, sending]);
 
   const canSubmit =
-    !sending &&
-    draft.trim().length > 0 &&
-    draft.trim().length <= ASSISTANT_PROMPT_LIMIT;
+    !sending && draft.trim().length > 0 && draft.trim().length <= ASSISTANT_PROMPT_LIMIT;
 
   const isEmpty = messages.length === 0 && !sending;
 
@@ -176,7 +169,10 @@ export function MemberAssistantChatPanel({
               })}
 
               {sending && (
-                <div className="flex items-center gap-2.5 py-1 text-sm text-white/75" aria-busy="true">
+                <div
+                  className="flex items-center gap-2.5 py-1 text-sm text-white/75"
+                  aria-busy="true"
+                >
                   <span className="bg-brand-400 size-2 shrink-0 animate-pulse rounded-full" />
                   <span>Searching {gymName} information…</span>
                 </div>

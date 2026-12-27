@@ -7,11 +7,7 @@ import type { Locale } from '@/shared/i18n/config';
 import { CloseIcon, PlusIcon, SparklesIcon } from '@/shared/ui/icons';
 import { field, quietButton } from '../../members/components/styles';
 import { saveDietPlanAction } from '../actions';
-import {
-  DIET_LIMITS,
-  hasDietErrors,
-  validateDietPlanInput,
-} from '../lib/diet-plan-rules';
+import { DIET_LIMITS, hasDietErrors, validateDietPlanInput } from '../lib/diet-plan-rules';
 import type {
   DietMealType,
   DietPlan,
@@ -147,15 +143,7 @@ export function DietPlanForm({
   const cancelHref = plan ? `${base}/${plan.id}` : base;
 
   const submit = (activate: boolean) => {
-    const input = toInput(
-      memberId,
-      title,
-      goal,
-      durationWeeks,
-      dailyCalorieTarget,
-      notes,
-      rows
-    );
+    const input = toInput(memberId, title, goal, durationWeeks, dailyCalorieTarget, notes, rows);
     const found = validateDietPlanInput(input);
     if (hasDietErrors(found)) {
       setErrors(found);
@@ -205,7 +193,11 @@ export function DietPlanForm({
 
       {!plan && (
         <Link
-          href={memberId ? `${base}/generate?member=${encodeURIComponent(memberId)}` : `${base}/generate`}
+          href={
+            memberId
+              ? `${base}/generate?member=${encodeURIComponent(memberId)}`
+              : `${base}/generate`
+          }
           className="focus-visible:outline-brand-400 border-l-brand-400 mb-5 flex items-center gap-3 border border-l-2 border-white/15 bg-black/60 px-4 py-3 hover:bg-black/75 focus-visible:outline-2"
         >
           <SparklesIcon className="text-brand-400 size-4 shrink-0" />

@@ -235,7 +235,10 @@ export function AvailabilityManager({
         </p>
 
         {message && (
-          <p role="alert" className="mt-3 border-l-4 border-rose-400 bg-rose-400/10 px-3 py-2 text-xs">
+          <p
+            role="alert"
+            className="mt-3 border-l-4 border-rose-400 bg-rose-400/10 px-3 py-2 text-xs"
+          >
             {message}
           </p>
         )}

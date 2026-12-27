@@ -238,9 +238,7 @@ export function AiDietGenerator({
                 ))}
               </select>
             </div>
-            {prefErrors?.memberId && (
-              <p className="text-sm text-rose-200">{prefErrors.memberId}</p>
-            )}
+            {prefErrors?.memberId && <p className="text-sm text-rose-200">{prefErrors.memberId}</p>}
           </div>
         )}
 
@@ -290,11 +288,7 @@ export function AiDietGenerator({
                 </div>
                 <div>
                   <dt className="text-xs text-white/55">Fitness level</dt>
-                  <dd
-                    className={
-                      context.profile.experienceLevel ? 'text-white' : 'text-amber-200'
-                    }
-                  >
+                  <dd className={context.profile.experienceLevel ? 'text-white' : 'text-amber-200'}>
                     {context.profile.experienceLevel
                       ? LEVELS[context.profile.experienceLevel]
                       : 'Not filled in'}
@@ -458,16 +452,17 @@ export function AiDietGenerator({
                   className={`${field} w-full px-3 aria-[invalid=true]:border-rose-400`}
                 />
                 {prefErrors?.additionalInstructions && (
-                  <p className="mt-1 text-xs text-rose-200">
-                    {prefErrors.additionalInstructions}
-                  </p>
+                  <p className="mt-1 text-xs text-rose-200">{prefErrors.additionalInstructions}</p>
                 )}
               </div>
             </div>
           </section>
 
           {/* Privacy & Backend Request Transparency */}
-          <section className="mb-4 border border-white/15 bg-black/60" aria-labelledby={`${id}-sent`}>
+          <section
+            className="mb-4 border border-white/15 bg-black/60"
+            aria-labelledby={`${id}-sent`}
+          >
             <button
               type="button"
               id={`${id}-sent`}

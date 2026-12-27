@@ -168,7 +168,7 @@ export function LoginForm({
                     setPassword(account.password);
                     setClientErrors(null);
                   }}
-                  className={`focus-visible:outline-brand-400 rounded border px-2.5 py-2 text-left text-xs motion-safe:transition-colors focus-visible:outline-2 ${
+                  className={`focus-visible:outline-brand-400 rounded border px-2.5 py-2 text-left text-xs focus-visible:outline-2 motion-safe:transition-colors ${
                     selected
                       ? 'border-brand-400 bg-brand-400/15 text-white'
                       : 'border-white/15 bg-black/40 text-white/80 hover:border-white/35 hover:bg-white/5 hover:text-white'

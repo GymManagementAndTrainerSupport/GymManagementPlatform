@@ -46,10 +46,7 @@ export function MemberProgressWorkspace({
   const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const referenceDate = useMemo(
-    () => new Date(initialData.generatedAt),
-    [initialData.generatedAt]
-  );
+  const referenceDate = useMemo(() => new Date(initialData.generatedAt), [initialData.generatedAt]);
 
   const computed = useMemo(
     () =>

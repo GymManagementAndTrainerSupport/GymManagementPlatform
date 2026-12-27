@@ -155,7 +155,8 @@ export function getMockMemberFitnessSnapshot(options: {
         ...base,
         scenarioKey,
         label: 'Service Offline',
-        scenarioDescription: 'Normal training features remain available when AI analysis is offline.',
+        scenarioDescription:
+          'Normal training features remain available when AI analysis is offline.',
         completedSessionsLast14Days: 6,
         scheduledSessionsLast14Days: 8,
         missedSessionsLast14Days: 2,

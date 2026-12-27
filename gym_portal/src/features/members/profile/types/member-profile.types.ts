@@ -1,9 +1,4 @@
-export type MemberProfileSection =
-  | 'overview'
-  | 'personal'
-  | 'fitness'
-  | 'image'
-  | 'security';
+export type MemberProfileSection = 'overview' | 'personal' | 'fitness' | 'image' | 'security';
 
 export type MemberGender = 'FEMALE' | 'MALE' | 'NOT_SPECIFIED';
 export type FitnessExperienceLevel = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
@@ -56,9 +51,7 @@ export type MemberPersonalInfoInput = {
   address: string;
 };
 
-export type MemberPersonalInfoFieldErrors = Partial<
-  Record<keyof MemberPersonalInfoInput, string>
->;
+export type MemberPersonalInfoFieldErrors = Partial<Record<keyof MemberPersonalInfoInput, string>>;
 
 export type MemberFitnessProfileInput = {
   fitnessGoal: string;
@@ -70,7 +63,11 @@ export type MemberFitnessProfileInput = {
 
 export type MemberFitnessProfileFieldErrors = Partial<
   Record<
-    'fitnessGoal' | 'experienceLevel' | 'availableDaysPerWeek' | 'foodPreferences' | 'healthAndInjuryNotes',
+    | 'fitnessGoal'
+    | 'experienceLevel'
+    | 'availableDaysPerWeek'
+    | 'foodPreferences'
+    | 'healthAndInjuryNotes',
     string
   >
 >;

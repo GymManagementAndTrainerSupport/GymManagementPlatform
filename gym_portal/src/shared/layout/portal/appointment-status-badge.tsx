@@ -1,7 +1,4 @@
-import {
-  APPOINTMENT_STATUS_META,
-  type AppointmentStatus,
-} from '@/shared/utils/appointment-meta';
+import { APPOINTMENT_STATUS_META, type AppointmentStatus } from '@/shared/utils/appointment-meta';
 
 /**
  * Shared appointment status pill indicator reused across Trainer Schedule and Member Appointments.

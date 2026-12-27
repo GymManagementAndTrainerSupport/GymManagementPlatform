@@ -108,10 +108,7 @@ export function ClientNotesPanel({
 
       {/* Member filter pills (no select dropdown) */}
       {filtersOpen && (
-        <div
-          id={filterPanelId}
-          className="mb-4 border border-white/15 bg-black/60 p-4"
-        >
+        <div id={filterPanelId} className="mb-4 border border-white/15 bg-black/60 p-4">
           <div className="mb-2.5 flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold tracking-[0.08em] text-white/60 uppercase">
               Filter by Assigned Member
@@ -182,8 +179,7 @@ export function ClientNotesPanel({
             No Private Notes Yet
           </h3>
           <p className="mt-1 text-sm text-white/70">
-            Record coaching cues, session observations, or client context for your assigned
-            members.
+            Record coaching cues, session observations, or client context for your assigned members.
           </p>
           {members.length > 0 && (
             <Link href={newNoteHref(locale)} className={`${primaryButton} mt-5`}>
@@ -194,9 +190,7 @@ export function ClientNotesPanel({
         </section>
       ) : visible.length === 0 ? (
         <section className="border border-white/15 bg-zinc-900/75 px-6 py-12 text-center">
-          <p className="text-sm font-semibold text-white">
-            No notes match your search or filters.
-          </p>
+          <p className="text-sm font-semibold text-white">No notes match your search or filters.</p>
           <button
             type="button"
             onClick={() => {

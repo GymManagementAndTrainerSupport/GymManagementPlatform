@@ -84,11 +84,15 @@ export function AppointmentsList({
 
                   <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-white/70 tabular-nums">
                     <span className="font-medium text-white/85">{apt.trainerName}</span>
-                    <span aria-hidden="true" className="text-white/35">·</span>
+                    <span aria-hidden="true" className="text-white/35">
+                      ·
+                    </span>
                     <span>
                       {dateLabel}, {apt.startTime}–{apt.endTime}
                     </span>
-                    <span aria-hidden="true" className="text-white/35">·</span>
+                    <span aria-hidden="true" className="text-white/35">
+                      ·
+                    </span>
                     <span className="truncate">
                       {APPOINTMENT_TYPE_LABELS[apt.type]} · {apt.branchName}
                     </span>
@@ -100,7 +104,7 @@ export function AppointmentsList({
                 <AppointmentStatusBadge status={apt.status} />
                 <ChevronRightIcon
                   strokeWidth={2}
-                  className="group-hover:text-brand-300 size-5 shrink-0 text-white/65 group-hover:translate-x-0.5 sm:size-6 motion-safe:transition-all"
+                  className="group-hover:text-brand-300 size-5 shrink-0 text-white/65 group-hover:translate-x-0.5 motion-safe:transition-all sm:size-6"
                 />
               </div>
             </button>

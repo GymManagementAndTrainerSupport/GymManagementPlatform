@@ -31,7 +31,9 @@ export function ProfessionalInfoSection({
 }) {
   const id = useId();
   const [editing, setEditing] = useState(false);
-  const [professionalTitle, setProfessionalTitle] = useState(profile.professional.professionalTitle);
+  const [professionalTitle, setProfessionalTitle] = useState(
+    profile.professional.professionalTitle
+  );
   const [yearsOfExperience, setYearsOfExperience] = useState(
     profile.professional.yearsOfExperience !== null
       ? String(profile.professional.yearsOfExperience)

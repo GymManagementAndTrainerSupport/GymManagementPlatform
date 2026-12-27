@@ -52,7 +52,8 @@ export function canMemberManageAppointment(
     return {
       canReschedule: false,
       canCancel: false,
-      restrictionReason: 'Only pending or confirmed upcoming appointments can be rescheduled or cancelled.',
+      restrictionReason:
+        'Only pending or confirmed upcoming appointments can be rescheduled or cancelled.',
     };
   }
 
@@ -132,7 +133,8 @@ export function getAvailableSlotsForDate(
       if (!isBeforeAppointmentStart(dateIso, startTime, referenceDate)) continue;
 
       const overlapsBusy = trainer.busySlots.some(
-        (b) => b.date === dateIso && timeIntervalsOverlap(startTime, endTime, b.startTime, b.endTime)
+        (b) =>
+          b.date === dateIso && timeIntervalsOverlap(startTime, endTime, b.startTime, b.endTime)
       );
       if (overlapsBusy) continue;
 

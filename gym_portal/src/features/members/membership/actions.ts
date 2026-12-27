@@ -4,10 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { requirePortalSession } from '@/features/auth';
 import type { Locale } from '@/shared/i18n/config';
 import { getMockGymMembershipContext } from './mocks/membership.mock';
-import {
-  generateMemberQrCredential,
-  verifyMemberQrPayload,
-} from './services/member-qr.service';
+import { generateMemberQrCredential, verifyMemberQrPayload } from './services/member-qr.service';
 import { simulateMembershipRenewal } from './services/membership-renewal.service';
 import { toMembershipDetails } from './services/membership.service';
 import type {
@@ -34,9 +31,7 @@ export async function generateFreshQrAction({
     gymName,
   });
 
-  const record = gymCtx.records.find(
-    (r) => r.memberId === session.user.id && r.gymId === gymId
-  );
+  const record = gymCtx.records.find((r) => r.memberId === session.user.id && r.gymId === gymId);
   if (!record) return null;
 
   return generateMemberQrCredential(toMembershipDetails(record));

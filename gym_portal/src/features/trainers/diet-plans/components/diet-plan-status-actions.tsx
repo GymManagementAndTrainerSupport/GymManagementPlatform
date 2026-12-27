@@ -9,13 +9,7 @@ import type { DietPlan } from '../types/diet-plans.types';
 import { primaryButton } from './diet-plan-status';
 
 /** Activate a draft, or archive a diet plan (asks first: archived plans cannot be edited). */
-export function DietPlanStatusActions({
-  locale,
-  plan,
-}: {
-  locale: Locale;
-  plan: DietPlan;
-}) {
+export function DietPlanStatusActions({ locale, plan }: { locale: Locale; plan: DietPlan }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [confirmArchive, setConfirmArchive] = useState(false);

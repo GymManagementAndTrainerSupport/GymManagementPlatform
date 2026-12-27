@@ -31,10 +31,7 @@ export function getMeasurementMetricMeta(key: MeasurementMetricKey): Measurement
   return MEASUREMENT_METRICS.find((m) => m.key === key) ?? MEASUREMENT_METRICS[0];
 }
 
-export function computeRecordDelta(
-  current: number | null,
-  previous: number | null
-): number | null {
+export function computeRecordDelta(current: number | null, previous: number | null): number | null {
   if (current === null || previous === null) return null;
   return Number((current - previous).toFixed(1));
 }
@@ -135,8 +132,7 @@ function buildExerciseSeries(
 
     const latestValue = points[points.length - 1].value;
     const earliestValue = points[0].value;
-    const deltaValue =
-      points.length >= 2 ? Number((latestValue - earliestValue).toFixed(1)) : null;
+    const deltaValue = points.length >= 2 ? Number((latestValue - earliestValue).toFixed(1)) : null;
 
     series.push({
       exerciseName: bucket.exerciseName,
@@ -243,8 +239,7 @@ export function computeMemberProgressData(
     (m): m is MemberBodyMeasurementRecord & { weightKg: number } => m.weightKg !== null
   );
   const fatRecords = measurementsNewestFirst.filter(
-    (m): m is MemberBodyMeasurementRecord & { bodyFatPercent: number } =>
-      m.bodyFatPercent !== null
+    (m): m is MemberBodyMeasurementRecord & { bodyFatPercent: number } => m.bodyFatPercent !== null
   );
 
   const latestWeightKg = weightRecords[0]?.weightKg ?? null;

@@ -3,10 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { Locale } from '@/shared/i18n/config';
-import {
-  resolvePortalRouteFromConfigPathname,
-  type PortalConfig,
-} from './portal-config-shared';
+import { resolvePortalRouteFromConfigPathname, type PortalConfig } from './portal-config-shared';
 import { PortalIcon } from './portal-icons';
 
 type PortalNavigationProps = {
@@ -28,7 +25,7 @@ function PortalNavigationList({
   return (
     <nav
       aria-label={ariaLabel}
-      className="flex-1 overflow-y-auto px-3 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="flex-1 [scrollbar-width:none] overflow-y-auto px-3 py-3 [&::-webkit-scrollbar]:hidden"
     >
       <ul className="flex flex-col gap-0.5">
         {config.nav.map((item) => {
@@ -42,7 +39,7 @@ function PortalNavigationList({
                 onClick={onNavigate}
                 title={collapsed ? item.label : undefined}
                 aria-current={active ? 'page' : undefined}
-                className={`group focus-visible:outline-brand-400 relative flex items-center gap-3 rounded-md text-[13.5px] font-medium motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 ${
+                className={`group focus-visible:outline-brand-400 relative flex items-center gap-3 rounded-md text-[13.5px] font-medium focus-visible:outline-2 focus-visible:outline-offset-0 motion-safe:transition-colors ${
                   collapsed ? 'justify-center px-2 py-2' : 'px-3 py-1.5'
                 } ${
                   active

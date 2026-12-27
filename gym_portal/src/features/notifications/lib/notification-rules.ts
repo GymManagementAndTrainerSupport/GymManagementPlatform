@@ -195,10 +195,7 @@ export function applyMarkAllReadTransition(items: readonly NotificationRecord[])
 }
 
 /** Formats an ISO timestamp into a compact portal-friendly relative label. */
-export function formatRelativeNotificationTime(
-  isoDate: string,
-  now: Date = new Date()
-): string {
+export function formatRelativeNotificationTime(isoDate: string, now: Date = new Date()): string {
   const target = new Date(isoDate);
   const diffMs = now.getTime() - target.getTime();
   if (Number.isNaN(target.getTime())) return '';

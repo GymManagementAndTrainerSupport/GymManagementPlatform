@@ -22,9 +22,7 @@ export function WorkoutOverviewCard({
 
       {workoutPlan ? (
         <div className="mt-4">
-          <p className="text-lg font-semibold tracking-tight text-white">
-            {workoutPlan.planTitle}
-          </p>
+          <p className="text-lg font-semibold tracking-tight text-white">{workoutPlan.planTitle}</p>
           <p className="mt-1 text-xs text-white/70">Coach {workoutPlan.trainerName}</p>
 
           <div className="mt-3">

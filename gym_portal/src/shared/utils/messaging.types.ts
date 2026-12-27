@@ -5,11 +5,7 @@ export type MessageDeliveryStatus = 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 
 export type AssignmentMessagingStatus = 'ACTIVE' | 'ENDED';
 
 export type RealtimeConnectionStatus =
-  | 'mock_offline'
-  | 'connecting'
-  | 'connected'
-  | 'reconnecting'
-  | 'disconnected';
+  'mock_offline' | 'connecting' | 'connected' | 'reconnecting' | 'disconnected';
 
 export type ConversationFilter = 'ALL' | 'UNREAD';
 

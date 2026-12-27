@@ -134,7 +134,11 @@ describe('member profile service (mock data)', () => {
       );
     }
 
-    const imageRes = await updateMemberProfileImage(ctx, 'https://example.com/mekdes.jpg', fixedNow);
+    const imageRes = await updateMemberProfileImage(
+      ctx,
+      'https://example.com/mekdes.jpg',
+      fixedNow
+    );
     expect(imageRes.ok).toBe(true);
     if (imageRes.ok) {
       expect(imageRes.profile.avatarUrl).toBe('https://example.com/mekdes.jpg');

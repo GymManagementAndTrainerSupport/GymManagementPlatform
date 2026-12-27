@@ -33,10 +33,7 @@ export function computeAdaptiveWorkoutRecommendation(options: {
   ];
 
   // Insufficient data: refuse to invent history or recommendations (FR-AI-02 / FR-AI-15).
-  if (
-    snapshot.exerciseTrend === 'INSUFFICIENT' ||
-    snapshot.completedSessionsLast14Days < 2
-  ) {
+  if (snapshot.exerciseTrend === 'INSUFFICIENT' || snapshot.completedSessionsLast14Days < 2) {
     return {
       id: `rec-${snapshot.scenarioKey.toLowerCase()}`,
       actionType: 'INSUFFICIENT_DATA',
@@ -113,10 +110,7 @@ export function computeAdaptiveWorkoutRecommendation(options: {
   }
 
   // Repeated missed sessions or stalled progression: repeat current week & flag trainer (FR-AI-15 & FR-AI-16).
-  if (
-    snapshot.exerciseTrend === 'PLATEAU' ||
-    snapshot.consecutiveMissedSessions >= 2
-  ) {
+  if (snapshot.exerciseTrend === 'PLATEAU' || snapshot.consecutiveMissedSessions >= 2) {
     const targetPlanId = snapshot.activePlanId ?? 'wplan-demo-1';
     const targetPlanTitle = snapshot.activePlanTitle ?? 'Active Workout Plan';
     const draftStatus: TrainerDraftApprovalStatus = submittedDraftId
@@ -138,7 +132,8 @@ export function computeAdaptiveWorkoutRecommendation(options: {
       draftApprovalStatus: draftStatus,
       draftId: submittedDraftId,
       flaggedToTrainer: true,
-      flagReason: '2+ consecutive missed sessions and 3-session plateau automatically flagged to trainer.',
+      flagReason:
+        '2+ consecutive missed sessions and 3-session plateau automatically flagged to trainer.',
       proposedAdjustment: {
         summary:
           'Repeat current week prescriptions for 1 extra week and shift mid-week session window to improve adherence.',

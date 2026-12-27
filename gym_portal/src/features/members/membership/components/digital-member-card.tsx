@@ -21,7 +21,13 @@ function GymBrandEmblem({ gymLogoUrl }: { gymLogoUrl: string | null }) {
   if (gymLogoUrl) {
     return (
       <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded bg-white p-0.5 sm:size-11">
-        <Image src={gymLogoUrl} alt="" width={44} height={44} className="size-full object-contain" />
+        <Image
+          src={gymLogoUrl}
+          alt=""
+          width={44}
+          height={44}
+          className="size-full object-contain"
+        />
       </span>
     );
   }
@@ -94,7 +100,7 @@ function MemberPassCardBody({
                   onClick={onOpenFullscreen}
                   aria-label="Show membership card in fullscreen"
                   title="Expand card"
-                  className="focus-visible:outline-brand-400 grid size-8 shrink-0 place-items-center rounded-md border border-white/15 bg-white/[0.06] text-white/80 motion-safe:transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2"
+                  className="focus-visible:outline-brand-400 grid size-8 shrink-0 place-items-center rounded-md border border-white/15 bg-white/[0.06] text-white/80 hover:bg-white/15 hover:text-white focus-visible:outline-2 motion-safe:transition-colors"
                 >
                   <Maximize2Icon className="size-4" />
                 </button>

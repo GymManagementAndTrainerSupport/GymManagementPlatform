@@ -184,7 +184,8 @@ export function SharedChatThread({
   }
 
   const writable = canSendInConversation(conversation);
-  const canSubmit = writable && draft.trim().length > 0 && draft.trim().length <= MESSAGE_LIMITS.bodyMax;
+  const canSubmit =
+    writable && draft.trim().length > 0 && draft.trim().length <= MESSAGE_LIMITS.bodyMax;
   const headerLink = headerLinkResolver ? headerLinkResolver(conversation.peer) : null;
 
   return (
@@ -251,7 +252,11 @@ export function SharedChatThread({
         className="no-scrollbar min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 py-4 sm:px-6 lg:px-8"
       >
         {loadingInitial ? (
-          <div aria-busy="true" aria-label="Loading conversation history" className="space-y-3 py-4">
+          <div
+            aria-busy="true"
+            aria-label="Loading conversation history"
+            className="space-y-3 py-4"
+          >
             <div className="h-12 w-3/4 animate-pulse border border-white/10 bg-white/10" />
             <div className="ml-auto h-12 w-2/3 animate-pulse border border-white/10 bg-white/10" />
             <div className="h-14 w-1/2 animate-pulse border border-white/10 bg-white/10" />

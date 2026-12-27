@@ -5,10 +5,7 @@ import { Suspense } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import { MenuIcon } from '@/shared/ui/icons';
 import { PortalBreadcrumbs, PortalBreadcrumbsFallback } from './portal-breadcrumbs';
-import {
-  resolvePortalRouteFromConfigPathname,
-  type PortalConfig,
-} from './portal-config-shared';
+import { resolvePortalRouteFromConfigPathname, type PortalConfig } from './portal-config-shared';
 
 type PortalHeaderProps = {
   locale: Locale;
@@ -24,9 +21,7 @@ function PortalHeaderTitle({ config }: { config: PortalConfig }) {
   const pageTitle = resolved?.label ?? 'Dashboard';
 
   return (
-    <h1 className="truncate text-lg font-bold tracking-tight text-white sm:text-xl">
-      {pageTitle}
-    </h1>
+    <h1 className="truncate text-lg font-bold tracking-tight text-white sm:text-xl">{pageTitle}</h1>
   );
 }
 

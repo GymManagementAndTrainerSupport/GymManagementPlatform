@@ -19,13 +19,7 @@ type StatCardDef = {
   icon: IconComponent;
 };
 
-export function OverviewCards({
-  locale,
-  stats,
-}: {
-  locale: Locale;
-  stats: TrainerDashboardStats;
-}) {
+export function OverviewCards({ locale, stats }: { locale: Locale; stats: TrainerDashboardStats }) {
   const cards: StatCardDef[] = [
     {
       key: 'assigned-members',

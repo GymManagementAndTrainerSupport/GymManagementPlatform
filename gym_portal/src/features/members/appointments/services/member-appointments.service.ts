@@ -164,9 +164,7 @@ export async function bookMemberAppointment(
     endTime: input.endTime,
     branchName: input.branchName,
     locationDetail:
-      input.branchName === 'Kazanchis Branch'
-        ? 'Studio Floor 2'
-        : 'Strength & Coaching Zone B',
+      input.branchName === 'Kazanchis Branch' ? 'Studio Floor 2' : 'Strength & Coaching Zone B',
     status: 'PENDING_CONFIRMATION',
     trainerInstructions: null,
     memberNote: note,
@@ -242,13 +240,9 @@ export async function rescheduleMemberAppointment(
     endTime: input.endTime,
     branchName: input.branchName,
     locationDetail:
-      input.branchName === 'Kazanchis Branch'
-        ? 'Studio Floor 2'
-        : 'Strength & Coaching Zone B',
+      input.branchName === 'Kazanchis Branch' ? 'Studio Floor 2' : 'Strength & Coaching Zone B',
     memberNote:
-      input.memberNote !== undefined
-        ? input.memberNote?.trim() || null
-        : target.memberNote,
+      input.memberNote !== undefined ? input.memberNote?.trim() || null : target.memberNote,
     // Reset to Pending Confirmation once rescheduled (SRS FR-APT-05).
     status: 'PENDING_CONFIRMATION',
   };

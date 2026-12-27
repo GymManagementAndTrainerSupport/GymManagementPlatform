@@ -146,9 +146,7 @@ export function AiGenerator({
     <div className="py-1 text-white sm:py-2">
       <Link
         href={
-          backToNew
-            ? `/${locale}/trainer/training-plans/new`
-            : `/${locale}/trainer/training-plans`
+          backToNew ? `/${locale}/trainer/training-plans/new` : `/${locale}/trainer/training-plans`
         }
         className="mb-4 inline-flex min-h-10 items-center text-sm font-semibold text-white/70 hover:text-white"
       >

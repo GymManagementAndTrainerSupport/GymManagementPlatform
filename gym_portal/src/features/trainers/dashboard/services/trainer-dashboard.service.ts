@@ -223,8 +223,7 @@ export async function getTrainerDashboardData(context?: {
         memberName: draft.memberName,
         planTitle: draft.title,
         changeSummary: draft.rationale,
-        sourceLabel:
-          draft.kind === 'NEW_PLAN' ? 'AI-Generated Draft' : 'AI-Suggested Plan Change',
+        sourceLabel: draft.kind === 'NEW_PLAN' ? 'AI-Generated Draft' : 'AI-Suggested Plan Change',
         createdAt: draft.createdAt,
         status: draft.state === 'NEEDS_REVISION' ? 'NEEDS_REVISION' : 'PENDING_REVIEW',
       });

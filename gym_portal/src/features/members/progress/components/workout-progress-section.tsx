@@ -22,16 +22,12 @@ export function WorkoutProgressSection({
   const avgDuration =
     timedSessions.length > 0
       ? Math.round(
-          timedSessions.reduce((acc, item) => acc + item.durationMinutes, 0) /
-            timedSessions.length
+          timedSessions.reduce((acc, item) => acc + item.durationMinutes, 0) / timedSessions.length
         )
       : null;
 
   return (
-    <section
-      aria-labelledby="workout-progress-heading"
-      className="border-t border-white/10 pt-6"
-    >
+    <section aria-labelledby="workout-progress-heading" className="border-t border-white/10 pt-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h2
@@ -73,8 +69,7 @@ export function WorkoutProgressSection({
                 &gt; 50%
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="size-2 rounded-full bg-rose-500" />
-                ≤ 50%
+                <span aria-hidden="true" className="size-2 rounded-full bg-rose-500" />≤ 50%
               </span>
             </div>
           </div>

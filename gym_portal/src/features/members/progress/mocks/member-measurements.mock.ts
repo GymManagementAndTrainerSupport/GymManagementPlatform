@@ -137,12 +137,14 @@ function seedMemberMeasurements(
   ];
 }
 
-export function getMockMeasurementsForMember(options: {
-  memberId?: string;
-  memberName?: string;
-  gymId?: string;
-  referenceDate?: Date;
-} = {}): MemberBodyMeasurementRecord[] {
+export function getMockMeasurementsForMember(
+  options: {
+    memberId?: string;
+    memberName?: string;
+    gymId?: string;
+    referenceDate?: Date;
+  } = {}
+): MemberBodyMeasurementRecord[] {
   const memberId = options.memberId ?? 'demo-user-member';
   const memberName = options.memberName ?? 'Mekdes Member';
   const gymId = options.gymId ?? 'mock-gym-a';

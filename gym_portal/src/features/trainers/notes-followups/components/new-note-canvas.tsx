@@ -33,7 +33,7 @@ export function NewNoteCanvas({
   const [memberId, setMemberId] = useState(
     defaultMemberId && members.some((m) => m.id === defaultMemberId)
       ? defaultMemberId
-      : members[0]?.id ?? ''
+      : (members[0]?.id ?? '')
   );
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');

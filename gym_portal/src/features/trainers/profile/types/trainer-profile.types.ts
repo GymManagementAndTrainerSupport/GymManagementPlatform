@@ -1,12 +1,7 @@
 import type { AvailabilitySlot } from '../../schedule/types/trainer-schedule.types';
 
 export type TrainerProfileSection =
-  | 'overview'
-  | 'personal'
-  | 'professional'
-  | 'image'
-  | 'availability'
-  | 'security';
+  'overview' | 'personal' | 'professional' | 'image' | 'availability' | 'security';
 
 export interface TrainerPersonalInfo {
   fullName: string;
@@ -66,7 +61,12 @@ export type ProfessionalInfoInput = {
 
 export type ProfessionalInfoFieldErrors = Partial<
   Record<
-    'professionalTitle' | 'bio' | 'specialties' | 'certifications' | 'yearsOfExperience' | 'languages',
+    | 'professionalTitle'
+    | 'bio'
+    | 'specialties'
+    | 'certifications'
+    | 'yearsOfExperience'
+    | 'languages',
     string
   >
 >;

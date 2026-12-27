@@ -4,10 +4,7 @@ import { useId, useMemo, useState } from 'react';
 import { ChevronRightIcon, CloseIcon, SearchIcon } from '@/shared/ui/icons';
 import type { AppointmentStatus } from '../../dashboard/types/trainer-dashboard.types';
 import { field, quietButton } from '../../members/components/styles';
-import type {
-  ScheduleMemberOption,
-  ScheduledAppointment,
-} from '../types/trainer-schedule.types';
+import type { ScheduleMemberOption, ScheduledAppointment } from '../types/trainer-schedule.types';
 import {
   APPOINTMENT_STATUS_META,
   APPOINTMENT_TYPE_LABELS,

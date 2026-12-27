@@ -3,22 +3,14 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import {
-  CameraIcon,
-  HeartPulseIcon,
-  ShieldCheckIcon,
-  UserIcon,
-} from '@/shared/ui/icons';
+import { CameraIcon, HeartPulseIcon, ShieldCheckIcon, UserIcon } from '@/shared/ui/icons';
 import { SharedAccountSecuritySection } from '@/shared/ui/profile/account-security-section';
 import { SharedProfileImageSection } from '@/shared/ui/profile/profile-image-section';
 import {
   ProfileModalFrame,
   type ProfileModalMenuItem,
 } from '@/shared/ui/profile/profile-modal-frame';
-import {
-  changeMemberPasswordAction,
-  saveMemberProfileImageAction,
-} from '../actions';
+import { changeMemberPasswordAction, saveMemberProfileImageAction } from '../actions';
 import type {
   MemberProfileData,
   MemberProfileRecord,

@@ -71,8 +71,7 @@ export function validateMemberPersonalInfo(
       if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== dob) {
         errors.dateOfBirth = 'Enter a valid calendar date.';
       } else {
-        const ageYears =
-          (referenceDate.getTime() - parsed.getTime()) / (365.2425 * 86_400_000);
+        const ageYears = (referenceDate.getTime() - parsed.getTime()) / (365.2425 * 86_400_000);
         if (ageYears < 12) {
           errors.dateOfBirth = 'Member age must be at least 12 years.';
         } else if (ageYears > 110) {

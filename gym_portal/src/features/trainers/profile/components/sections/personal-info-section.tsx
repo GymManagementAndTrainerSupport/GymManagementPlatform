@@ -132,10 +132,7 @@ export function PersonalInfoSection({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {message && (
-        <p
-          role="alert"
-          className="rounded-md bg-rose-500/15 px-3 py-2 text-xs text-rose-200"
-        >
+        <p role="alert" className="rounded-md bg-rose-500/15 px-3 py-2 text-xs text-rose-200">
           {message}
         </p>
       )}

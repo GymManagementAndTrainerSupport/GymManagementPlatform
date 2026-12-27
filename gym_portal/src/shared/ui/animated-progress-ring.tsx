@@ -4,10 +4,7 @@ import { useEffect, useState } from 'react';
 
 type ProgressAccent = 'brand' | 'violet' | 'sky';
 
-const ACCENT_TOKENS: Record<
-  ProgressAccent,
-  { stroke: string; textClass: string; glow: string }
-> = {
+const ACCENT_TOKENS: Record<ProgressAccent, { stroke: string; textClass: string; glow: string }> = {
   brand: {
     stroke: '#3ecf8e',
     textClass: 'text-[#3ecf8e]',

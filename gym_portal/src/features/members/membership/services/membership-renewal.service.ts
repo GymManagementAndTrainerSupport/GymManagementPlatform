@@ -6,10 +6,7 @@ import {
   MembershipUnavailableError,
   toMembershipDetails,
 } from './membership.service';
-import type {
-  RenewalTransactionResult,
-  SimulatedRenewalOutcome,
-} from '../types/membership.types';
+import type { RenewalTransactionResult, SimulatedRenewalOutcome } from '../types/membership.types';
 
 // Simulated Membership Renewal service (development demonstration only).
 //
@@ -123,8 +120,7 @@ export async function simulateMembershipRenewal(
       amount: plan.feeAmount,
       currency: plan.currency,
       planName: plan.name,
-      message:
-        'Simulated payment failed (no funds charged). Review your details and try again.',
+      message: 'Simulated payment failed (no funds charged). Review your details and try again.',
       processedAt: referenceDate.toISOString(),
       isSimulated: true,
     };

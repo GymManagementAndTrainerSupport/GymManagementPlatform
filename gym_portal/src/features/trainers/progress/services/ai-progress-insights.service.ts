@@ -1,10 +1,7 @@
 import { isMockDataEnabled } from '@/shared/lib/mock-data';
 import { analyzeMemberProgressForInsights } from '../lib/progress-insights-engine';
 import { createMockMemberAttendance } from '../mocks/ai-progress-insights.mock';
-import {
-  getMemberProgressDetail,
-  type ProgressTrainerContext,
-} from './member-progress.service';
+import { getMemberProgressDetail, type ProgressTrainerContext } from './member-progress.service';
 import type { AiProgressInsightsResponse } from '../types/ai-progress-insights.types';
 import type { ProgressTimeRange } from '../types/member-progress.types';
 
@@ -16,9 +13,7 @@ import type { ProgressTimeRange } from '../types/member-progress.types';
 // mock data is disabled so real API failures never silently fall back to mock insights.
 
 export class AiProgressInsightsUnavailableError extends Error {
-  constructor(
-    message = 'AI Progress Insights is not connected to a live backend AI service yet.'
-  ) {
+  constructor(message = 'AI Progress Insights is not connected to a live backend AI service yet.') {
     super(message);
     this.name = 'AiProgressInsightsUnavailableError';
   }

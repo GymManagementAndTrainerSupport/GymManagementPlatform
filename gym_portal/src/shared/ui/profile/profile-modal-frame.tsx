@@ -207,62 +207,58 @@ export function ProfileModalFrame<SectionKey extends string>({
       <div ref={bodyRef} className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-md sm:max-w-none">
           {section === 'overview' ? (
-          <div className="pb-4">
-            <div className="flex flex-col items-center px-6 pt-7 pb-5 text-center">
-              <ProfileAvatarRing
-                name={fullName}
-                avatarUrl={avatarUrl}
-                sizeClass="size-20"
-                onOpen={() => setLightboxOpen(true)}
-              />
+            <div className="pb-4">
+              <div className="flex flex-col items-center px-6 pt-7 pb-5 text-center">
+                <ProfileAvatarRing
+                  name={fullName}
+                  avatarUrl={avatarUrl}
+                  sizeClass="size-20"
+                  onOpen={() => setLightboxOpen(true)}
+                />
 
-              <h2 id={titleId} className="mt-3 text-base font-semibold text-white">
-                {fullName}
-              </h2>
-              <p className="text-brand-400 mt-0.5 text-xs font-medium">{subtitle}</p>
-              {metaLine && <p className="mt-1 text-[11px] text-white/50">{metaLine}</p>}
-            </div>
-
-            <nav aria-label="Profile sections" className="space-y-0.5">
-              {menuItems.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => {
-                    setPendingAction(null);
-                    onSelectSection(item.key);
-                  }}
-                  className="focus-visible:outline-brand-400 flex w-full items-center gap-4 px-6 py-3 text-left text-white/90 hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 motion-safe:transition-colors"
-                >
-                  <span className="shrink-0 text-white/60">{item.icon}</span>
-                  <span className="text-sm font-medium">{item.label}</span>
-                </button>
-              ))}
-            </nav>
-          </div>
-        ) : (
-          <div className="p-5">
-            {notice && (
-              <div
-                role="status"
-                className="bg-brand-400/15 text-brand-200 mb-4 flex items-center gap-2 rounded-md px-3.5 py-2.5 text-xs font-medium"
-              >
-                <CheckIcon className="text-brand-400 size-4 shrink-0" />
-                <span>{notice}</span>
+                <h2 id={titleId} className="mt-3 text-base font-semibold text-white">
+                  {fullName}
+                </h2>
+                <p className="text-brand-400 mt-0.5 text-xs font-medium">{subtitle}</p>
+                {metaLine && <p className="mt-1 text-[11px] text-white/50">{metaLine}</p>}
               </div>
-            )}
-            {children}
-          </div>
-        )}
+
+              <nav aria-label="Profile sections" className="space-y-0.5">
+                {menuItems.map((item) => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => {
+                      setPendingAction(null);
+                      onSelectSection(item.key);
+                    }}
+                    className="focus-visible:outline-brand-400 flex w-full items-center gap-4 px-6 py-3 text-left text-white/90 hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 motion-safe:transition-colors"
+                  >
+                    <span className="shrink-0 text-white/60">{item.icon}</span>
+                    <span className="text-sm font-medium">{item.label}</span>
+                  </button>
+                ))}
+              </nav>
+            </div>
+          ) : (
+            <div className="p-5">
+              {notice && (
+                <div
+                  role="status"
+                  className="bg-brand-400/15 text-brand-200 mb-4 flex items-center gap-2 rounded-md px-3.5 py-2.5 text-xs font-medium"
+                >
+                  <CheckIcon className="text-brand-400 size-4 shrink-0" />
+                  <span>{notice}</span>
+                </div>
+              )}
+              {children}
+            </div>
+          )}
         </div>
       </div>
 
       {lightboxOpen && avatarUrl && (
-        <ImageLightbox
-          src={avatarUrl}
-          alt={fullName}
-          onClose={() => setLightboxOpen(false)}
-        />
+        <ImageLightbox src={avatarUrl} alt={fullName} onClose={() => setLightboxOpen(false)} />
       )}
     </dialog>
   );

@@ -165,11 +165,7 @@ export function TrainerProfileModal({
       )}
 
       {section === 'security' && (
-        <AccountSecuritySection
-          locale={locale}
-          profile={profile}
-          onDirtyChange={setIsDirty}
-        />
+        <AccountSecuritySection locale={locale} profile={profile} onDirtyChange={setIsDirty} />
       )}
     </ProfileModalFrame>
   );

@@ -52,9 +52,9 @@ describe('AI diet plan generator (sample data)', () => {
     expect(result.draft.state).toBe('UNSAVED_AI_DRAFT');
     expect(result.draft.memberId).toBe('mem-101');
     expect(result.draft.meals.length).toBeGreaterThanOrEqual(4);
-    expect(
-      result.draft.meals.some((m) => m.foodItems.toLowerCase().includes('yogurt'))
-    ).toBe(false);
+    expect(result.draft.meals.some((m) => m.foodItems.toLowerCase().includes('yogurt'))).toBe(
+      false
+    );
 
     const savedAsDraft = await saveAiDietDraftAsPlan(ctx, result.draft, 'DRAFT');
     expect(savedAsDraft.ok && savedAsDraft.plan.status).toBe('DRAFT');

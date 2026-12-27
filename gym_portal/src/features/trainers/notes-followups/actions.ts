@@ -20,8 +20,7 @@ import type {
 } from './types/notes-followups.types';
 
 export type NoteActionResult =
-  | { ok: true; note: ClientNote }
-  | { ok: false; errors?: ClientNoteFieldErrors; message: string };
+  { ok: true; note: ClientNote } | { ok: false; errors?: ClientNoteFieldErrors; message: string };
 
 export type FollowUpActionResult =
   | { ok: true; followUp: FollowUpTask }
@@ -62,7 +61,8 @@ export async function saveClientNoteAction(args: {
     }
     return { ok: true, note: result.note };
   } catch (error) {
-    if (error instanceof NotesFollowUpsUnavailableError) return { ok: false, message: error.message };
+    if (error instanceof NotesFollowUpsUnavailableError)
+      return { ok: false, message: error.message };
     throw error;
   }
 }
@@ -77,7 +77,8 @@ export async function deleteClientNoteAction(args: {
     if (!result.ok) return { ok: false, message: 'Note not found.' };
     return { ok: true };
   } catch (error) {
-    if (error instanceof NotesFollowUpsUnavailableError) return { ok: false, message: error.message };
+    if (error instanceof NotesFollowUpsUnavailableError)
+      return { ok: false, message: error.message };
     throw error;
   }
 }
@@ -115,7 +116,8 @@ export async function saveFollowUpAction(args: {
     }
     return { ok: true, followUp: result.followUp };
   } catch (error) {
-    if (error instanceof NotesFollowUpsUnavailableError) return { ok: false, message: error.message };
+    if (error instanceof NotesFollowUpsUnavailableError)
+      return { ok: false, message: error.message };
     throw error;
   }
 }
@@ -138,7 +140,8 @@ export async function changeFollowUpStatusAction(args: {
     }
     return { ok: true, followUp: result.followUp };
   } catch (error) {
-    if (error instanceof NotesFollowUpsUnavailableError) return { ok: false, message: error.message };
+    if (error instanceof NotesFollowUpsUnavailableError)
+      return { ok: false, message: error.message };
     throw error;
   }
 }

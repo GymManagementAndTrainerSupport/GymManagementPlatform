@@ -1,6 +1,10 @@
 import { isMockDataEnabled } from '@/shared/lib/mock-data';
 import { getTrainerMembers } from '../../members/services/trainer-members.service';
-import { hasDietErrors, normalizeDietPlanInput, validateDietPlanInput } from '../lib/diet-plan-rules';
+import {
+  hasDietErrors,
+  normalizeDietPlanInput,
+  validateDietPlanInput,
+} from '../lib/diet-plan-rules';
 import {
   getSampleDietAiUsage,
   getSampleDietaryPreferences,
@@ -178,8 +182,7 @@ export function validateDietGenerationPreferences(
   }
 
   if (
-    preferences.additionalInstructions.trim().length >
-    AI_DIET_PREF_LIMITS.additionalInstructions
+    preferences.additionalInstructions.trim().length > AI_DIET_PREF_LIMITS.additionalInstructions
   ) {
     errors.additionalInstructions = `Keep additional instructions under ${AI_DIET_PREF_LIMITS.additionalInstructions} characters.`;
   }

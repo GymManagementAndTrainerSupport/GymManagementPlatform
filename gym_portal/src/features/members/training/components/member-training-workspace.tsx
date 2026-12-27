@@ -54,7 +54,7 @@ export function MemberTrainingWorkspace({
   const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
   const existingLog =
     selectedSession !== null
-      ? logs.find((l) => l.scheduledSessionId === selectedSession.id) ?? null
+      ? (logs.find((l) => l.scheduledSessionId === selectedSession.id) ?? null)
       : null;
 
   const handleSelectDate = (isoDate: string) => {
@@ -68,8 +68,9 @@ export function MemberTrainingWorkspace({
     const nextWeekDates = weekDatesFor(nextAnchorDate);
     const nextWeekSet = new Set(nextWeekDates);
     const sessionInNextWeek =
-      sessions.find((s) => s.scheduledDate === initialData.todayDate && nextWeekSet.has(s.scheduledDate)) ??
-      sessions.find((s) => nextWeekSet.has(s.scheduledDate));
+      sessions.find(
+        (s) => s.scheduledDate === initialData.todayDate && nextWeekSet.has(s.scheduledDate)
+      ) ?? sessions.find((s) => nextWeekSet.has(s.scheduledDate));
 
     if (sessionInNextWeek) {
       setSelectedDate(sessionInNextWeek.scheduledDate);

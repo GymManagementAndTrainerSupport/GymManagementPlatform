@@ -4,10 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { requirePortalSession } from '@/features/auth';
 import type { Locale } from '@/shared/i18n/config';
 import { submitWorkoutCompletionLog } from './services/member-training.service';
-import type {
-  CompleteWorkoutInput,
-  CompleteWorkoutResult,
-} from './types/member-training.types';
+import type { CompleteWorkoutInput, CompleteWorkoutResult } from './types/member-training.types';
 
 export async function completeWorkoutSessionAction({
   locale,

@@ -85,16 +85,36 @@ export function createMockProgressWorkoutLogs(
       { exerciseName: 'Goblet Squat', setsCompleted: 3, repsLabel: '10 reps', loadKg: 22.5 },
       { exerciseName: 'Barbell Hip Thrust', setsCompleted: 3, repsLabel: '10 reps', loadKg: 45 },
     ]),
-    entry('mpl-15', 56, 'Day 2 · Core & Hip Mobility', 'PARTIAL', 32, [], 'Foundational Mobility Block'),
-    entry('mpl-16', 64, 'Day 1 · Foundational Hinge & Squat', 'COMPLETED', 48, [
-      { exerciseName: 'Goblet Squat', setsCompleted: 3, repsLabel: '12 reps', loadKg: 20 },
-    ], 'Foundational Mobility Block'),
+    entry(
+      'mpl-15',
+      56,
+      'Day 2 · Core & Hip Mobility',
+      'PARTIAL',
+      32,
+      [],
+      'Foundational Mobility Block'
+    ),
+    entry(
+      'mpl-16',
+      64,
+      'Day 1 · Foundational Hinge & Squat',
+      'COMPLETED',
+      48,
+      [{ exerciseName: 'Goblet Squat', setsCompleted: 3, repsLabel: '12 reps', loadKg: 20 }],
+      'Foundational Mobility Block'
+    ),
     entry('mpl-17', 74, 'Day 3 · Pull & Core', 'MISSED', null, [], 'Foundational Mobility Block'),
 
     // 91–110 days ago
-    entry('mpl-18', 96, 'Day 1 · Onboarding Technique', 'COMPLETED', 44, [
-      { exerciseName: 'Goblet Squat', setsCompleted: 3, repsLabel: '10 reps', loadKg: 18 },
-    ], 'Foundational Mobility Block'),
+    entry(
+      'mpl-18',
+      96,
+      'Day 1 · Onboarding Technique',
+      'COMPLETED',
+      44,
+      [{ exerciseName: 'Goblet Squat', setsCompleted: 3, repsLabel: '10 reps', loadKg: 18 }],
+      'Foundational Mobility Block'
+    ),
 
     // Out-of-scope record belonging to another member
     entry(

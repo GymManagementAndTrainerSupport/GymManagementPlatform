@@ -3,7 +3,9 @@ import { encodeQrCode } from '../qr-code';
 
 describe('ISO/IEC 18004 QR code encoder', () => {
   it('generates valid versioned dimensions, finder patterns, timing tracks, and dark module', () => {
-    const matrix = encodeQrCode('GYMPASS|1|SGA-4821|memship-demo-1|mock-gym-a|1798210881|9a4f2c18c1d2');
+    const matrix = encodeQrCode(
+      'GYMPASS|1|SGA-4821|memship-demo-1|mock-gym-a|1798210881|9a4f2c18c1d2'
+    );
 
     expect(matrix.version).toBeGreaterThanOrEqual(3);
     expect(matrix.version).toBeLessThanOrEqual(6);

@@ -1,12 +1,6 @@
 import { isMockDataEnabled } from '@/shared/lib/mock-data';
-import {
-  calculatePeriodEndDate,
-  evaluateRenewalEligibility,
-} from '../lib/renewal-rules';
-import {
-  getMockGymMembershipContext,
-  type MockMembershipRecord,
-} from '../mocks/membership.mock';
+import { calculatePeriodEndDate, evaluateRenewalEligibility } from '../lib/renewal-rules';
+import { getMockGymMembershipContext, type MockMembershipRecord } from '../mocks/membership.mock';
 import { generateMemberQrCredential } from './member-qr.service';
 import type {
   MemberMembershipDetails,
@@ -43,8 +37,7 @@ export function toMembershipDetails(
   referenceDate: Date = new Date()
 ): MemberMembershipDetails {
   const daysRemaining = computeDaysRemaining(record.expiresAt, referenceDate);
-  const status =
-    record.status === 'ACTIVE' && daysRemaining <= 7 ? 'EXPIRING_SOON' : record.status;
+  const status = record.status === 'ACTIVE' && daysRemaining <= 7 ? 'EXPIRING_SOON' : record.status;
 
   return {
     ...record,

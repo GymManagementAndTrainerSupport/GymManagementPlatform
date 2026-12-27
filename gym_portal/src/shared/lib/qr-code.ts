@@ -19,18 +19,58 @@ type VersionSpec = {
 
 // Error Correction Level M specifications (ISO/IEC 18004 Tables 7 & 9, Versions 1–6).
 const VERSION_SPECS: VersionSpec[] = [
-  { version: 1, dataCodewords: 16, ecPerBlock: 10, blocks: 1, remainderBits: 0, alignmentCenters: [] },
-  { version: 2, dataCodewords: 28, ecPerBlock: 16, blocks: 1, remainderBits: 7, alignmentCenters: [6, 18] },
-  { version: 3, dataCodewords: 44, ecPerBlock: 26, blocks: 1, remainderBits: 7, alignmentCenters: [6, 22] },
-  { version: 4, dataCodewords: 64, ecPerBlock: 18, blocks: 2, remainderBits: 7, alignmentCenters: [6, 26] },
-  { version: 5, dataCodewords: 86, ecPerBlock: 24, blocks: 2, remainderBits: 7, alignmentCenters: [6, 30] },
-  { version: 6, dataCodewords: 108, ecPerBlock: 16, blocks: 4, remainderBits: 7, alignmentCenters: [6, 34] },
+  {
+    version: 1,
+    dataCodewords: 16,
+    ecPerBlock: 10,
+    blocks: 1,
+    remainderBits: 0,
+    alignmentCenters: [],
+  },
+  {
+    version: 2,
+    dataCodewords: 28,
+    ecPerBlock: 16,
+    blocks: 1,
+    remainderBits: 7,
+    alignmentCenters: [6, 18],
+  },
+  {
+    version: 3,
+    dataCodewords: 44,
+    ecPerBlock: 26,
+    blocks: 1,
+    remainderBits: 7,
+    alignmentCenters: [6, 22],
+  },
+  {
+    version: 4,
+    dataCodewords: 64,
+    ecPerBlock: 18,
+    blocks: 2,
+    remainderBits: 7,
+    alignmentCenters: [6, 26],
+  },
+  {
+    version: 5,
+    dataCodewords: 86,
+    ecPerBlock: 24,
+    blocks: 2,
+    remainderBits: 7,
+    alignmentCenters: [6, 30],
+  },
+  {
+    version: 6,
+    dataCodewords: 108,
+    ecPerBlock: 16,
+    blocks: 4,
+    remainderBits: 7,
+    alignmentCenters: [6, 34],
+  },
 ];
 
 // Precomputed 15-bit BCH format strings for ECC Level M (`00`) + masks `0..7` XOR `0x5412`.
-const FORMAT_BITS_M = [
-  0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0,
-];
+const FORMAT_BITS_M = [0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0];
 
 function gfMultiply(x: number, y: number): number {
   let a = x;
@@ -352,9 +392,13 @@ export function encodeQrCode(text: string): QrMatrix {
   const finalModules = modules.map((row, r) =>
     row.map((val, c) => (reserved[r][c] ? val : maskCondition(bestMask, r, c) ? !val : val))
   );
-  drawFormatBits((r, c, d) => {
-    finalModules[r][c] = d;
-  }, bestMask, size);
+  drawFormatBits(
+    (r, c, d) => {
+      finalModules[r][c] = d;
+    },
+    bestMask,
+    size
+  );
 
   return {
     version: spec.version,

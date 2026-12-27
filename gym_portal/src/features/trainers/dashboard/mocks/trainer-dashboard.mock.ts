@@ -66,13 +66,29 @@ export function createMockTrainerDashboardDataset(
 
   // 8 members assigned exclusively to this trainer within the active gym.
   const assignedMembers: AssignedMemberRecord[] = [
-    member('mem-101', 'Selamawit Bekele', 'Bole Main Branch', 'Upper/Lower Strength Split', 24, 1, 0),
+    member(
+      'mem-101',
+      'Selamawit Bekele',
+      'Bole Main Branch',
+      'Upper/Lower Strength Split',
+      24,
+      1,
+      0
+    ),
     member('mem-102', 'Dawit Tesfaye', 'Bole Main Branch', 'Lean Hypertrophy 4-Day', 4, 2, 0),
     member('mem-103', 'Hanna Girma', 'Kazanchis Branch', 'Functional Conditioning', 19, 17, 1),
     member('mem-104', 'Biniyam Tadesse', 'Bole Main Branch', 'Full-Body Foundation', 35, 9, 3),
     member('mem-105', 'Ruth Alemayehu', 'Kazanchis Branch', 'Athletic Mobility & Core', 6, 15, 4),
     member('mem-106', 'Natnael Kebede', 'Bole Main Branch', '5x5 Compound Progression', 42, 3, 0),
-    member('mem-107', 'LiyaSolomon Hailu', 'Kazanchis Branch', 'Endurance & Conditioning', 18, 2, 0),
+    member(
+      'mem-107',
+      'LiyaSolomon Hailu',
+      'Kazanchis Branch',
+      'Endurance & Conditioning',
+      18,
+      2,
+      0
+    ),
     member('mem-108', 'Ermias Desta', 'Bole Main Branch', 'Posture & Back Strength', 29, 4, 1),
   ].map((entry) =>
     entry.id === 'mem-107'
@@ -160,7 +176,8 @@ export function createMockTrainerDashboardDataset(
       memberId: 'mem-104',
       memberName: 'Biniyam Tadesse',
       planTitle: 'Full-Body Foundation — Deload & Schedule Adjustment',
-      changeSummary: 'Adaptive recommendation after 3 consecutive missed sessions: reduce weekly volume by 20%.',
+      changeSummary:
+        'Adaptive recommendation after 3 consecutive missed sessions: reduce weekly volume by 20%.',
       sourceLabel: 'AI-Suggested Plan Change',
       createdAt: isoDayOffset(now, -1),
       status: 'PENDING_REVIEW',
@@ -172,7 +189,8 @@ export function createMockTrainerDashboardDataset(
       memberId: 'mem-107',
       memberName: 'Liya Hailu',
       planTitle: '8-Week Half-Marathon & Strength Hybrid',
-      changeSummary: 'New AI-generated draft workout plan tailored to 4 training days and knee comfort notes.',
+      changeSummary:
+        'New AI-generated draft workout plan tailored to 4 training days and knee comfort notes.',
       sourceLabel: 'AI-Generated Draft',
       createdAt: isoDayOffset(now, -2),
       status: 'PENDING_REVIEW',
@@ -184,7 +202,8 @@ export function createMockTrainerDashboardDataset(
       memberId: 'mem-101',
       memberName: 'Selamawit Bekele',
       planTitle: 'Upper/Lower Strength Split — Phase 2 Progression',
-      changeSummary: 'Adaptive recommendation to increase primary compound load following 4-week consistency.',
+      changeSummary:
+        'Adaptive recommendation to increase primary compound load following 4-week consistency.',
       sourceLabel: 'AI-Suggested Plan Change',
       createdAt: isoDayOffset(now, 0),
       status: 'NEEDS_REVISION',

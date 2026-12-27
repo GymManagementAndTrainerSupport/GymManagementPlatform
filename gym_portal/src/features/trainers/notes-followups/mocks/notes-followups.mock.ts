@@ -146,8 +146,7 @@ function seedFollowUps(trainerId: string, gymId: string, now: Date): FollowUpTas
       status,
       completedAt: completedOffsetDays !== null ? isoDaysOffset(now, completedOffsetDays) : null,
       createdAt,
-      updatedAt:
-        completedOffsetDays !== null ? isoDaysOffset(now, completedOffsetDays) : createdAt,
+      updatedAt: completedOffsetDays !== null ? isoDaysOffset(now, completedOffsetDays) : createdAt,
     };
   };
 
@@ -233,8 +232,9 @@ export function mockNotesFollowUpsStore(
   gymId: string,
   referenceDate: Date = new Date()
 ): NotesFollowUpsStore {
-  const all = ((globalThis as { __mockTrainerNotesFollowUps?: Map<string, NotesFollowUpsStore> })
-    .__mockTrainerNotesFollowUps ??= new Map());
+  const all = ((
+    globalThis as { __mockTrainerNotesFollowUps?: Map<string, NotesFollowUpsStore> }
+  ).__mockTrainerNotesFollowUps ??= new Map());
   const key = `${trainerId}:${gymId}`;
   let store = all.get(key);
   if (!store) {

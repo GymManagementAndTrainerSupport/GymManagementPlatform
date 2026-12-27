@@ -106,8 +106,8 @@ export function ProgressInsightsSection({
 
       {!pending && !response && (
         <p className="mt-3 text-xs text-white/65">
-          Generate concise coaching recommendations and plateau checks from {memberName}’s
-          recorded history.
+          Generate concise coaching recommendations and plateau checks from {memberName}’s recorded
+          history.
         </p>
       )}
 

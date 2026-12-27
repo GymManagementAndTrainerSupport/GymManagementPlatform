@@ -46,9 +46,7 @@ export function MemberFitnessProfileSection({
     profile.fitness.experienceLevel
   );
   const [availableDaysPerWeek, setAvailableDaysPerWeek] = useState(initialDays);
-  const [foodPreferences, setFoodPreferences] = useState<string[]>(
-    profile.fitness.foodPreferences
-  );
+  const [foodPreferences, setFoodPreferences] = useState<string[]>(profile.fitness.foodPreferences);
   const [healthAndInjuryNotes, setHealthAndInjuryNotes] = useState(
     profile.fitness.healthAndInjuryNotes
   );
@@ -242,9 +240,7 @@ export function MemberFitnessProfileSection({
             </button>
           ))}
         </div>
-        {errors?.fitnessGoal && (
-          <p className="mt-1 text-xs text-rose-300">{errors.fitnessGoal}</p>
-        )}
+        {errors?.fitnessGoal && <p className="mt-1 text-xs text-rose-300">{errors.fitnessGoal}</p>}
       </div>
 
       <div className="grid grid-cols-2 gap-3">

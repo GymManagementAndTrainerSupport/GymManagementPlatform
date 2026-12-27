@@ -21,7 +21,10 @@ const fullDate = new Intl.DateTimeFormat('en-GB', {
 function LogStatus({ status }: { status: WorkoutSessionStatus }) {
   return (
     <span className="inline-flex items-center gap-2 text-xs whitespace-nowrap text-white/85">
-      <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-full ${STATUS_DOTS[status]}`} />
+      <span
+        aria-hidden="true"
+        className={`size-1.5 shrink-0 rounded-full ${STATUS_DOTS[status]}`}
+      />
       {STATUS_LABELS[status]}
     </span>
   );

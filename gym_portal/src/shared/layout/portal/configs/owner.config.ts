@@ -124,8 +124,7 @@ export const ownerPortalConfig: PortalConfig = {
       slug: 'profile',
       label: 'My Profile',
       icon: 'profile',
-      description:
-        'Manage your owner account details and business-level account settings.',
+      description: 'Manage your owner account details and business-level account settings.',
       tabs: [
         portalTab(
           'info',

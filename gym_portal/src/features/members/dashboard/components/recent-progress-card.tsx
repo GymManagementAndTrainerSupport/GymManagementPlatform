@@ -25,7 +25,7 @@ export function RecentProgressCard({
       >
         <h3
           id="member-progress-heading"
-          className="text-center text-xs font-medium tracking-[0.06em] text-white/75 uppercase motion-safe:transition-colors group-hover:text-white"
+          className="text-center text-xs font-medium tracking-[0.06em] text-white/75 uppercase group-hover:text-white motion-safe:transition-colors"
         >
           Recent Progress
         </h3>
@@ -61,9 +61,7 @@ export function RecentProgressCard({
                 {progress.weightChangeKg !== null && (
                   <span className="text-brand-300 ml-1.5 font-medium">
                     {formatWeightDelta(progress.weightChangeKg)}
-                    {progress.measurementPeriodLabel
-                      ? ` (${progress.measurementPeriodLabel})`
-                      : ''}
+                    {progress.measurementPeriodLabel ? ` (${progress.measurementPeriodLabel})` : ''}
                   </span>
                 )}
                 {progress.latestRecordedAt && (

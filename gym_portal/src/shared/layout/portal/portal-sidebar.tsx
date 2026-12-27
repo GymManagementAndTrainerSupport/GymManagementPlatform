@@ -112,7 +112,9 @@ export function PortalSidebar({
         {brandBlock(collapsed)}
 
         <Suspense
-          fallback={<PortalNavigationFallback locale={locale} config={config} collapsed={collapsed} />}
+          fallback={
+            <PortalNavigationFallback locale={locale} config={config} collapsed={collapsed} />
+          }
         >
           <PortalNavigation locale={locale} config={config} collapsed={collapsed} />
         </Suspense>
@@ -132,7 +134,7 @@ export function PortalSidebar({
             onClick={onToggleCollapse}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="focus-visible:outline-brand-400 grid size-8 shrink-0 place-items-center rounded-md text-zinc-400 motion-safe:transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2"
+            className="focus-visible:outline-brand-400 grid size-8 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-white/10 hover:text-white focus-visible:outline-2 motion-safe:transition-colors"
           >
             {collapsed ? (
               <PanelLeftOpenIcon className="size-4" />
@@ -157,7 +159,7 @@ export function PortalSidebar({
         ref={drawerRef}
         inert={!mobileOpen}
         aria-label={`${config.portalName} mobile navigation`}
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-zinc-800 bg-zinc-950 text-white shadow-2xl [color-scheme:dark] motion-safe:transition-transform motion-safe:duration-200 lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-zinc-800 bg-zinc-950 text-white [color-scheme:dark] shadow-2xl motion-safe:transition-transform motion-safe:duration-200 lg:hidden ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -175,18 +177,10 @@ export function PortalSidebar({
 
         <Suspense
           fallback={
-            <PortalNavigationFallback
-              locale={locale}
-              config={config}
-              onNavigate={onCloseMobile}
-            />
+            <PortalNavigationFallback locale={locale} config={config} onNavigate={onCloseMobile} />
           }
         >
-          <PortalNavigation
-            locale={locale}
-            config={config}
-            onNavigate={onCloseMobile}
-          />
+          <PortalNavigation locale={locale} config={config} onNavigate={onCloseMobile} />
         </Suspense>
 
         <div className="border-t border-white/10 px-2.5 py-2.5">{userSlot}</div>

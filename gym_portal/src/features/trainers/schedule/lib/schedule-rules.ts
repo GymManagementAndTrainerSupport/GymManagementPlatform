@@ -105,7 +105,9 @@ export function validateAppointmentInput(
   if (dow !== null) {
     const daySlots = availability.filter((slot) => slot.dayOfWeek === dow);
     const blocked = daySlots.find(
-      (slot) => !slot.isAvailable && timesOverlap(input.startTime, input.endTime, slot.startTime, slot.endTime)
+      (slot) =>
+        !slot.isAvailable &&
+        timesOverlap(input.startTime, input.endTime, slot.startTime, slot.endTime)
     );
     if (blocked) {
       errors.conflict = `Overlaps unavailable block (${blocked.startTime}–${blocked.endTime}${blocked.label ? `: ${blocked.label}` : ''}).`;

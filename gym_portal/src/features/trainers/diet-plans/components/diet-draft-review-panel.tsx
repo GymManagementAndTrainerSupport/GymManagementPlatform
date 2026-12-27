@@ -8,11 +8,7 @@ import { field, quietButton } from '../../members/components/styles';
 import { saveDietPlanAction } from '../actions';
 import { DIET_LIMITS, hasDietErrors, validateDietPlanInput } from '../lib/diet-plan-rules';
 import type { GeneratedDietDraft } from '../types/ai-diet-generator.types';
-import type {
-  DietMealType,
-  DietPlanFieldErrors,
-  DietPlanInput,
-} from '../types/diet-plans.types';
+import type { DietMealType, DietPlanFieldErrors, DietPlanInput } from '../types/diet-plans.types';
 import { DIET_MEAL_TYPE_LABELS, primaryButton } from './diet-plan-status';
 
 type DraftRow = {
@@ -158,7 +154,10 @@ export function DietDraftReviewPanel({
       </div>
 
       {message && (
-        <p role="alert" className="mb-4 border-l-4 border-rose-400 bg-rose-400/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mb-4 border-l-4 border-rose-400 bg-rose-400/10 px-4 py-3 text-sm"
+        >
           {message}
         </p>
       )}
@@ -362,7 +361,12 @@ export function DietDraftReviewPanel({
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-white/10 pt-4">
-        <button type="button" disabled={pending} onClick={() => save(false)} className={quietButton}>
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => save(false)}
+          className={quietButton}
+        >
           {pending ? 'Saving…' : 'Save as Draft'}
         </button>
         <button

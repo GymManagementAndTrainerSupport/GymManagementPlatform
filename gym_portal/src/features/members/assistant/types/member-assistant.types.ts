@@ -3,12 +3,7 @@
 export type AssistantLanguage = 'EN' | 'AM';
 export type AssistantLanguagePreference = 'AUTO' | AssistantLanguage;
 
-export type KnowledgeCategory =
-  | 'HOURS'
-  | 'MEMBERSHIP_PLANS'
-  | 'FACILITIES'
-  | 'POLICIES'
-  | 'FAQ';
+export type KnowledgeCategory = 'HOURS' | 'MEMBERSHIP_PLANS' | 'FACILITIES' | 'POLICIES' | 'FAQ';
 
 export type GymKnowledgeDocument = {
   id: string;
@@ -76,16 +71,10 @@ export type RecommendationScenarioKey =
   | 'AI_UNAVAILABLE';
 
 export type RecommendationActionType =
-  | 'KEEP_PROGRESSING'
-  | 'REPEAT_WEEK'
-  | 'REDUCE_LOAD'
-  | 'REVIEW_MISSED'
-  | 'INSUFFICIENT_DATA';
+  'KEEP_PROGRESSING' | 'REPEAT_WEEK' | 'REDUCE_LOAD' | 'REVIEW_MISSED' | 'INSUFFICIENT_DATA';
 
 export type TrainerDraftApprovalStatus =
-  | 'NOT_REQUIRED'
-  | 'READY_TO_PROPOSE'
-  | 'PENDING_TRAINER_APPROVAL';
+  'NOT_REQUIRED' | 'READY_TO_PROPOSE' | 'PENDING_TRAINER_APPROVAL';
 
 export type MockMemberFitnessSnapshot = {
   scenarioKey: RecommendationScenarioKey;

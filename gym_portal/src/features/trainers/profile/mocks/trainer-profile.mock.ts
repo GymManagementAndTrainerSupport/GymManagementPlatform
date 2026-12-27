@@ -22,11 +22,10 @@ function seedProfileRecord(ctx: ProfileTrainerContext, referenceDate: Date): Tra
     trainerId: ctx.trainerId,
     gymId,
     gymName: ctx.gymName ?? (gymId === 'mock-gym-b' ? 'Sample Gym B' : 'Sample Gym A'),
-    branches:
-      gymId === 'mock-gym-b'
-        ? ['Piassa Branch']
-        : ['Bole Main Branch', 'Kazanchis Branch'],
-    avatarUrl: isDemoTrainer ? (ctx.sessionAvatarUrl ?? DEFAULT_AVATAR_URL) : (ctx.sessionAvatarUrl ?? null),
+    branches: gymId === 'mock-gym-b' ? ['Piassa Branch'] : ['Bole Main Branch', 'Kazanchis Branch'],
+    avatarUrl: isDemoTrainer
+      ? (ctx.sessionAvatarUrl ?? DEFAULT_AVATAR_URL)
+      : (ctx.sessionAvatarUrl ?? null),
     personal: {
       fullName: ctx.sessionFullName ?? (isDemoTrainer ? 'Yonas Trainer' : 'Assigned Trainer'),
       email: isDemoTrainer ? 'trainer@gmail.com' : 'coach@sample.example',

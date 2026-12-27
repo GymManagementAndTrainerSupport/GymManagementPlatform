@@ -170,10 +170,7 @@ export async function setWorkoutPlanStatus(
   requireMocks();
   const members = await assignedMembers(ctx);
   const plan = storeFor(ctx).plans.find((p) => p.id === planId && own(ctx)(p));
-  if (
-    !plan ||
-    (!plan.id.startsWith('wplan-demo-') && !members.some((m) => m.id === plan.memberId))
-  )
+  if (!plan || (!plan.id.startsWith('wplan-demo-') && !members.some((m) => m.id === plan.memberId)))
     return { ok: false, reason: 'not_found' };
   if (!canChangeStatus(plan.status, status)) return { ok: false, reason: 'not_allowed' };
   plan.status = status;

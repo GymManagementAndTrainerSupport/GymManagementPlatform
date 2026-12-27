@@ -152,14 +152,17 @@ export const adminPortalConfig: PortalConfig = {
       icon: 'audit',
       description:
         'Review platform-wide administrative audit records, gym approvals, and status changes. Coming soon.',
-      sections: ['Administrative Actions', 'Gym Approval & Status Events', 'Package & Billing Audit'],
+      sections: [
+        'Administrative Actions',
+        'Gym Approval & Status Events',
+        'Package & Billing Audit',
+      ],
     },
     {
       slug: 'profile',
       label: 'My Profile',
       icon: 'profile',
-      description:
-        'Manage your platform administrator account details and personal settings.',
+      description: 'Manage your platform administrator account details and personal settings.',
       tabs: [
         portalTab(
           'account',
@@ -213,7 +216,8 @@ export const adminPortalConfig: PortalConfig = {
       slug: 'subscription-details',
       label: 'Subscriptions & Payments',
       icon: 'log',
-      description: 'Gym subscriptions, subscription details, platform payments, and payment records.',
+      description:
+        'Gym subscriptions, subscription details, platform payments, and payment records.',
       activeNavSlug: 'subscriptions',
       defaultTab: 'details',
     },
@@ -221,7 +225,8 @@ export const adminPortalConfig: PortalConfig = {
       slug: 'payments',
       label: 'Subscriptions & Payments',
       icon: 'payments',
-      description: 'Gym subscriptions, subscription details, platform payments, and payment records.',
+      description:
+        'Gym subscriptions, subscription details, platform payments, and payment records.',
       activeNavSlug: 'subscriptions',
       defaultTab: 'payments',
     },

@@ -143,7 +143,9 @@ export async function saveProfileAvailabilityAction(args: {
     const ctx = await profileContext(args.locale);
     const raw = (args.input ?? {}) as Record<string, unknown>;
     const dayRaw = Number(raw.dayOfWeek);
-    const dayOfWeek = (Number.isInteger(dayRaw) && dayRaw >= 0 && dayRaw <= 6 ? dayRaw : 1) as DayOfWeek;
+    const dayOfWeek = (
+      Number.isInteger(dayRaw) && dayRaw >= 0 && dayRaw <= 6 ? dayRaw : 1
+    ) as DayOfWeek;
     const res = await upsertAvailabilitySlot(
       { trainerId: ctx.trainerId, gymId: ctx.gymId },
       typeof args.slotId === 'string' && args.slotId ? args.slotId : null,

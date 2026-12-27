@@ -62,7 +62,9 @@ export function ScheduleExplorer({
   const handleSavedAppointment = (saved: ScheduledAppointment, isEdit: boolean) => {
     setAppointments((cur) => {
       const next = isEdit ? cur.map((a) => (a.id === saved.id ? saved : a)) : [...cur, saved];
-      return next.sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+      return next.sort(
+        (a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime)
+      );
     });
     setSchedulerOpen(false);
     setEditingApt(null);

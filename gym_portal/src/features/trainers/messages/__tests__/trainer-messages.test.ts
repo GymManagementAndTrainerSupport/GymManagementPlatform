@@ -30,9 +30,9 @@ describe('trainer messages rules & real-time state reconciliation', () => {
     resetMockMessagesStoreForTests();
     const inbox = await getTrainerMessagesInbox(ctx, { referenceDate: fixedNow });
     expect(filterConversations(inbox.conversations, 'Dawit')).toHaveLength(1);
-    expect(filterConversations(inbox.conversations, '', 'UNREAD').every((c) => c.unreadCount > 0)).toBe(
-      true
-    );
+    expect(
+      filterConversations(inbox.conversations, '', 'UNREAD').every((c) => c.unreadCount > 0)
+    ).toBe(true);
   });
 
   it('deduplicates real-time events, avoids mixing threads, and updates unread counts', async () => {
@@ -73,9 +73,9 @@ describe('trainer messages rules & real-time state reconciliation', () => {
     const conv102After = state2.conversations.find((c) => c.id === 'conv-102')!;
     expect(conv102After.unreadCount).toBe(3); // was 2 + 1 unique realtime message (not 4!)
     expect(state2.messagesByConversation['conv-102']).toHaveLength(1);
-    expect(state2.messagesByConversation['conv-101'].every((m) => m.conversationId === 'conv-101')).toBe(
-      true
-    );
+    expect(
+      state2.messagesByConversation['conv-101'].every((m) => m.conversationId === 'conv-101')
+    ).toBe(true);
 
     // Reconciling an optimistic message with its persisted record avoids duplicates.
     const reconciled = mergeMessagesChronologically(
@@ -120,9 +120,9 @@ describe('trainer messages service (mock data)', () => {
 
   it('scopes conversations strictly to the signed-in trainer and gym (FR-MSG-05)', async () => {
     const inbox = await getTrainerMessagesInbox(ctx, { referenceDate: fixedNow });
-    expect(inbox.conversations.every((c) => c.trainerId === ctx.trainerId && c.gymId === ctx.gymId)).toBe(
-      true
-    );
+    expect(
+      inbox.conversations.every((c) => c.trainerId === ctx.trainerId && c.gymId === ctx.gymId)
+    ).toBe(true);
     expect(inbox.conversations.map((c) => c.id)).not.toContain('conv-901');
     expect(inbox.conversations.map((c) => c.id)).not.toContain('conv-902');
 
@@ -167,12 +167,20 @@ describe('trainer messages service (mock data)', () => {
 
     const send1 = await sendTrainerMessage(
       ctx,
-      { conversationId: 'conv-102', body: '  Target 160g protein daily.  ', clientTempId: 'temp-retry' },
+      {
+        conversationId: 'conv-102',
+        body: '  Target 160g protein daily.  ',
+        clientTempId: 'temp-retry',
+      },
       fixedNow
     );
     const send2 = await sendTrainerMessage(
       ctx,
-      { conversationId: 'conv-102', body: 'Target 160g protein daily.', clientTempId: 'temp-retry' },
+      {
+        conversationId: 'conv-102',
+        body: 'Target 160g protein daily.',
+        clientTempId: 'temp-retry',
+      },
       fixedNow
     );
     expect(send1.ok && send2.ok).toBe(true);

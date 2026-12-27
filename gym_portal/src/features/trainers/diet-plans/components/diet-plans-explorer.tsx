@@ -23,17 +23,10 @@ import {
 } from './diet-plan-status';
 import { DietPlansHeader } from './diet-plans-header';
 
-export const dietPlansPath = (locale: Locale, rest = '') =>
-  `/${locale}/trainer/diet-plans${rest}`;
+export const dietPlansPath = (locale: Locale, rest = '') => `/${locale}/trainer/diet-plans${rest}`;
 
 /** Search, filters, the list of the trainer's diet plans and paging. */
-export function DietPlansExplorer({
-  locale,
-  data,
-}: {
-  locale: Locale;
-  data: DietPlansData;
-}) {
+export function DietPlansExplorer({ locale, data }: { locale: Locale; data: DietPlansData }) {
   const searchId = useId();
   const [query, setQuery] = useState<DietPlansQuery>(DEFAULT_DIET_PLANS_QUERY);
   const [page, setPage] = useState(1);
@@ -42,13 +35,9 @@ export function DietPlansExplorer({
   const visible = useMemo(() => filterDietPlans(plans, query), [plans, query]);
   const pages = Math.max(1, Math.ceil(visible.length / DIET_PLANS_PAGE_SIZE));
   const current = Math.min(page, pages);
-  const shown = visible.slice(
-    (current - 1) * DIET_PLANS_PAGE_SIZE,
-    current * DIET_PLANS_PAGE_SIZE
-  );
+  const shown = visible.slice((current - 1) * DIET_PLANS_PAGE_SIZE, current * DIET_PLANS_PAGE_SIZE);
   const filtered = isDietPlansFiltered(query);
-  const statusCount = (status: DietPlanStatus) =>
-    plans.filter((p) => p.status === status).length;
+  const statusCount = (status: DietPlanStatus) => plans.filter((p) => p.status === status).length;
   const membersWithPlans = members.filter((m) => plans.some((p) => p.memberId === m.id));
 
   const set = <K extends keyof DietPlansQuery>(key: K, value: DietPlansQuery[K]) => {
@@ -152,9 +141,7 @@ export function DietPlansExplorer({
 
           {visible.length === 0 ? (
             <section className="border border-white/15 bg-zinc-900/75 px-6 py-12 text-center">
-              <p className="text-sm font-semibold">
-                No diet plans match your search or filters.
-              </p>
+              <p className="text-sm font-semibold">No diet plans match your search or filters.</p>
               <button
                 type="button"
                 onClick={() => {
@@ -217,9 +204,8 @@ export function DietPlansExplorer({
                       >
                         <span>{formatDurationWeeks(plan.durationWeeks)}</span>
                         <span className="block text-xs text-white/55">
-                          {dietScheduleDays(plan)}{' '}
-                          {dietScheduleDays(plan) === 1 ? 'day' : 'days'} · {plan.meals.length}{' '}
-                          {plan.meals.length === 1 ? 'meal' : 'meals'}
+                          {dietScheduleDays(plan)} {dietScheduleDays(plan) === 1 ? 'day' : 'days'} ·{' '}
+                          {plan.meals.length} {plan.meals.length === 1 ? 'meal' : 'meals'}
                         </span>
                       </td>
                       <td className={`${cell} px-2.5 py-3 text-sm whitespace-nowrap text-white/85`}>

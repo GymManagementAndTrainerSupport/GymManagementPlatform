@@ -182,7 +182,10 @@ describe('consolidated portal navigation config and RBAC', () => {
     ];
 
     for (const fileName of portalRuntimeFiles) {
-      const source = fs.readFileSync(path.join(process.cwd(), 'src/shared/layout/portal', fileName), 'utf8');
+      const source = fs.readFileSync(
+        path.join(process.cwd(), 'src/shared/layout/portal', fileName),
+        'utf8'
+      );
       expect(source).not.toContain('PORTAL_CONFIGS');
     }
   });

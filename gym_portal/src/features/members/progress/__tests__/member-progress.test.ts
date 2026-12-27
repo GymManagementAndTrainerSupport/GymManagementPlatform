@@ -109,16 +109,12 @@ describe('Member Portal — My Progress calculations and service', () => {
       REF_DATE
     );
 
-    const singleArmRow = view30.exerciseSeries.find(
-      (s) => s.exerciseName === 'Single-Arm Row'
-    );
+    const singleArmRow = view30.exerciseSeries.find((s) => s.exerciseName === 'Single-Arm Row');
     expect(singleArmRow).toBeDefined();
     expect(singleArmRow?.sessionCount).toBe(1);
     expect(singleArmRow?.deltaValue).toBeNull();
 
-    const gobletSquat = view30.exerciseSeries.find(
-      (s) => s.exerciseName === 'Goblet Squat'
-    );
+    const gobletSquat = view30.exerciseSeries.find((s) => s.exerciseName === 'Goblet Squat');
     expect(gobletSquat).toBeDefined();
     expect(gobletSquat?.sessionCount).toBe(3);
     expect(gobletSquat?.deltaValue).toBe(2); // 26 -> 28 kg inside 30d window

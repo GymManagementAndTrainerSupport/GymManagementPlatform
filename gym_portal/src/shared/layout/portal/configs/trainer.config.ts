@@ -216,7 +216,8 @@ export const trainerPortalConfig: PortalConfig = {
       slug: 'training-plans/generate',
       label: 'AI Workout Plan Generator',
       icon: 'assistant',
-      description: 'Draft a workout plan with AI from the member’s profile, equipment and your constraints.',
+      description:
+        'Draft a workout plan with AI from the member’s profile, equipment and your constraints.',
       activeNavSlug: 'training-plans',
     },
     {

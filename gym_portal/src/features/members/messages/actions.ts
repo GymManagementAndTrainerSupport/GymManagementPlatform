@@ -15,12 +15,15 @@ import type {
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export type LoadMemberMessagesActionResult =
-  | { ok: true; page: MessagesPageResult; readAt: string | null }
-  | { ok: false; message: string };
+  { ok: true; page: MessagesPageResult; readAt: string | null } | { ok: false; message: string };
 
 export type SendMemberMessageActionResult =
   | { ok: true; message: ChatMessage; conversation: MemberConversationSummary }
-  | { ok: false; reason: 'invalid' | 'not_found' | 'assignment_ended' | 'unavailable'; error: string };
+  | {
+      ok: false;
+      reason: 'invalid' | 'not_found' | 'assignment_ended' | 'unavailable';
+      error: string;
+    };
 
 const str = (value: unknown, max = 2500) => (typeof value === 'string' ? value.slice(0, max) : '');
 

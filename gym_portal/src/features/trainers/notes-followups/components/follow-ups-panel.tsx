@@ -87,8 +87,7 @@ export function FollowUpsPanel({
       });
   }, [followUps, search, statusFilter, memberFilter, todayDate]);
 
-  const filtered =
-    search.trim() !== '' || statusFilter !== 'all' || memberFilter !== 'all';
+  const filtered = search.trim() !== '' || statusFilter !== 'all' || memberFilter !== 'all';
   const activeMemberCount = memberFilter !== 'all' ? 1 : 0;
 
   const changeStatus = (followUpId: string, status: FollowUpTaskStatus, msg: string) => {
@@ -107,7 +106,11 @@ export function FollowUpsPanel({
     <div>
       {/* Status filter pills + New Follow-up CTA */}
       <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div role="group" aria-label="Filter follow-ups by status" className="flex flex-wrap gap-1.5">
+        <div
+          role="group"
+          aria-label="Filter follow-ups by status"
+          className="flex flex-wrap gap-1.5"
+        >
           {STATUS_PILLS.map((pill) => (
             <button
               key={pill.id}
@@ -224,7 +227,10 @@ export function FollowUpsPanel({
       )}
 
       {error && (
-        <p role="alert" className="mb-4 border-l-4 border-rose-400 bg-rose-400/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mb-4 border-l-4 border-rose-400 bg-rose-400/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -290,7 +296,7 @@ export function FollowUpsPanel({
                 key={task.id}
                 className={`border p-4 sm:p-5 ${
                   overdue
-                    ? 'border-rose-300/35 border-l-2 border-l-rose-400 bg-zinc-900/80'
+                    ? 'border-l-2 border-rose-300/35 border-l-rose-400 bg-zinc-900/80'
                     : isHighlighted
                       ? 'border-brand-400/70 bg-zinc-900/85'
                       : task.status === 'OPEN'

@@ -46,7 +46,7 @@ export function ComingSoonPage({
   return (
     <section
       aria-labelledby="coming-soon-heading"
-      className="border border-white/20 bg-white/10 p-6 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/15 ring-inset backdrop-blur-md sm:p-10"
+      className="border border-white/20 bg-white/10 p-6 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/15 backdrop-blur-md ring-inset sm:p-10"
     >
       <div className="mx-auto max-w-xl py-4 text-center sm:py-8">
         <div className="border-brand-400/30 bg-brand-400/15 text-brand-300 mx-auto grid size-14 place-items-center border">
@@ -81,7 +81,10 @@ export function ComingSoonPage({
                   key={section}
                   className="flex items-center gap-2 border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-medium text-white/90"
                 >
-                  <span aria-hidden="true" className="bg-brand-400 size-1.5 shrink-0 rounded-full" />
+                  <span
+                    aria-hidden="true"
+                    className="bg-brand-400 size-1.5 shrink-0 rounded-full"
+                  />
                   <span>{section}</span>
                 </li>
               ))}

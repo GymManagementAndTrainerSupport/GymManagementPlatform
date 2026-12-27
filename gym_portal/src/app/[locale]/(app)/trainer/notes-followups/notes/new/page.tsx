@@ -1,5 +1,8 @@
 import { Suspense } from 'react';
-import { NewClientNoteContent, NotesFollowUpsSkeleton } from '@/features/trainers/notes-followups/components/notes-followups';
+import {
+  NewClientNoteContent,
+  NotesFollowUpsSkeleton,
+} from '@/features/trainers/notes-followups/components/notes-followups';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
 export default function Page({

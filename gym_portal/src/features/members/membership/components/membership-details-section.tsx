@@ -82,7 +82,8 @@ export function MembershipDetailsSection({
               {formatShortDate(membership.expiresAt, locale)}
               {membership.status !== 'EXPIRED' && membership.status !== 'CANCELLED' && (
                 <span className="text-brand-300 ml-2 text-xs font-medium">
-                  ({membership.daysRemaining} {membership.daysRemaining === 1 ? 'day' : 'days'} left)
+                  ({membership.daysRemaining} {membership.daysRemaining === 1 ? 'day' : 'days'}{' '}
+                  left)
                 </span>
               )}
             </dd>

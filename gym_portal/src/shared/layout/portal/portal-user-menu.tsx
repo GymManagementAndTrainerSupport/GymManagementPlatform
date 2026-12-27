@@ -131,7 +131,7 @@ export function PortalHeaderProfileButton({
       onClick={openProfileModal}
       aria-haspopup="dialog"
       title="My Profile"
-      className="group/profile focus-visible:outline-brand-400 flex items-center gap-2.5 rounded text-sm text-zinc-200 motion-safe:transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+      className="group/profile focus-visible:outline-brand-400 flex items-center gap-2.5 rounded text-sm text-zinc-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:transition-colors"
     >
       <span className="hidden max-w-40 truncate font-medium sm:inline">{userName}</span>
       <PortalAvatar

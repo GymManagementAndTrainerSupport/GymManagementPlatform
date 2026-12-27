@@ -5,11 +5,7 @@ import {
 } from '@/features/members/assistant/components/member-assistant';
 import { defaultLocale, isLocale } from '@/shared/i18n/config';
 
-export default function Page({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default function Page({ params }: { params: Promise<{ locale: string }> }) {
   return (
     <Suspense fallback={<MemberAssistantSkeleton />}>
       <Content params={params} />
@@ -17,11 +13,7 @@ export default function Page({
   );
 }
 
-async function Content({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+async function Content({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   return <MemberAssistantContent locale={isLocale(raw) ? raw : defaultLocale} />;
 }

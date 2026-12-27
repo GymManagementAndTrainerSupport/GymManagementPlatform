@@ -34,16 +34,14 @@ import type {
 // is rebuilt and checked by the service.
 
 export type DietPlanActionResult =
-  | { ok: true; planId: string }
-  | { ok: false; errors?: DietPlanFieldErrors; message: string };
+  { ok: true; planId: string } | { ok: false; errors?: DietPlanFieldErrors; message: string };
 
 const str = (value: unknown, max = 500) => (typeof value === 'string' ? value.slice(0, max) : '');
 const nullableStr = (value: unknown, max = 500) =>
   typeof value === 'string' ? value.slice(0, max) : null;
 const int = (value: unknown) =>
   typeof value === 'number' && Number.isFinite(value) ? Math.trunc(value) : NaN;
-const nullableInt = (value: unknown) =>
-  value === null || value === undefined ? null : int(value);
+const nullableInt = (value: unknown) => (value === null || value === undefined ? null : int(value));
 
 const MEAL_TYPES: DietMealType[] = ['BREAKFAST', 'LUNCH', 'DINNER', 'SNACK'];
 const mealType = (value: unknown): DietMealType =>

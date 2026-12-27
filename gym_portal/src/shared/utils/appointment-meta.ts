@@ -6,12 +6,7 @@
 export type AppointmentType = 'TRAINING_SESSION' | 'ASSESSMENT' | 'CONSULTATION';
 
 export type AppointmentStatus =
-  | 'PENDING_CONFIRMATION'
-  | 'CONFIRMED'
-  | 'COMPLETED'
-  | 'DECLINED'
-  | 'CANCELLED'
-  | 'NO_SHOW';
+  'PENDING_CONFIRMATION' | 'CONFIRMED' | 'COMPLETED' | 'DECLINED' | 'CANCELLED' | 'NO_SHOW';
 
 export const APPOINTMENT_TYPE_LABELS: Record<AppointmentType, string> = {
   TRAINING_SESSION: 'Training Session',

@@ -7,11 +7,13 @@ import type {
 } from '../types/member-training.types';
 import { getMockExercisesForPlan } from './workout-exercises.mock';
 
-export function createMockActiveWorkoutPlan(options: {
-  memberId?: string;
-  gymId?: string;
-  referenceDate?: Date;
-} = {}): MemberActiveWorkoutPlan {
+export function createMockActiveWorkoutPlan(
+  options: {
+    memberId?: string;
+    gymId?: string;
+    referenceDate?: Date;
+  } = {}
+): MemberActiveWorkoutPlan {
   const now = options.referenceDate ?? new Date();
   const todayIso = now.toISOString().slice(0, 10);
 
@@ -37,10 +39,34 @@ export function createMockActiveWorkoutPlan(options: {
 export type RawMockScheduledSession = Omit<MemberScheduledWorkoutSession, 'status' | 'logId'>;
 
 const DAY_TEMPLATES = [
-  { offsetFromMonday: 0, dayNumber: 1, dayTitle: 'Lower Body Strength', focusSummary: 'Quads, hinges & core bracing', startTime: '08:30' },
-  { offsetFromMonday: 2, dayNumber: 2, dayTitle: 'Core & Hip Mobility', focusSummary: 'Anti-rotation & hip control', startTime: '17:30' },
-  { offsetFromMonday: 4, dayNumber: 3, dayTitle: 'Posterior Chain & Push', focusSummary: 'Glutes, hamstrings & sled work', startTime: '09:00' },
-  { offsetFromMonday: 5, dayNumber: 4, dayTitle: 'Athletic Conditioning', focusSummary: 'Power hinges, push-ups & carries', startTime: '10:00' },
+  {
+    offsetFromMonday: 0,
+    dayNumber: 1,
+    dayTitle: 'Lower Body Strength',
+    focusSummary: 'Quads, hinges & core bracing',
+    startTime: '08:30',
+  },
+  {
+    offsetFromMonday: 2,
+    dayNumber: 2,
+    dayTitle: 'Core & Hip Mobility',
+    focusSummary: 'Anti-rotation & hip control',
+    startTime: '17:30',
+  },
+  {
+    offsetFromMonday: 4,
+    dayNumber: 3,
+    dayTitle: 'Posterior Chain & Push',
+    focusSummary: 'Glutes, hamstrings & sled work',
+    startTime: '09:00',
+  },
+  {
+    offsetFromMonday: 5,
+    dayNumber: 4,
+    dayTitle: 'Athletic Conditioning',
+    focusSummary: 'Power hinges, push-ups & carries',
+    startTime: '10:00',
+  },
 ] as const;
 
 /**
@@ -49,12 +75,14 @@ const DAY_TEMPLATES = [
  * Also pins one scheduled session on `todayIso` when `todayIso` falls on a rest weekday (Sun/Tue/Thu)
  * by mapping that week's closest template to today's slot so the member always sees a live "Today" workout demo.
  */
-export function createMockScheduledSessions(options: {
-  memberId?: string;
-  gymId?: string;
-  planId?: string;
-  referenceDate?: Date;
-} = {}): RawMockScheduledSession[] {
+export function createMockScheduledSessions(
+  options: {
+    memberId?: string;
+    gymId?: string;
+    planId?: string;
+    referenceDate?: Date;
+  } = {}
+): RawMockScheduledSession[] {
   const now = options.referenceDate ?? new Date();
   const todayIso = now.toISOString().slice(0, 10);
   const memberId = options.memberId ?? 'demo-user-member';
@@ -73,8 +101,7 @@ export function createMockScheduledSessions(options: {
 
     // Check if today already lands on one of DAY_TEMPLATES in the current week.
     const templateHasToday =
-      weekOffset === 0 &&
-      DAY_TEMPLATES.some((tpl) => weekDates[tpl.offsetFromMonday] === todayIso);
+      weekOffset === 0 && DAY_TEMPLATES.some((tpl) => weekDates[tpl.offsetFromMonday] === todayIso);
 
     DAY_TEMPLATES.forEach((tpl, idx) => {
       let scheduledDate = weekDates[tpl.offsetFromMonday];

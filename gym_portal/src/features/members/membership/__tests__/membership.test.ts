@@ -1,8 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  getMockGymMembershipContext,
-  resetMockMembershipStore,
-} from '../mocks/membership.mock';
+import { getMockGymMembershipContext, resetMockMembershipStore } from '../mocks/membership.mock';
 import {
   generateMemberQrCredential,
   parseMemberQrString,

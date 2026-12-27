@@ -1,4 +1,8 @@
-export { ComingSoonPage, PortalFeaturePlaceholder, PortalRoutePlaceholder } from './coming-soon-page';
+export {
+  ComingSoonPage,
+  PortalFeaturePlaceholder,
+  PortalRoutePlaceholder,
+} from './coming-soon-page';
 export { loadPortalConfig } from './load-portal-config';
 export { PortalAvatar } from './portal-avatar';
 export { PortalBreadcrumbs } from './portal-breadcrumbs';

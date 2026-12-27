@@ -57,7 +57,7 @@ export function PortalTabs({
 
   return (
     <div className="space-y-6">
-      <div className="border border-white/20 bg-white/10 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/15 ring-inset backdrop-blur-md">
+      <div className="border border-white/20 bg-white/10 text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/15 backdrop-blur-md ring-inset">
         <div className="border-b border-white/15 px-5 py-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -77,7 +77,8 @@ export function PortalTabs({
           aria-label={`${pageTitle} sections`}
           onKeyDown={(event) => {
             const last = tabs.length - 1;
-            if (event.key === 'ArrowRight') selectTab(activeIndex === last ? 0 : activeIndex + 1, true);
+            if (event.key === 'ArrowRight')
+              selectTab(activeIndex === last ? 0 : activeIndex + 1, true);
             else if (event.key === 'ArrowLeft')
               selectTab(activeIndex === 0 ? last : activeIndex - 1, true);
             else if (event.key === 'Home') selectTab(0, true);
@@ -85,7 +86,7 @@ export function PortalTabs({
             else return;
             event.preventDefault();
           }}
-          className="flex gap-1 overflow-x-auto border-b border-white/15 bg-black/25 px-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
+          className="flex [scrollbar-width:none] gap-1 overflow-x-auto border-b border-white/15 bg-black/25 px-4 sm:px-6 [&::-webkit-scrollbar]:hidden"
         >
           {tabs.map((tab, index) => {
             const selected = index === activeIndex;
@@ -102,7 +103,7 @@ export function PortalTabs({
                 aria-controls={`${baseId}-panel`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => selectTab(index)}
-                className={`focus-visible:outline-brand-400 relative inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm whitespace-nowrap motion-safe:transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 ${
+                className={`focus-visible:outline-brand-400 relative inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 motion-safe:transition-colors ${
                   selected
                     ? 'border-brand-400 font-semibold text-white'
                     : 'border-transparent font-medium text-white/60 hover:border-white/30 hover:text-white'
