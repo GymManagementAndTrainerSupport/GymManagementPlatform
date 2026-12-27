@@ -43,6 +43,11 @@
   --animate-marquee: marquee 28s linear infinite;
   /* Feature panel content entering (landing platform features). */
   --animate-feature-in: feature-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  /* Notifications drawer top-slide on small screens and vertical modal fade on larger screens. */
+  --animate-notifications-down: notifications-down 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-notifications-up: notifications-up 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+  --animate-notifications-fade-in: notifications-fade-in 0.18s ease-out both;
+  --animate-notifications-fade-out: notifications-fade-out 0.16s ease-in both;
 
   /* Scroll-driven animations: no duration, the scroll position drives them. Use them behind the
      `scroll-driven:` variant (below) together with an `[animation-timeline:…]` class, plus
@@ -97,6 +102,46 @@
     }
     to {
       clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes notifications-down {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes notifications-up {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes notifications-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes notifications-fade-out {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-8px);
     }
   }
 }
