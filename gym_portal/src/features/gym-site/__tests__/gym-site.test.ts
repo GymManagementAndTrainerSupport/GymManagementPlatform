@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { mockGetGymSite } from '../api/mock/mock-gym-sites';
-import { siteOrigin, subdomainFromHost } from '../lib/host';
+import {
+  buildGymSiteHref,
+  siteBasePath,
+  siteOrigin,
+  subdomainFromHost,
+  usesPathFallback,
+} from '../lib/host';
 import { adjustForContrast, brandVariables, contrastRatio } from '../lib/theme';
 
 describe('subdomain resolution', () => {
@@ -29,6 +35,27 @@ describe('subdomain resolution', () => {
 
   it('builds the canonical origin from the subdomain', () => {
     expect(siteOrigin('alpha')).toBe('http://alpha.localhost:3000');
+  });
+
+  it('uses path-based fallback automatically on *.vercel.app hosts and builds prefixed links', () => {
+    expect(usesPathFallback('gym-portal-demo.vercel.app')).toBe(true);
+    expect(usesPathFallback('localhost:3000')).toBe(false);
+    expect(subdomainFromHost('sample-gym-a.gym-portal-demo.vercel.app')).toBeNull();
+    expect(siteBasePath('sample-gym-a')).toBe('/sites/sample-gym-a/live');
+    expect(buildGymSiteHref({ path: '/', basePath: '/sites/sample-gym-a/live' })).toBe(
+      '/sites/sample-gym-a/live'
+    );
+    expect(buildGymSiteHref({ path: '/membership', basePath: '/sites/sample-gym-a/live' })).toBe(
+      '/sites/sample-gym-a/live/membership'
+    );
+    expect(
+      buildGymSiteHref({
+        path: '/about',
+        basePath: '/sites/sample-gym-a/modern',
+        preview: true,
+        template: 'modern',
+      })
+    ).toBe('/sites/sample-gym-a/modern/about?template=modern');
   });
 });
 

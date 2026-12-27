@@ -1,6 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { guardSession } from '@/features/auth/lib/guard';
-import { isValidSubdomain, siteOrigin, subdomainFromHost } from '@/features/gym-site/lib/host';
+import {
+  isValidSubdomain,
+  siteBasePath,
+  siteOrigin,
+  subdomainFromHost,
+  usesPathFallback,
+} from '@/features/gym-site/lib/host';
 import { gymSiteExists } from '@/features/gym-site/lib/site-exists';
 import { trainerProfileExists } from '@/features/trainer-directory/lib/trainer-exists';
 import { isSiteTemplateId } from '@/features/gym-site/types';
@@ -23,7 +29,10 @@ const TRAINER_PROFILE = /^\/(en|am)\/trainers\/([^/]+)\/?$/;
 export async function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
-  const subdomain = subdomainFromHost(request.headers.get('host'));
+  const host = request.headers.get('host');
+  const pathFallback = usesPathFallback(host);
+
+  const subdomain = subdomainFromHost(host);
   if (subdomain) {
     // Unknown, inactive, suspended or unpublished gym, or a development-only page (template
     // picker, sample payment page) without sample data: a real 404 page.
@@ -41,6 +50,13 @@ export async function proxy(request: NextRequest) {
 
   if (pathname === '/sites' || pathname.startsWith('/sites/')) {
     const gym = pathname.split('/')[2] ?? '';
+    if (pathFallback && gym !== 'unavailable') {
+      if (!isValidSubdomain(gym) || !(await gymSiteExists(gym))) {
+        return NextResponse.rewrite(new URL('/sites/unavailable', request.url));
+      }
+      return;
+    }
+    if (pathFallback && gym === 'unavailable') return;
     const url = request.nextUrl.clone();
     url.pathname = `/${defaultLocale}/gyms`;
     return NextResponse.redirect(isValidSubdomain(gym) ? siteOrigin(gym) : url);
@@ -48,6 +64,16 @@ export async function proxy(request: NextRequest) {
 
   const profile = GYM_PROFILE.exec(pathname);
   if (profile && isValidSubdomain(profile[1])) {
+    if (pathFallback) {
+      if (!(await gymSiteExists(profile[1]))) {
+        return NextResponse.rewrite(new URL('/sites/unavailable', request.url));
+      }
+      const template = searchParams.get('template');
+      const view = template && isSiteTemplateId(template) ? template : 'live';
+      const url = request.nextUrl.clone();
+      url.pathname = siteBasePath(profile[1], view);
+      return NextResponse.redirect(url);
+    }
     return NextResponse.redirect(siteOrigin(profile[1]));
   }
 
