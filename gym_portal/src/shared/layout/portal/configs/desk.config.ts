@@ -107,25 +107,25 @@ export const deskPortalConfig: PortalConfig = {
       label: 'Appointments',
       icon: 'appointments',
       description:
-        'Coordinate front-desk appointment booking, view schedules, and manage session details.',
+        'Coordinate front-desk appointment booking and view upcoming sessions at your branches.',
       tabs: [
         portalTab(
           'overview',
           'Appointment Overview',
           'appointments',
-          'View upcoming trainer-member appointments at your branch. Coming soon.'
+          'View today and upcoming trainer-member appointments at your gym.'
         ),
         portalTab(
           'booking',
           'Appointment Booking',
           'schedule',
-          'Book consultations or coaching sessions on behalf of members. Coming soon.'
+          'Book consultations, assessments, or coaching sessions on behalf of members.'
         ),
         portalTab(
           'details',
           'Appointment Details',
           'log',
-          'Review session participants, trainer assignments, and status updates. Coming soon.'
+          'Review session participants, trainer assignments, and status updates.'
         ),
       ],
     },
