@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
+import { PortalSelectField } from '@/shared/layout/portal/portal-table-parts';
 import { CloseIcon, SearchIcon, UsersIcon } from '@/shared/ui/icons';
 import {
   ACTIVITY_ORDER,
@@ -28,42 +29,6 @@ const SORT_LABELS: Record<MemberSort, string> = {
   'recently-assigned': 'Recently assigned',
   'last-check-in': 'Last check-in',
 };
-
-function SelectField({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
-}) {
-  const id = useId();
-  return (
-    <div className="min-w-0">
-      <label
-        htmlFor={id}
-        className="mb-1.5 block text-[11px] font-semibold tracking-[0.08em] text-white/60 uppercase"
-      >
-        {label}
-      </label>
-      <select
-        id={id}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={`${field} w-full px-3`}
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value} className="bg-zinc-900">
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-}
 
 /**
  * Header, search, filters and the list. Works on the trainer's own members only (the service
@@ -165,7 +130,7 @@ export function MembersExplorer({ locale, data }: { locale: Locale; data: Traine
               id={panelId}
               className={`${glassPanel} mb-4 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto] lg:items-end`}
             >
-              <SelectField
+              <PortalSelectField
                 label="Branch"
                 value={query.branch}
                 onChange={(value) => set('branch', value)}
@@ -174,7 +139,7 @@ export function MembersExplorer({ locale, data }: { locale: Locale; data: Traine
                   ...data.branches.map((branch) => ({ value: branch, label: branch })),
                 ]}
               />
-              <SelectField
+              <PortalSelectField
                 label="Membership"
                 value={query.status}
                 onChange={(value) => set('status', value as MembersQuery['status'])}
@@ -186,7 +151,7 @@ export function MembersExplorer({ locale, data }: { locale: Locale; data: Traine
                   })),
                 ]}
               />
-              <SelectField
+              <PortalSelectField
                 label="Check-in activity"
                 value={query.activity}
                 onChange={(value) => set('activity', value as MembersQuery['activity'])}

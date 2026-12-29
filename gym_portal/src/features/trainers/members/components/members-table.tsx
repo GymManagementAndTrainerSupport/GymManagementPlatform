@@ -1,6 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Locale } from '@/shared/i18n/config';
+import { PortalAvatar } from '@/shared/layout/portal/portal-avatar';
+import { portalTableClasses } from '@/shared/layout/portal/portal-table-parts';
 import { ChevronRightIcon } from '@/shared/ui/icons';
 import { activityOf } from '../lib/members-query';
 import type { TrainerMemberListItem } from '../types/trainer-members.types';
@@ -9,26 +10,6 @@ import { MembershipStatus, lastCheckInText } from './member-status';
 /** Member details aren't built yet: the portal shows its Coming Soon page for this path. */
 export const memberHref = (locale: Locale, memberId: string) =>
   `/${locale}/trainer/members/${encodeURIComponent(memberId)}`;
-
-function MemberAvatar({ member }: { member: TrainerMemberListItem }) {
-  return member.avatarUrl ? (
-    <Image
-      src={member.avatarUrl}
-      alt=""
-      width={36}
-      height={36}
-      unoptimized
-      className="size-9 shrink-0 rounded-full border border-white/20 object-cover"
-    />
-  ) : (
-    <span
-      aria-hidden="true"
-      className="grid size-9 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-xs font-bold text-white"
-    >
-      {member.initials}
-    </span>
-  );
-}
 
 function CheckIn({
   member,
@@ -73,11 +54,8 @@ export function MembersTable({
     event.preventDefault();
     onOpenMember(member);
   };
-  // No card around the table: the column labels are their own strip, and every member is a
-  // separate glass strip below it (separate borders on the cells, a gap between rows).
-  const edges = 'border-y first:border-l last:border-r';
-  const head = `${edges} border-white/20 bg-black/70 py-4 font-semibold`;
-  const cell = `${edges} border-white/15 bg-zinc-900/75 group-hover:bg-zinc-800/80 motion-safe:transition-colors`;
+  const head = portalTableClasses.headCell;
+  const cell = portalTableClasses.bodyCell;
   const name =
     'focus-visible:outline-brand-400 font-semibold text-white hover:text-brand-300 focus-visible:outline-2';
   return (
@@ -113,7 +91,12 @@ export function MembersTable({
             <tr key={member.id} className="group">
               <td className={`${cell} px-3.5 py-3`}>
                 <div className="flex items-center gap-3">
-                  <MemberAvatar member={member} />
+                  <PortalAvatar
+                    name={member.fullName}
+                    avatarUrl={member.avatarUrl}
+                    sizeClass="size-9"
+                    className="border-white/20 bg-white/10 text-white"
+                  />
                   <Link
                     href={memberHref(locale, member.id)}
                     onClick={open(member)}
@@ -149,7 +132,7 @@ export function MembersTable({
                   onClick={open(member)}
                   aria-haspopup="dialog"
                   aria-label={`View ${member.fullName}`}
-                  className="focus-visible:outline-brand-400 inline-flex h-8 items-center gap-1 border border-white/20 px-3 text-xs font-semibold whitespace-nowrap text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2"
+                  className={portalTableClasses.rowActionButton}
                 >
                   View
                   <ChevronRightIcon className="size-3.5" />
@@ -169,7 +152,12 @@ export function MembersTable({
               aria-haspopup="dialog"
               className="focus-visible:outline-brand-400 flex items-center gap-3 border border-white/15 bg-white/10 px-3.5 py-3 backdrop-blur-md hover:bg-white/15 focus-visible:outline-2 focus-visible:-outline-offset-2"
             >
-              <MemberAvatar member={member} />
+              <PortalAvatar
+                name={member.fullName}
+                avatarUrl={member.avatarUrl}
+                sizeClass="size-9"
+                className="border-white/20 bg-white/10 text-white"
+              />
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="truncate text-sm font-semibold text-white">
