@@ -12,17 +12,42 @@ import type {
   DeskTrainerOption,
 } from '../types/desk-members.types';
 
-const registeredStore = ((
+const registeredStore: Map<string, DeskMemberRecord[]> = ((
   globalThis as { __mockDeskRegisteredMembers?: Map<string, DeskMemberRecord[]> }
 ).__mockDeskRegisteredMembers ??= new Map());
+
+const memberPatchStore: Map<string, Partial<DeskMemberRecord>> = ((
+  globalThis as { __mockDeskMemberPatches?: Map<string, Partial<DeskMemberRecord>> }
+).__mockDeskMemberPatches ??= new Map());
 
 export function appendMockDeskMember(record: DeskMemberRecord): void {
   const existing = registeredStore.get(record.gymId) ?? [];
   registeredStore.set(record.gymId, [record, ...existing]);
 }
 
+export function updateMockDeskMemberMembership(
+  gymId: string,
+  memberId: string,
+  patch: Partial<
+    Pick<
+      DeskMemberRecord,
+      | 'branchName'
+      | 'membershipPlanName'
+      | 'membershipStatus'
+      | 'membershipStartsAt'
+      | 'membershipExpiresAt'
+      | 'daysUntilExpiry'
+    >
+  >
+): void {
+  const key = `${gymId}:${memberId}`;
+  const existing = memberPatchStore.get(key) ?? {};
+  memberPatchStore.set(key, { ...existing, ...patch });
+}
+
 export function resetMockDeskMembersForTest(): void {
   registeredStore.clear();
+  memberPatchStore.clear();
 }
 
 function isoDayOffset(baseDate: Date, offsetDays: number): string {
@@ -395,10 +420,14 @@ export function createMockDeskMembersDataset(
       ];
 
   const registeredForGym = registeredStore.get(gymId) ?? [];
+  const combined = [...registeredForGym, ...allRecords].map((member) => {
+    const patch = memberPatchStore.get(`${member.gymId}:${member.id}`);
+    return patch ? { ...member, ...patch } : member;
+  });
 
   return {
     gym: { id: gymId, name: gymName },
-    members: [...registeredForGym, ...allRecords],
+    members: combined,
     branchOptions,
     planOptions,
     trainerOptions,

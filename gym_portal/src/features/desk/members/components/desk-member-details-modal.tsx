@@ -100,7 +100,7 @@ export function DeskMemberDetailsModal({
 
   const shortcutHref =
     member.membershipStatus === 'PENDING' || member.membershipStatus === 'EXPIRED'
-      ? `/${locale}/desk/sales-payments?tab=${member.membershipStatus === 'PENDING' ? 'cash' : 'renew'}`
+      ? `/${locale}/desk/sales?mode=${member.membershipStatus === 'PENDING' ? 'pending' : 'renew'}&memberCode=${encodeURIComponent(member.memberCode)}`
       : `/${locale}/desk/check-in?tab=manual`;
   const shortcutLabel =
     member.membershipStatus === 'PENDING'

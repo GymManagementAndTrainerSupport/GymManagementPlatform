@@ -51,7 +51,7 @@ describe('consolidated portal navigation config and RBAC', () => {
         'Dashboard',
         'Members',
         'Check-in',
-        'Membership Sales & Payments',
+        'Sales',
         'Appointments',
         'Follow-ups & Inquiries',
         'Gym Information',
@@ -147,9 +147,9 @@ describe('consolidated portal navigation config and RBAC', () => {
       activeNavSlug: 'members',
       isDashboard: false,
     });
-    expect(resolvePortalRouteFromPathname('desk', '/en/desk/sales-payments')).toMatchObject({
-      label: 'Membership Sales & Payments',
-      activeNavSlug: 'sales-payments',
+    expect(resolvePortalRouteFromPathname('desk', '/en/desk/sales')).toMatchObject({
+      label: 'Sales',
+      activeNavSlug: 'sales',
     });
     expect(resolvePortalRoute('admin', 'non-existent-route')).toBeNull();
   });

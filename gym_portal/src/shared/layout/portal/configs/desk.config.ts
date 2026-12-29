@@ -76,41 +76,29 @@ export const deskPortalConfig: PortalConfig = {
       ],
     },
     {
-      slug: 'sales-payments',
-      label: 'Membership Sales & Payments',
+      slug: 'sales',
+      label: 'Sales',
       icon: 'payments',
       description:
-        'Handle front-desk membership sales, renewals, cash payments, payment records, and receipts in one workflow.',
+        'Handle front-desk membership sales, renewals, cash or Chapa payment collection, and receipts.',
       tabs: [
         portalTab(
           'sell',
-          'Sell Membership',
+          'New Sale',
           'memberships',
-          'Sell a new membership plan to an existing member at the front desk. Coming soon.'
+          'Sell a new membership plan to an existing or newly registered member.'
         ),
         portalTab(
           'renew',
           'Renew Membership',
           'progress',
-          'Renew expiring or lapsed member subscriptions quickly. Coming soon.'
+          'Renew expiring or lapsed member subscriptions quickly.'
         ),
         portalTab(
           'cash',
-          'Cash Payments',
+          'Payments',
           'payments',
-          'Record verified front-desk cash payments and link them to memberships. Coming soon.'
-        ),
-        portalTab(
-          'records',
-          'Payment Records',
-          'log',
-          'Review daily front-desk payment transactions and statuses. Coming soon.'
-        ),
-        portalTab(
-          'receipts',
-          'Receipts',
-          'voids',
-          'View, print, and reissue official receipts for member payments. Coming soon.'
+          'Record cash payments or confirm Chapa transactions and issue receipts.'
         ),
       ],
     },
@@ -220,36 +208,42 @@ export const deskPortalConfig: PortalConfig = {
       activeNavSlug: 'members',
     },
     {
+      slug: 'sales-payments',
+      label: 'Sales',
+      icon: 'payments',
+      description: 'Handle front-desk membership sales, renewals, payments, and receipts.',
+      activeNavSlug: 'sales',
+    },
+    {
       slug: 'membership-sales',
-      label: 'Membership Sales & Payments',
+      label: 'Sales',
       icon: 'memberships',
       description: 'Sell and renew memberships, record cash payments, and issue receipts.',
-      activeNavSlug: 'sales-payments',
+      activeNavSlug: 'sales',
       defaultTab: 'sell',
     },
     {
       slug: 'renewals',
-      label: 'Membership Sales & Payments',
+      label: 'Sales',
       icon: 'progress',
       description: 'Sell and renew memberships, record cash payments, and issue receipts.',
-      activeNavSlug: 'sales-payments',
+      activeNavSlug: 'sales',
       defaultTab: 'renew',
     },
     {
       slug: 'cash-payments',
-      label: 'Membership Sales & Payments',
+      label: 'Sales',
       icon: 'payments',
       description: 'Sell and renew memberships, record cash payments, and issue receipts.',
-      activeNavSlug: 'sales-payments',
+      activeNavSlug: 'sales',
       defaultTab: 'cash',
     },
     {
       slug: 'receipts',
-      label: 'Membership Sales & Payments',
+      label: 'Sales',
       icon: 'voids',
       description: 'Sell and renew memberships, record cash payments, and issue receipts.',
-      activeNavSlug: 'sales-payments',
-      defaultTab: 'receipts',
+      activeNavSlug: 'sales',
     },
     {
       slug: 'attendance',

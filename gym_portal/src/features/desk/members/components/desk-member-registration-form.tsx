@@ -172,14 +172,17 @@ function RegistrationConfirmation({
                 Status: Pending payment · Activates once payment is recorded (FR-MEM-07)
               </p>
             </div>
-            <Link href={`/${locale}/desk/sales-payments?tab=cash`} className={portalPrimaryButton}>
+            <Link
+              href={`/${locale}/desk/sales?mode=pending&memberCode=${encodeURIComponent(member.memberCode)}`}
+              className={portalPrimaryButton}
+            >
               Record Cash Payment
             </Link>
           </div>
         </div>
       ) : (
         <p className="text-xs text-white/65">
-          No membership plan was sold yet. You can sell a plan anytime from Sales &amp; Payments.
+          No membership plan was sold yet. You can sell a plan anytime from Sales.
         </p>
       )}
 
@@ -350,10 +353,12 @@ function RegistrationFields({
   branchOptions,
   state,
   layout,
+  includePlanOption = true,
 }: {
   branchOptions: DeskBranchOption[];
   state: ReturnType<typeof useRegistrationState>;
   layout: 'panel' | 'page';
+  includePlanOption?: boolean;
 }) {
   const id = useId();
   const today = useMemo(() => todayIsoDate(), []);
@@ -646,81 +651,83 @@ function RegistrationFields({
       </fieldset>
 
       {/* 3. Optional Initial Membership Sale (SRS FR-MEM-03/07/08/14) */}
-      <fieldset
-        disabled={pending}
-        className={`border-t border-white/10 ${isPanel ? 'space-y-2.5 pt-3.5' : 'space-y-3.5 pt-4'}`}
-      >
-        <legend className={SECTION_HEADING_CLASS}>Initial Membership Plan (Optional)</legend>
+      {includePlanOption && (
+        <fieldset
+          disabled={pending}
+          className={`border-t border-white/10 ${isPanel ? 'space-y-2.5 pt-3.5' : 'space-y-3.5 pt-4'}`}
+        >
+          <legend className={SECTION_HEADING_CLASS}>Initial Membership Plan (Optional)</legend>
 
-        <label className="flex cursor-pointer items-center gap-2.5">
-          <input
-            type="checkbox"
-            checked={form.sellPlan}
-            onChange={(event) => state.toggleSellPlan(event.target.checked)}
-            className="accent-brand-400 focus-visible:outline-brand-400 size-4 shrink-0 focus-visible:outline-2"
-          />
-          <span className="text-sm text-white/85">
-            Sell an initial membership plan with registration
-          </span>
-        </label>
+          <label className="flex cursor-pointer items-center gap-2.5">
+            <input
+              type="checkbox"
+              checked={form.sellPlan}
+              onChange={(event) => state.toggleSellPlan(event.target.checked)}
+              className="accent-brand-400 focus-visible:outline-brand-400 size-4 shrink-0 focus-visible:outline-2"
+            />
+            <span className="text-sm text-white/85">
+              Sell an initial membership plan with registration
+            </span>
+          </label>
 
-        {form.sellPlan && (
-          <div className="space-y-2.5 border border-white/15 bg-black/35 p-3">
-            <div
-              className={isPanel ? 'grid grid-cols-[minmax(0,1fr)_10.5rem] gap-3' : 'grid gap-3'}
-            >
-              <div>
-                <label htmlFor={`${id}-plan`} className={LABEL_CLASS}>
-                  Membership plan <span className="text-red-400">*</span>
-                </label>
-                <select
-                  id={`${id}-plan`}
-                  value={form.planId}
-                  onChange={(event) => setField('planId', event.target.value)}
-                  aria-invalid={errors.planId ? true : undefined}
-                  className={`${fieldClass} w-full`}
-                >
-                  <option value="" className="bg-zinc-900">
-                    Select plan…
-                  </option>
-                  {branchPlans.map((plan) => (
-                    <option key={plan.id} value={plan.id} className="bg-zinc-900">
-                      {plan.name} — {plan.price.toLocaleString()} {plan.currency} /{' '}
-                      {plan.period === 'monthly' ? 'mo' : 'yr'}
+          {form.sellPlan && (
+            <div className="space-y-2.5 border border-white/15 bg-black/35 p-3">
+              <div
+                className={isPanel ? 'grid grid-cols-[minmax(0,1fr)_10.5rem] gap-3' : 'grid gap-3'}
+              >
+                <div>
+                  <label htmlFor={`${id}-plan`} className={LABEL_CLASS}>
+                    Membership plan <span className="text-red-400">*</span>
+                  </label>
+                  <select
+                    id={`${id}-plan`}
+                    value={form.planId}
+                    onChange={(event) => setField('planId', event.target.value)}
+                    aria-invalid={errors.planId ? true : undefined}
+                    className={`${fieldClass} w-full`}
+                  >
+                    <option value="" className="bg-zinc-900">
+                      Select plan…
                     </option>
-                  ))}
-                </select>
-                <FieldError id={`${id}-plan-err`} message={errors.planId} />
+                    {branchPlans.map((plan) => (
+                      <option key={plan.id} value={plan.id} className="bg-zinc-900">
+                        {plan.name} — {plan.price.toLocaleString()} {plan.currency} /{' '}
+                        {plan.period === 'monthly' ? 'mo' : 'yr'}
+                      </option>
+                    ))}
+                  </select>
+                  <FieldError id={`${id}-plan-err`} message={errors.planId} />
+                </div>
+
+                <div>
+                  <label htmlFor={`${id}-startDate`} className={LABEL_CLASS}>
+                    Start date <span className="text-red-400">*</span>
+                  </label>
+                  <input
+                    id={`${id}-startDate`}
+                    type="date"
+                    min={today}
+                    value={form.startDate}
+                    onChange={(event) => setField('startDate', event.target.value)}
+                    aria-invalid={errors.startDate ? true : undefined}
+                    className={`${fieldClass} w-full`}
+                  />
+                  <FieldError id={`${id}-startDate-err`} message={errors.startDate} />
+                </div>
               </div>
 
-              <div>
-                <label htmlFor={`${id}-startDate`} className={LABEL_CLASS}>
-                  Start date <span className="text-red-400">*</span>
-                </label>
-                <input
-                  id={`${id}-startDate`}
-                  type="date"
-                  min={today}
-                  value={form.startDate}
-                  onChange={(event) => setField('startDate', event.target.value)}
-                  aria-invalid={errors.startDate ? true : undefined}
-                  className={`${fieldClass} w-full`}
-                />
-                <FieldError id={`${id}-startDate-err`} message={errors.startDate} />
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/70">
+                <span>
+                  {selectedPlan && computedEndDate
+                    ? `Covers ${formatReadableDate(form.startDate)} – ${formatReadableDate(computedEndDate)}`
+                    : 'Select a plan to preview coverage dates.'}
+                </span>
+                <span className="text-amber-200/90">Starts Pending until payment</span>
               </div>
             </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/70">
-              <span>
-                {selectedPlan && computedEndDate
-                  ? `Covers ${formatReadableDate(form.startDate)} – ${formatReadableDate(computedEndDate)}`
-                  : 'Select a plan to preview coverage dates.'}
-              </span>
-              <span className="text-amber-200/90">Starts Pending until payment</span>
-            </div>
-          </div>
-        )}
-      </fieldset>
+          )}
+        </fieldset>
+      )}
     </div>
   );
 }
@@ -733,6 +740,7 @@ export function DeskMemberRegistrationSidePanel({
   branchOptions,
   planOptions,
   trainerOptions,
+  includePlanOption = true,
   onMemberRegistered,
   onClose,
 }: {
@@ -740,6 +748,7 @@ export function DeskMemberRegistrationSidePanel({
   branchOptions: DeskBranchOption[];
   planOptions: DeskPlanOption[];
   trainerOptions: DeskTrainerOption[];
+  includePlanOption?: boolean;
   onMemberRegistered: (member: DeskMemberRecord) => void;
   onClose: () => void;
 }) {
@@ -810,7 +819,12 @@ export function DeskMemberRegistrationSidePanel({
           />
         ) : (
           <form id={formId} onSubmit={state.handleSubmit} noValidate>
-            <RegistrationFields layout="panel" branchOptions={branchOptions} state={state} />
+            <RegistrationFields
+              layout="panel"
+              branchOptions={branchOptions}
+              state={state}
+              includePlanOption={includePlanOption}
+            />
           </form>
         )}
       </div>
@@ -850,6 +864,8 @@ export function DeskMemberRegistrationFullPage({
   branchOptions,
   planOptions,
   trainerOptions,
+  includePlanOption = true,
+  backLabel = 'Back to Members',
   onMemberRegistered,
   onClose,
 }: {
@@ -857,6 +873,8 @@ export function DeskMemberRegistrationFullPage({
   branchOptions: DeskBranchOption[];
   planOptions: DeskPlanOption[];
   trainerOptions: DeskTrainerOption[];
+  includePlanOption?: boolean;
+  backLabel?: string;
   onMemberRegistered: (member: DeskMemberRecord) => void;
   onClose: () => void;
 }) {
@@ -879,7 +897,7 @@ export function DeskMemberRegistrationFullPage({
           className="focus-visible:outline-brand-400 inline-flex items-center gap-1.5 text-sm font-medium text-white/75 hover:text-white focus-visible:outline-2"
         >
           <ChevronLeftIcon className="size-4" />
-          Back to Members
+          {backLabel}
         </button>
 
         <h2 className={`${portalPageTitle} mt-3`}>Register Member</h2>
@@ -899,7 +917,12 @@ export function DeskMemberRegistrationFullPage({
         </div>
       ) : (
         <form id={formId} onSubmit={state.handleSubmit} noValidate className="space-y-6">
-          <RegistrationFields layout="page" branchOptions={branchOptions} state={state} />
+          <RegistrationFields
+            layout="page"
+            branchOptions={branchOptions}
+            state={state}
+            includePlanOption={includePlanOption}
+          />
 
           <div className="flex flex-col-reverse gap-2 border-t border-white/10 pt-4 sm:flex-row sm:justify-end">
             <button

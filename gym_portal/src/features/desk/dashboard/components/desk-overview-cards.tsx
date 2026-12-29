@@ -43,7 +43,7 @@ export function DeskOverviewCards({
       label: 'Pending Memberships',
       value: stats.pendingMembershipsCount,
       subtitle: 'Awaiting payment confirmation',
-      href: `/${locale}/desk/sales-payments?tab=cash`,
+      href: `/${locale}/desk/sales?status=PENDING`,
       icon: CreditCardIcon,
     },
   ];
