@@ -1,6 +1,8 @@
+import { type DayOfWeek, dayOfWeekFromIsoDate } from '@/shared/utils/calendar-week';
+
 /**
  * Shared appointment types, status metadata, and time-interval rules aligned with SRS v2.0
- * Module 8 (FR-APT-01..07) and reused across Trainer Schedule and Member Appointments.
+ * Module 8 (FR-APT-01..07) and reused across Trainer, Member, and Receptionist portals.
  */
 
 export type AppointmentType = 'TRAINING_SESSION' | 'ASSESSMENT' | 'CONSULTATION';
@@ -112,4 +114,117 @@ export function isBeforeAppointmentStart(
   const nowMinutes = referenceDate.getUTCHours() * 60 + referenceDate.getUTCMinutes();
   const startMinutes = toTimeMinutes(startTime);
   return !Number.isNaN(startMinutes) && startMinutes > nowMinutes;
+}
+
+export type FreeSlotOption = {
+  startTime: string;
+  endTime: string;
+};
+
+export type AppointmentAvailabilityWindow = {
+  dayOfWeek: DayOfWeek;
+  branchName: string;
+  startTime: string;
+  endTime: string;
+};
+
+export type AppointmentInterval = {
+  date: string;
+  startTime: string;
+  endTime: string;
+  status?: AppointmentStatus;
+};
+
+export const APPOINTMENT_DURATION_OPTIONS = [
+  { minutes: 30, label: '30 min' },
+  { minutes: 45, label: '45 min' },
+  { minutes: 60, label: '1 hr' },
+  { minutes: 90, label: '1.5 hrs' },
+  { minutes: 120, label: '2 hrs' },
+] as const;
+
+export const DEFAULT_DURATION_BY_TYPE: Record<AppointmentType, number> = {
+  TRAINING_SESSION: 60,
+  ASSESSMENT: 30,
+  CONSULTATION: 45,
+};
+
+export function formatMinutesToTime(minutes: number): string {
+  const h = String(Math.floor(minutes / 60)).padStart(2, '0');
+  const m = String(minutes % 60).padStart(2, '0');
+  return `${h}:${m}`;
+}
+
+/**
+ * Generates bookable future slots of `durationMinutes` within trainer availability windows
+ * for `(dateIso, branchName)`, excluding trainer busy intervals, active member intervals,
+ * and optional branch opening hours.
+ */
+export function generateFreeAppointmentSlots(args: {
+  availabilityWindows: AppointmentAvailabilityWindow[];
+  trainerBusySlots: AppointmentInterval[];
+  memberBusySlots: AppointmentInterval[];
+  dateIso: string;
+  branchName: string;
+  durationMinutes?: number;
+  referenceDate?: Date;
+  branchOpenTime?: string;
+  branchCloseTime?: string;
+}): FreeSlotOption[] {
+  const durationMinutes = args.durationMinutes ?? 60;
+  const referenceDate = args.referenceDate ?? new Date();
+  const dow = dayOfWeekFromIsoDate(args.dateIso);
+  if (dow === null || durationMinutes < 15 || durationMinutes > 240) return [];
+
+  const windows = args.availabilityWindows.filter(
+    (w) => w.dayOfWeek === dow && w.branchName === args.branchName
+  );
+  if (windows.length === 0) return [];
+
+  const todayIso = referenceDate.toISOString().slice(0, 10);
+  if (args.dateIso < todayIso) return [];
+
+  const stepMinutes = durationMinutes % 60 === 0 ? 60 : 30;
+  const slots: FreeSlotOption[] = [];
+
+  for (const win of windows) {
+    const startMins = toTimeMinutes(win.startTime);
+    const endMins = toTimeMinutes(win.endTime);
+    if (Number.isNaN(startMins) || Number.isNaN(endMins)) continue;
+
+    for (let cursor = startMins; cursor + durationMinutes <= endMins; cursor += stepMinutes) {
+      const startTime = formatMinutesToTime(cursor);
+      const endTime = formatMinutesToTime(cursor + durationMinutes);
+
+      if (!isBeforeAppointmentStart(args.dateIso, startTime, referenceDate)) continue;
+
+      if (
+        args.branchOpenTime &&
+        args.branchCloseTime &&
+        !timeIntervalContains(args.branchOpenTime, args.branchCloseTime, startTime, endTime)
+      ) {
+        continue;
+      }
+
+      const overlapsTrainer = args.trainerBusySlots.some(
+        (b) =>
+          b.date === args.dateIso &&
+          (!b.status || ACTIVE_APPOINTMENT_STATUSES.includes(b.status)) &&
+          timeIntervalsOverlap(startTime, endTime, b.startTime, b.endTime)
+      );
+      if (overlapsTrainer) continue;
+
+      const overlapsMember = args.memberBusySlots.some(
+        (apt) =>
+          apt.date === args.dateIso &&
+          (!apt.status || ACTIVE_APPOINTMENT_STATUSES.includes(apt.status)) &&
+          timeIntervalsOverlap(startTime, endTime, apt.startTime, apt.endTime)
+      );
+      if (overlapsMember) continue;
+
+      slots.push({ startTime, endTime });
+    }
+  }
+
+  return slots;
 }

@@ -1,6 +1,11 @@
 import {
   ACTIVE_APPOINTMENT_STATUSES,
+  APPOINTMENT_DURATION_OPTIONS,
   APPOINTMENT_TYPE_LABELS,
+  DEFAULT_DURATION_BY_TYPE,
+  type FreeSlotOption,
+  formatMinutesToTime,
+  generateFreeAppointmentSlots,
   isBeforeAppointmentStart,
   timeIntervalContains,
   timeIntervalsOverlap,
@@ -68,30 +73,12 @@ export function canMemberManageAppointment(
   return { canReschedule: true, canCancel: true, restrictionReason: null };
 }
 
-export function formatMinutesToTime(minutes: number): string {
-  const h = String(Math.floor(minutes / 60)).padStart(2, '0');
-  const m = String(minutes % 60).padStart(2, '0');
-  return `${h}:${m}`;
-}
-
-export type FreeSlotOption = {
-  startTime: string;
-  endTime: string;
+export {
+  APPOINTMENT_DURATION_OPTIONS,
+  DEFAULT_DURATION_BY_TYPE,
+  formatMinutesToTime,
+  type FreeSlotOption,
 };
-
-export const APPOINTMENT_DURATION_OPTIONS = [
-  { minutes: 30, label: '30 min' },
-  { minutes: 45, label: '45 min' },
-  { minutes: 60, label: '1 hr' },
-  { minutes: 90, label: '1.5 hrs' },
-  { minutes: 120, label: '2 hrs' },
-] as const;
-
-export const DEFAULT_DURATION_BY_TYPE = {
-  TRAINING_SESSION: 60,
-  ASSESSMENT: 30,
-  CONSULTATION: 45,
-} as const;
 
 /**
  * Generates free bookable demo slots of `durationMinutes` (default 60) for
@@ -107,51 +94,15 @@ export function getAvailableSlotsForDate(
   referenceDate: Date = new Date(),
   durationMinutes = 60
 ): FreeSlotOption[] {
-  const dow = dayOfWeekFromIsoDate(dateIso);
-  if (dow === null || durationMinutes < 15 || durationMinutes > 240) return [];
-
-  const windows = trainer.availabilityWindows.filter(
-    (w) => w.dayOfWeek === dow && w.branchName === branchName
-  );
-  if (windows.length === 0) return [];
-
-  const todayIso = referenceDate.toISOString().slice(0, 10);
-  if (dateIso < todayIso) return [];
-
-  const stepMinutes = durationMinutes % 60 === 0 ? 60 : 30;
-  const slots: FreeSlotOption[] = [];
-
-  for (const win of windows) {
-    const startMins = toTimeMinutes(win.startTime);
-    const endMins = toTimeMinutes(win.endTime);
-    if (Number.isNaN(startMins) || Number.isNaN(endMins)) continue;
-
-    for (let cursor = startMins; cursor + durationMinutes <= endMins; cursor += stepMinutes) {
-      const startTime = formatMinutesToTime(cursor);
-      const endTime = formatMinutesToTime(cursor + durationMinutes);
-
-      if (!isBeforeAppointmentStart(dateIso, startTime, referenceDate)) continue;
-
-      const overlapsBusy = trainer.busySlots.some(
-        (b) =>
-          b.date === dateIso && timeIntervalsOverlap(startTime, endTime, b.startTime, b.endTime)
-      );
-      if (overlapsBusy) continue;
-
-      const overlapsMemberApt = memberAppointments.some(
-        (apt) =>
-          apt.id !== excludeAppointmentId &&
-          apt.date === dateIso &&
-          ACTIVE_APPOINTMENT_STATUSES.includes(apt.status) &&
-          timeIntervalsOverlap(startTime, endTime, apt.startTime, apt.endTime)
-      );
-      if (overlapsMemberApt) continue;
-
-      slots.push({ startTime, endTime });
-    }
-  }
-
-  return slots;
+  return generateFreeAppointmentSlots({
+    availabilityWindows: trainer.availabilityWindows,
+    trainerBusySlots: trainer.busySlots,
+    memberBusySlots: memberAppointments.filter((apt) => apt.id !== excludeAppointmentId),
+    dateIso,
+    branchName,
+    durationMinutes,
+    referenceDate,
+  });
 }
 
 /**
