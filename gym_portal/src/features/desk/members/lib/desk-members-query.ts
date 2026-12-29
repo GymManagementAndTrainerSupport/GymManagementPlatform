@@ -1,4 +1,5 @@
 import type { SharedMembershipStatus } from '@/shared/layout/portal/portal-status-pill';
+import { paginate } from '@/shared/lib/paginate';
 import { matchesMemberCode, matchesMemberPhone } from '@/shared/utils/member-code';
 import type {
   DeskMemberRecord,
@@ -70,24 +71,8 @@ export function paginateDeskMembers(
   members: DeskMemberRecord[],
   requestedPage: number,
   pageSize: number = DESK_MEMBERS_PAGE_SIZE
-): {
-  items: DeskMemberRecord[];
-  page: number;
-  totalPages: number;
-  totalItems: number;
-  pageSize: number;
-} {
-  const totalItems = members.length;
-  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-  const page = Math.min(Math.max(1, Math.floor(requestedPage) || 1), totalPages);
-  const start = (page - 1) * pageSize;
-  return {
-    items: members.slice(start, start + pageSize),
-    page,
-    totalPages,
-    totalItems,
-    pageSize,
-  };
+) {
+  return paginate(members, requestedPage, pageSize);
 }
 
 export function countDeskMembersByStatus(

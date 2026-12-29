@@ -289,6 +289,18 @@ export async function resetPassword(token: string, password: string): Promise<Re
   }
 }
 
+export async function verifyCurrentPassword(
+  accessToken: string,
+  password: string
+): Promise<boolean> {
+  if (!isMockDataEnabled()) return false;
+  try {
+    return await (await mock()).mockVerifyPassword(accessToken, password);
+  } catch {
+    return false;
+  }
+}
+
 export type ChangeResult =
   | { ok: true; tokens: TokenPair }
   | { ok: false; reason: 'wrong_password' | 'weak_password' | 'signed_out' | 'error' };
