@@ -49,18 +49,6 @@ export const deskPortalConfig: PortalConfig = {
       ],
     },
     {
-      slug: 'register-member',
-      label: 'Register Member',
-      icon: 'registration',
-      description:
-        'Walk-in member registration workflow with plan selection and initial membership sale. Coming soon.',
-      sections: [
-        'Member Registration Workflow',
-        'Membership Selection & Sale',
-        'Member Card Issuance',
-      ],
-    },
-    {
       slug: 'check-in',
       label: 'Check-in',
       icon: 'attendance',
@@ -226,10 +214,10 @@ export const deskPortalConfig: PortalConfig = {
   aliases: [
     {
       slug: 'member-registration',
-      label: 'Register Member',
+      label: 'Members',
       icon: 'registration',
-      description: 'Member registration workflow and membership sale.',
-      activeNavSlug: 'register-member',
+      description: 'Member registration workflow and membership lookup.',
+      activeNavSlug: 'members',
     },
     {
       slug: 'membership-sales',

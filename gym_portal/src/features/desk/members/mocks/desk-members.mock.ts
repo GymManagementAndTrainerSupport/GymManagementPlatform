@@ -4,10 +4,26 @@
 import type { SharedMembershipStatus } from '@/shared/layout/portal/portal-status-pill';
 import type {
   DeskAccountStatus,
+  DeskBranchOption,
   DeskMemberGender,
   DeskMemberRecord,
   DeskMembersDataset,
+  DeskPlanOption,
+  DeskTrainerOption,
 } from '../types/desk-members.types';
+
+const registeredStore = ((
+  globalThis as { __mockDeskRegisteredMembers?: Map<string, DeskMemberRecord[]> }
+).__mockDeskRegisteredMembers ??= new Map());
+
+export function appendMockDeskMember(record: DeskMemberRecord): void {
+  const existing = registeredStore.get(record.gymId) ?? [];
+  registeredStore.set(record.gymId, [record, ...existing]);
+}
+
+export function resetMockDeskMembersForTest(): void {
+  registeredStore.clear();
+}
 
 function isoDayOffset(baseDate: Date, offsetDays: number): string {
   const copy = new Date(baseDate);
@@ -309,8 +325,82 @@ export function createMockDeskMembersDataset(
     }),
   ];
 
+  const branchOptions: DeskBranchOption[] = isSecondaryGym
+    ? [{ id: 'branch-b-piassa', name: 'Piassa Branch', isActive: true }]
+    : [
+        { id: 'branch-a-bole', name: 'Bole Main Branch', isActive: true },
+        { id: 'branch-a-kazanchis', name: 'Kazanchis Branch', isActive: true },
+      ];
+
+  const planOptions: DeskPlanOption[] = isSecondaryGym
+    ? [
+        {
+          id: 'plan-b-piassa-monthly',
+          name: 'Piassa Monthly',
+          period: 'monthly',
+          price: 1600,
+          currency: 'ETB',
+          validAtAllBranches: false,
+          branchIds: ['branch-b-piassa'],
+        },
+      ]
+    : [
+        {
+          id: 'plan-a-all-monthly',
+          name: 'All-Branch Monthly',
+          period: 'monthly',
+          price: 2400,
+          currency: 'ETB',
+          validAtAllBranches: true,
+          branchIds: ['branch-a-bole', 'branch-a-kazanchis'],
+        },
+        {
+          id: 'plan-a-all-yearly',
+          name: 'All-Branch Yearly',
+          period: 'yearly',
+          price: 24000,
+          currency: 'ETB',
+          validAtAllBranches: true,
+          branchIds: ['branch-a-bole', 'branch-a-kazanchis'],
+        },
+        {
+          id: 'plan-a-bole-monthly',
+          name: 'Bole Branch Monthly',
+          period: 'monthly',
+          price: 1800,
+          currency: 'ETB',
+          validAtAllBranches: false,
+          branchIds: ['branch-a-bole'],
+        },
+        {
+          id: 'plan-a-kazanchis-monthly',
+          name: 'Kazanchis Monthly',
+          period: 'monthly',
+          price: 1700,
+          currency: 'ETB',
+          validAtAllBranches: false,
+          branchIds: ['branch-a-kazanchis'],
+        },
+      ];
+
+  const trainerOptions: DeskTrainerOption[] = isSecondaryGym
+    ? [{ id: 'trainer-b-dawit', name: 'Dawit Coach', branchIds: ['branch-b-piassa'] }]
+    : [
+        {
+          id: 'trainer-a-yonas',
+          name: 'Yonas Trainer',
+          branchIds: ['branch-a-bole', 'branch-a-kazanchis'],
+        },
+        { id: 'trainer-a-tigist', name: 'Tigist Coach', branchIds: ['branch-a-kazanchis'] },
+      ];
+
+  const registeredForGym = registeredStore.get(gymId) ?? [];
+
   return {
     gym: { id: gymId, name: gymName },
-    members: allRecords,
+    members: [...registeredForGym, ...allRecords],
+    branchOptions,
+    planOptions,
+    trainerOptions,
   };
 }

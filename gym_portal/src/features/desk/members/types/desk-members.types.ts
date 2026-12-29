@@ -3,6 +3,60 @@ import type { SharedMembershipStatus } from '@/shared/layout/portal/portal-statu
 export type DeskAccountStatus = 'ACTIVE' | 'PENDING_FIRST_LOGIN' | 'DEACTIVATED';
 export type DeskMemberGender = 'FEMALE' | 'MALE' | 'NOT_SPECIFIED';
 export type DeskMemberSort = 'name' | 'expiry-soonest' | 'code';
+export type DeskInviteMethod = 'PHONE' | 'EMAIL';
+export type RegisterDeskMemberGender = 'FEMALE' | 'MALE';
+
+export interface DeskBranchOption {
+  id: string;
+  name: string;
+  isActive: boolean;
+}
+
+export interface DeskPlanOption {
+  id: string;
+  name: string;
+  period: 'monthly' | 'yearly';
+  price: number;
+  currency: string;
+  validAtAllBranches: boolean;
+  branchIds: string[];
+}
+
+export interface DeskTrainerOption {
+  id: string;
+  name: string;
+  branchIds: string[];
+}
+
+export interface RegisterDeskMemberInput {
+  fullName: string;
+  phone: string;
+  email: string;
+  gender: RegisterDeskMemberGender | '';
+  dateOfBirth: string;
+  branchId: string;
+  inviteMethod: DeskInviteMethod;
+  assignedTrainerId: string;
+  sellPlan: boolean;
+  planId: string;
+  startDate: string;
+}
+
+export type RegisterDeskMemberFieldErrors = Partial<Record<keyof RegisterDeskMemberInput, string>>;
+
+export type RegisterDeskMemberResult =
+  | {
+      ok: true;
+      member: DeskMemberRecord;
+      inviteMethod: DeskInviteMethod;
+      temporaryPassword: string | null;
+      source: 'mock' | 'api';
+    }
+  | {
+      ok: false;
+      message: string;
+      fieldErrors?: RegisterDeskMemberFieldErrors;
+    };
 
 /**
  * Receptionist-facing member summary scoped strictly to front-desk permissions
@@ -42,12 +96,18 @@ export interface DeskMembersDataset {
     name: string;
   };
   members: DeskMemberRecord[];
+  branchOptions: DeskBranchOption[];
+  planOptions: DeskPlanOption[];
+  trainerOptions: DeskTrainerOption[];
 }
 
 export interface DeskMembersData {
   gym: DeskMembersDataset['gym'];
   members: DeskMemberRecord[];
   branches: string[];
+  branchOptions: DeskBranchOption[];
+  planOptions: DeskPlanOption[];
+  trainerOptions: DeskTrainerOption[];
   generatedAt: string;
   source: 'mock' | 'api';
 }

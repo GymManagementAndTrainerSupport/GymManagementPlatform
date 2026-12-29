@@ -50,7 +50,6 @@ describe('consolidated portal navigation config and RBAC', () => {
       desk: [
         'Dashboard',
         'Members',
-        'Register Member',
         'Check-in',
         'Membership Sales & Payments',
         'Appointments',

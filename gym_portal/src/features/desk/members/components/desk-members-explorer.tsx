@@ -7,10 +7,12 @@ import {
   portalField,
   portalGlassPanel,
   portalPageTitle,
+  portalPrimaryButton,
   portalQuietButton,
 } from '@/shared/layout/portal/portal-styles';
 import { PortalPagination, PortalSelectField } from '@/shared/layout/portal/portal-table-parts';
-import { CloseIcon, SearchIcon, UsersIcon } from '@/shared/ui/icons';
+import { CloseIcon, SearchIcon, UserPlusIcon, UsersIcon } from '@/shared/ui/icons';
+import { useMediaQuery } from '@/shared/ui/use-media-query';
 import {
   applyDeskMembersQuery,
   countDeskMembersByStatus,
@@ -21,11 +23,16 @@ import {
   paginateDeskMembers,
 } from '../lib/desk-members-query';
 import type {
+  DeskMemberRecord,
   DeskMemberSort,
   DeskMembersData,
   DeskMembersQuery,
 } from '../types/desk-members.types';
 import { DeskMemberDetailsModal } from './desk-member-details-modal';
+import {
+  DeskMemberRegistrationFullPage,
+  DeskMemberRegistrationSidePanel,
+} from './desk-member-registration-form';
 import { DeskMembersTable } from './desk-members-table';
 
 const SORT_LABELS: Record<DeskMemberSort, string> = {
@@ -40,12 +47,24 @@ const SORT_LABELS: Record<DeskMemberSort, string> = {
 export function DeskMembersExplorer({ locale, data }: { locale: Locale; data: DeskMembersData }) {
   const searchId = useId();
   const panelId = useId();
+  const isDesktop = useMediaQuery('(min-width: 48rem)');
+  const [syncedMembers, setSyncedMembers] = useState(data.members);
+  const [members, setMembers] = useState<DeskMemberRecord[]>(data.members);
   const [query, setQuery] = useState<DeskMembersQuery>(DEFAULT_DESK_MEMBERS_QUERY);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [openMemberId, setOpenMemberId] = useState<string | null>(null);
+  const [registerOpen, setRegisterOpen] = useState(false);
 
-  const { members, branches } = data;
+  if (syncedMembers !== data.members) {
+    setSyncedMembers(data.members);
+    setMembers(data.members);
+  }
+
   const total = members.length;
+  const branches = useMemo(
+    () => [...new Set(members.map((member) => member.branchName))].sort(),
+    [members]
+  );
   const openMember = members.find((member) => member.id === openMemberId) ?? null;
 
   const matching = useMemo(() => applyDeskMembersQuery(members, query), [members, query]);
@@ -65,9 +84,35 @@ export function DeskMembersExplorer({ locale, data }: { locale: Locale; data: De
   const reset = () =>
     setQuery((current) => ({ ...DEFAULT_DESK_MEMBERS_QUERY, sort: current.sort }));
 
+  const openRegistration = () => {
+    setOpenMemberId(null);
+    setRegisterOpen(true);
+    if (!isDesktop && typeof window !== 'undefined') {
+      window.scrollTo({ top: 0 });
+    }
+  };
+
+  const handleMemberRegistered = (created: DeskMemberRecord) => {
+    setMembers((current) => [created, ...current.filter((item) => item.id !== created.id)]);
+    setQuery((current) => ({ ...current, page: 1 }));
+  };
+
+  if (registerOpen && !isDesktop) {
+    return (
+      <DeskMemberRegistrationFullPage
+        locale={locale}
+        branchOptions={data.branchOptions}
+        planOptions={data.planOptions}
+        trainerOptions={data.trainerOptions}
+        onMemberRegistered={handleMemberRegistered}
+        onClose={() => setRegisterOpen(false)}
+      />
+    );
+  }
+
   return (
     <div className="py-1 sm:py-2">
-      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className={portalPageTitle}>Members</h2>
           <p className="mt-1 text-sm text-white/80">
@@ -75,8 +120,39 @@ export function DeskMembersExplorer({ locale, data }: { locale: Locale; data: De
           </p>
         </div>
 
-        {total > 0 && (
-          <div className="flex gap-2 lg:w-[28rem]">
+        <button
+          type="button"
+          onClick={openRegistration}
+          className={`${portalPrimaryButton} w-full sm:w-auto`}
+        >
+          <UserPlusIcon className="size-4" />
+          Register Member
+        </button>
+      </div>
+
+      {total === 0 ? (
+        <section className={`${portalGlassPanel} px-6 py-14 text-center`}>
+          <span className="mx-auto grid size-11 place-items-center border border-white/20 bg-white/10">
+            <UsersIcon className="size-5 text-white/80" />
+          </span>
+          <h3 className="font-heading mt-4 text-xl font-semibold tracking-[0.02em] uppercase">
+            No Members Found
+          </h3>
+          <p className="mt-1 text-sm text-white/70">
+            Register your first walk-in member to get started.
+          </p>
+          <button
+            type="button"
+            onClick={openRegistration}
+            className={`${portalPrimaryButton} mt-5`}
+          >
+            <UserPlusIcon className="size-4" />
+            Register Member
+          </button>
+        </section>
+      ) : (
+        <>
+          <div className="mb-4 flex gap-2 lg:max-w-lg">
             <div className="relative min-w-0 flex-1">
               <label htmlFor={searchId} className="sr-only">
                 Search members by name, phone number, or member code
@@ -110,21 +186,6 @@ export function DeskMembersExplorer({ locale, data }: { locale: Locale; data: De
               )}
             </button>
           </div>
-        )}
-      </div>
-
-      {total === 0 ? (
-        <section className={`${portalGlassPanel} px-6 py-14 text-center`}>
-          <span className="mx-auto grid size-11 place-items-center border border-white/20 bg-white/10">
-            <UsersIcon className="size-5 text-white/80" />
-          </span>
-          <h3 className="font-heading mt-4 text-xl font-semibold tracking-[0.02em] uppercase">
-            No Members Found
-          </h3>
-          <p className="mt-1 text-sm text-white/70">Registered gym members will appear here.</p>
-        </section>
-      ) : (
-        <>
           {filtersOpen && (
             <div
               id={panelId}
@@ -227,6 +288,17 @@ export function DeskMembersExplorer({ locale, data }: { locale: Locale; data: De
           locale={locale}
           member={openMember}
           onClose={() => setOpenMemberId(null)}
+        />
+      )}
+
+      {registerOpen && isDesktop && (
+        <DeskMemberRegistrationSidePanel
+          locale={locale}
+          branchOptions={data.branchOptions}
+          planOptions={data.planOptions}
+          trainerOptions={data.trainerOptions}
+          onMemberRegistered={handleMemberRegistered}
+          onClose={() => setRegisterOpen(false)}
         />
       )}
     </div>
