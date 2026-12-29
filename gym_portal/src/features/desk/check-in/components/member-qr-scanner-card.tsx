@@ -154,7 +154,7 @@ export function MemberQrScannerCard({
   return (
     <section
       aria-labelledby="scan-member-qr-heading"
-      className={`${portalGlassPanel} mx-auto w-full max-w-xl p-5 sm:p-6`}
+      className={`${portalGlassPanel} mx-auto w-full max-w-lg p-5 sm:p-6`}
     >
       <div className="flex items-center justify-between gap-2">
         <span

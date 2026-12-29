@@ -55,12 +55,13 @@ export function DeskCheckInSkeleton() {
       aria-label="Loading Check-in workspace"
       className="space-y-4 py-1 sm:py-2"
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="h-9 w-36 animate-pulse bg-white/15" />
-        <div className="h-9 w-44 animate-pulse bg-white/10" />
+      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-center md:gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)_minmax(0,1fr)]">
+        <div className="ml-auto h-9 w-44 animate-pulse bg-white/10 md:order-2 md:ml-0 xl:col-start-3 xl:row-start-1 xl:justify-self-start" />
+        <div
+          className={`${portalGlassPanel} mx-auto h-80 w-full max-w-lg animate-pulse md:order-1 xl:col-start-2 xl:row-start-1`}
+        />
       </div>
-      <div className={`${portalGlassPanel} mx-auto h-80 max-w-xl animate-pulse`} />
-      <div className="mx-auto flex max-w-xl gap-2">
+      <div className="mx-auto flex max-w-lg gap-2">
         <div className="h-10 flex-1 animate-pulse bg-white/10" />
         <div className="h-10 w-36 animate-pulse bg-white/10" />
       </div>

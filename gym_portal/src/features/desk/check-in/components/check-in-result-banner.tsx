@@ -56,7 +56,7 @@ export function CheckInResultBanner({
     <section
       aria-live="polite"
       aria-label="Check-in result"
-      className={`mx-auto w-full max-w-xl border p-5 text-white backdrop-blur-md sm:p-6 ${frameStyle}`}
+      className={`mx-auto w-full max-w-lg border p-5 text-white backdrop-blur-md sm:p-6 ${frameStyle}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">

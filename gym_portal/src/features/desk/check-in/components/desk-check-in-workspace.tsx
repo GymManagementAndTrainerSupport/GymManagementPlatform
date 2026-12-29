@@ -2,11 +2,7 @@
 
 import { useCallback, useEffect, useId, useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import {
-  portalField,
-  portalPageTitle,
-  portalQuietButton,
-} from '@/shared/layout/portal/portal-styles';
+import { portalField, portalQuietButton } from '@/shared/layout/portal/portal-styles';
 import { CameraIcon, QrCodeIcon } from '@/shared/ui/icons';
 import {
   confirmMemberCodeCheckInAction,
@@ -223,11 +219,19 @@ export function DeskCheckInWorkspace({
 
   return (
     <div className="space-y-4 py-1 sm:py-2">
-      {/* Compact Header & Active Branch Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className={portalPageTitle}>Check-in</h2>
+      {actionError && (
+        <div
+          role="alert"
+          className="mx-auto max-w-lg border-l-2 border-red-500 bg-red-500/10 px-4 py-2 text-xs text-red-200"
+        >
+          {actionError}
+        </div>
+      )}
 
-        <div className="flex items-center gap-2">
+      {/* Top Focal Area: Centered Large Gym QR / Scanner / Result with Branch Selector to its right */}
+      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-center md:gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)_minmax(0,1fr)]">
+        {/* Active Branch Switcher */}
+        <div className="mx-auto flex w-full max-w-lg items-center justify-end gap-2 md:order-2 md:mx-0 md:w-auto md:shrink-0 md:flex-col md:items-start md:gap-1 xl:col-start-3 xl:row-start-1 xl:justify-self-start">
           <label
             htmlFor={branchSelectId}
             className="text-[11px] font-semibold tracking-[0.08em] text-white/60 uppercase"
@@ -247,50 +251,43 @@ export function DeskCheckInWorkspace({
             ))}
           </select>
         </div>
+
+        {/* Center Focal Stage */}
+        <div className="w-full md:order-1 md:max-w-lg md:flex-1 xl:col-start-2 xl:row-start-1 xl:max-w-none">
+          {evaluation ? (
+            <CheckInResultBanner
+              locale={locale}
+              evaluation={evaluation}
+              isConfirming={isBusy}
+              onConfirm={handleConfirmMemberCode}
+              onScanAgain={openScanner}
+              onClear={showBranchQr}
+            />
+          ) : scannerOpen ? (
+            <MemberQrScannerCard
+              branchName={activeBranch.name}
+              isValidating={isBusy}
+              demoSamples={initialData.demoSamples}
+              onScanQrString={handleScanQrString}
+              onSimulateMemberQr={handleSimulateMemberQr}
+              onClose={() => setScannerOpen(false)}
+            />
+          ) : (
+            <BranchQrCard
+              branchQr={branchQr}
+              secondsLeft={secondsLeft}
+              isRotating={isRotating}
+              isSimulating={isBusy}
+              demoSamples={initialData.demoSamples}
+              onRotateQr={handleRotateQr}
+              onSimulateScan={handleSimulateSelfService}
+            />
+          )}
+        </div>
       </div>
 
-      {actionError && (
-        <div
-          role="alert"
-          className="mx-auto max-w-xl border-l-2 border-red-500 bg-red-500/10 px-4 py-2 text-xs text-red-200"
-        >
-          {actionError}
-        </div>
-      )}
-
-      {/* Center Focal Area: Large Gym QR OR Active Scanner OR Shared Result (no scroll needed) */}
-      {evaluation ? (
-        <CheckInResultBanner
-          locale={locale}
-          evaluation={evaluation}
-          isConfirming={isBusy}
-          onConfirm={handleConfirmMemberCode}
-          onScanAgain={openScanner}
-          onClear={showBranchQr}
-        />
-      ) : scannerOpen ? (
-        <MemberQrScannerCard
-          branchName={activeBranch.name}
-          isValidating={isBusy}
-          demoSamples={initialData.demoSamples}
-          onScanQrString={handleScanQrString}
-          onSimulateMemberQr={handleSimulateMemberQr}
-          onClose={() => setScannerOpen(false)}
-        />
-      ) : (
-        <BranchQrCard
-          branchQr={branchQr}
-          secondsLeft={secondsLeft}
-          isRotating={isRotating}
-          isSimulating={isBusy}
-          demoSamples={initialData.demoSamples}
-          onRotateQr={handleRotateQr}
-          onSimulateScan={handleSimulateSelfService}
-        />
-      )}
-
       {/* Compact Manual Member Code + Scan Member QR Bar Directly Below Center QR */}
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-2 sm:flex-row sm:items-start">
+      <div className="mx-auto flex w-full max-w-lg flex-col gap-2 sm:flex-row sm:items-start">
         <MemberCodeCheckInCard
           initialCode={initialCode}
           autoFocus={initialTab === 'manual'}

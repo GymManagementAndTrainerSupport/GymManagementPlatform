@@ -41,7 +41,7 @@ export function BranchQrCard({
   return (
     <section
       aria-labelledby="branch-qr-heading"
-      className={`${portalGlassPanel} mx-auto flex w-full max-w-xl flex-col items-center p-5 text-center sm:p-6`}
+      className={`${portalGlassPanel} mx-auto flex w-full max-w-lg flex-col items-center p-5 text-center sm:p-6`}
     >
       <div className="flex w-full items-center justify-between gap-2 text-xs text-white/65">
         <span
