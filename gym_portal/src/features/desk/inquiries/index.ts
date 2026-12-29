@@ -1,0 +1,30 @@
+export { DeskInquiriesContent, DeskInquiriesSkeleton } from './components/desk-inquiries';
+export {
+  DeskInquiriesUnavailableError,
+  addDeskInquiryNote,
+  completeDeskFollowUp,
+  convertDeskInquiryToMember,
+  getDeskInquiriesData,
+  rescheduleDeskFollowUp,
+  scheduleDeskFollowUp,
+  updateDeskInquiryStatus,
+} from './services/desk-inquiries.service';
+export type {
+  AddDeskInquiryNoteInput,
+  CompleteDeskFollowUpInput,
+  ConvertDeskInquiryInput,
+  DeskInquiriesFilter,
+  DeskInquiriesPageData,
+  DeskInquiriesQuery,
+  DeskInquiryFollowUp,
+  DeskInquiryFollowUpStatus,
+  DeskInquiryMutationResult,
+  DeskInquiryNote,
+  DeskInquiryRecord,
+  DeskInquirySource,
+  DeskInquiryStatus,
+  DeskInquiryType,
+  RescheduleDeskFollowUpInput,
+  ScheduleDeskFollowUpInput,
+  UpdateDeskInquiryStatusInput,
+} from './types/desk-inquiries.types';

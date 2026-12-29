@@ -131,28 +131,28 @@ export const deskPortalConfig: PortalConfig = {
     },
     {
       slug: 'follow-ups',
-      label: 'Follow-ups & Inquiries',
+      label: 'Inquiries',
       icon: 'notifications',
       description:
-        'Stay on top of expiring memberships, scheduled front-desk follow-ups, and prospective join inquiries.',
+        'Manage prospective member inquiries, schedule follow-ups, and register new members.',
       tabs: [
         portalTab(
-          'expiring',
-          'Expiring Memberships',
-          'schedule',
-          'See memberships expiring soon so receptionists can reach out proactively. Coming soon.'
+          'inquiries',
+          'Inquiries',
+          'chat',
+          'Review prospective member inquiries, schedule follow-ups, and convert leads to members.'
         ),
         portalTab(
           'list',
-          'Follow-up List',
+          'Follow-ups',
           'notifications',
-          'Track scheduled calls and member check-ins assigned to the front desk. Coming soon.'
+          'Track pending and overdue front-desk follow-ups directly within Inquiries.'
         ),
         portalTab(
-          'inquiries',
-          'Join Inquiries',
-          'chat',
-          'Respond to prospective member inquiries submitted through the gym website. Coming soon.'
+          'expiring',
+          'Needs Attention',
+          'schedule',
+          'Identify prospective member inquiries requiring immediate follow-up.'
         ),
       ],
     },
@@ -255,17 +255,17 @@ export const deskPortalConfig: PortalConfig = {
     },
     {
       slug: 'expiring-memberships',
-      label: 'Follow-ups & Inquiries',
+      label: 'Inquiries',
       icon: 'schedule',
-      description: 'Expiring memberships, follow-ups, and join inquiries.',
+      description: 'Manage prospective member inquiries and scheduled follow-ups.',
       activeNavSlug: 'follow-ups',
       defaultTab: 'expiring',
     },
     {
       slug: 'join-inquiries',
-      label: 'Follow-ups & Inquiries',
+      label: 'Inquiries',
       icon: 'chat',
-      description: 'Expiring memberships, follow-ups, and join inquiries.',
+      description: 'Manage prospective member inquiries and scheduled follow-ups.',
       activeNavSlug: 'follow-ups',
       defaultTab: 'inquiries',
     },

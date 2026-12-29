@@ -53,7 +53,7 @@ describe('consolidated portal navigation config and RBAC', () => {
         'Check-in',
         'Sales',
         'Appointments',
-        'Follow-ups & Inquiries',
+        'Inquiries',
         'Gym Information',
         'My Profile',
       ],

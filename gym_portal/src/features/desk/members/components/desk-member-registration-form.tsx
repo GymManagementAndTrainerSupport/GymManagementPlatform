@@ -202,21 +202,41 @@ function RegistrationConfirmation({
   );
 }
 
+function buildInitialRegistrationInput(
+  branchOptions: DeskBranchOption[],
+  initialValues?: Partial<RegisterDeskMemberInput>
+): RegisterDeskMemberInput {
+  const base = createEmptyRegisterDeskMemberInput(branchOptions);
+  if (!initialValues) return base;
+  const resolvedBranchId =
+    initialValues.branchId && branchOptions.some((b) => b.id === initialValues.branchId)
+      ? initialValues.branchId
+      : base.branchId;
+  return {
+    ...base,
+    ...initialValues,
+    branchId: resolvedBranchId,
+    sellPlan: initialValues.sellPlan ?? false,
+  };
+}
+
 function useRegistrationState({
   locale,
   branchOptions,
   planOptions,
   trainerOptions,
+  initialValues,
   onMemberRegistered,
 }: {
   locale: Locale;
   branchOptions: DeskBranchOption[];
   planOptions: DeskPlanOption[];
   trainerOptions: DeskTrainerOption[];
+  initialValues?: Partial<RegisterDeskMemberInput>;
   onMemberRegistered: (member: DeskMemberRecord) => void;
 }) {
   const [form, setForm] = useState<RegisterDeskMemberInput>(() =>
-    createEmptyRegisterDeskMemberInput(branchOptions)
+    buildInitialRegistrationInput(branchOptions, initialValues)
   );
   const [errors, setErrors] = useState<RegisterDeskMemberFieldErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -293,7 +313,7 @@ function useRegistrationState({
   };
 
   const resetForm = () => {
-    setForm(createEmptyRegisterDeskMemberInput(branchOptions));
+    setForm(buildInitialRegistrationInput(branchOptions, initialValues));
     setErrors({});
     setSubmitError(null);
     setConfirmation(null);
@@ -741,6 +761,7 @@ export function DeskMemberRegistrationSidePanel({
   planOptions,
   trainerOptions,
   includePlanOption = true,
+  initialValues,
   onMemberRegistered,
   onClose,
 }: {
@@ -749,6 +770,7 @@ export function DeskMemberRegistrationSidePanel({
   planOptions: DeskPlanOption[];
   trainerOptions: DeskTrainerOption[];
   includePlanOption?: boolean;
+  initialValues?: Partial<RegisterDeskMemberInput>;
   onMemberRegistered: (member: DeskMemberRecord) => void;
   onClose: () => void;
 }) {
@@ -761,6 +783,7 @@ export function DeskMemberRegistrationSidePanel({
     branchOptions,
     planOptions,
     trainerOptions,
+    initialValues,
     onMemberRegistered,
   });
 
@@ -866,6 +889,7 @@ export function DeskMemberRegistrationFullPage({
   trainerOptions,
   includePlanOption = true,
   backLabel = 'Back to Members',
+  initialValues,
   onMemberRegistered,
   onClose,
 }: {
@@ -875,6 +899,7 @@ export function DeskMemberRegistrationFullPage({
   trainerOptions: DeskTrainerOption[];
   includePlanOption?: boolean;
   backLabel?: string;
+  initialValues?: Partial<RegisterDeskMemberInput>;
   onMemberRegistered: (member: DeskMemberRecord) => void;
   onClose: () => void;
 }) {
@@ -884,6 +909,7 @@ export function DeskMemberRegistrationFullPage({
     branchOptions,
     planOptions,
     trainerOptions,
+    initialValues,
     onMemberRegistered,
   });
 
