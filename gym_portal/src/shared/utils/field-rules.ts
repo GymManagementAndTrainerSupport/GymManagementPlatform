@@ -20,3 +20,15 @@ export const phoneOk = (value: string) => /^\+?[0-9]{10,12}$/.test(normalizePhon
 /** Provisional password rule: 8–128 characters with at least one letter and one digit. */
 export const passwordOk = (value: string) =>
   value.length >= 8 && value.length <= 128 && /[A-Za-z]/.test(value) && /\d/.test(value);
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A real calendar date in the past, at most 120 years ago. */
+export function dateOfBirthOk(value: string, today = new Date()): boolean {
+  if (!ISO_DATE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return false;
+  const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const oldest = Date.UTC(today.getFullYear() - 120, today.getMonth(), today.getDate());
+  return date.getTime() < now && date.getTime() >= oldest;
+}
