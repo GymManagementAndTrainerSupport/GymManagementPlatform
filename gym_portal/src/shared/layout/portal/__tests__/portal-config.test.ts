@@ -40,7 +40,6 @@ describe('consolidated portal navigation config and RBAC', () => {
         'Staff & Trainers',
         'Membership Plans',
         'Branches & Facilities',
-        'Appointments',
         'Payments',
         'Gym Website',
         'Reports',

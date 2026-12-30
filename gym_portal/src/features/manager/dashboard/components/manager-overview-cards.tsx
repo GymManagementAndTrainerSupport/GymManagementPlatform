@@ -43,7 +43,6 @@ export function ManagerOverviewCards({
       label: "Today's Appointments",
       value: stats.todaysAppointmentsCount,
       subtitle: 'Scheduled today',
-      href: `/${locale}/manager/appointments?tab=overview`,
       icon: CalendarIcon,
     },
   ];
