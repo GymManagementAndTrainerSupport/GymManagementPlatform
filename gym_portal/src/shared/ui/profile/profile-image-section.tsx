@@ -3,56 +3,10 @@
 import { useEffect, useId, useRef, useState, useTransition } from 'react';
 import { portalField } from '@/shared/layout/portal/portal-styles';
 import { CameraIcon } from '@/shared/ui/icons';
+import { fileToOptimizedDataUrl } from '@/shared/utils/image-upload';
 import { SHARED_PROFILE_LIMITS, validateAvatarUrl } from '@/shared/utils/profile-rules';
 import { ImageLightbox } from './image-lightbox';
 import { ProfileAvatarRing } from './profile-avatar-ring';
-
-const ACCEPTED_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
-const MAX_SOURCE_BYTES = 10 * 1024 * 1024;
-const MAX_DIMENSION = 720;
-
-async function fileToOptimizedDataUrl(file: File): Promise<string> {
-  if (!ACCEPTED_TYPES.includes(file.type)) {
-    throw new Error('Choose a PNG, JPG, WebP, or GIF image.');
-  }
-  if (file.size > MAX_SOURCE_BYTES) {
-    throw new Error('Please choose an image smaller than 10 MB.');
-  }
-
-  const rawDataUrl = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(new Error('Could not read the selected image.'));
-    reader.readAsDataURL(file);
-  });
-
-  if (!rawDataUrl) throw new Error('Could not read the selected image.');
-
-  if (file.type === 'image/gif' && rawDataUrl.length <= SHARED_PROFILE_LIMITS.avatarDataUrlMax) {
-    return rawDataUrl;
-  }
-
-  return new Promise<string>((resolve, reject) => {
-    const img = new window.Image();
-    img.onload = () => {
-      const scale = Math.min(1, MAX_DIMENSION / Math.max(img.width, img.height));
-      const width = Math.max(1, Math.round(img.width * scale));
-      const height = Math.max(1, Math.round(img.height * scale));
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        resolve(rawDataUrl);
-        return;
-      }
-      ctx.drawImage(img, 0, 0, width, height);
-      resolve(canvas.toDataURL('image/jpeg', 0.86));
-    };
-    img.onerror = () => reject(new Error('The selected file could not be decoded as an image.'));
-    img.src = rawDataUrl;
-  });
-}
 
 export type SharedProfileImageSaveResult =
   { ok: true; avatarUrl: string | null } | { ok: false; message: string };
