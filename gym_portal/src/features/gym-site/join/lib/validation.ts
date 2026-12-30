@@ -1,8 +1,16 @@
-import { EMAIL, normalizePhone, passwordOk, phoneOk } from '@/shared/utils/field-rules';
+import {
+  EMAIL,
+  dateOfBirthOk,
+  normalizePhone,
+  passwordOk,
+  phoneOk,
+} from '@/shared/utils/field-rules';
 import type { JoinFieldErrors, JoinPlan, MemberDetails } from '../types';
 
 // Member details rules. Provisional until the backend publishes its member registration DTO; the
 // backend checks everything again and stays authoritative.
+
+export { dateOfBirthOk };
 
 export type DetailsDraft = Omit<MemberDetails, 'gender'> & {
   gender: MemberDetails['gender'] | '';
@@ -18,18 +26,6 @@ export const emptyDetails: DetailsDraft = {
   password: '',
   confirmPassword: '',
 };
-
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-/** A real calendar date in the past, at most 120 years ago. */
-export function dateOfBirthOk(value: string, today = new Date()): boolean {
-  if (!DATE.test(value)) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return false;
-  const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-  const oldest = Date.UTC(today.getFullYear() - 120, today.getMonth(), today.getDate());
-  return date.getTime() < now && date.getTime() >= oldest;
-}
 
 /** Error keys match the dictionary's `join.errors` entries. */
 export function validateDetails(draft: DetailsDraft): JoinFieldErrors {

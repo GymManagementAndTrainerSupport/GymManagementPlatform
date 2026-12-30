@@ -50,13 +50,12 @@ describe('consolidated portal navigation config and RBAC', () => {
       desk: [
         'Dashboard',
         'Members',
-        'Register Member',
         'Check-in',
-        'Membership Sales & Payments',
+        'Sales',
         'Appointments',
-        'Follow-ups & Inquiries',
+        'Inquiries',
+        'Lockers',
         'Gym Information',
-        'My Profile',
       ],
       trainer: [
         'Dashboard',
@@ -85,7 +84,7 @@ describe('consolidated portal navigation config and RBAC', () => {
 
       const slugs = config.nav.map((item) => item.slug);
       expect(new Set(slugs).size).toBe(slugs.length);
-      if (area === 'member') {
+      if (area === 'member' || area === 'desk') {
         expect(resolvePortalRoute(area, 'profile')).toBeNull();
       } else {
         expect(resolvePortalRoute(area, 'profile')).toMatchObject({
@@ -148,9 +147,9 @@ describe('consolidated portal navigation config and RBAC', () => {
       activeNavSlug: 'members',
       isDashboard: false,
     });
-    expect(resolvePortalRouteFromPathname('desk', '/en/desk/sales-payments')).toMatchObject({
-      label: 'Membership Sales & Payments',
-      activeNavSlug: 'sales-payments',
+    expect(resolvePortalRouteFromPathname('desk', '/en/desk/sales')).toMatchObject({
+      label: 'Sales',
+      activeNavSlug: 'sales',
     });
     expect(resolvePortalRoute('admin', 'non-existent-route')).toBeNull();
   });

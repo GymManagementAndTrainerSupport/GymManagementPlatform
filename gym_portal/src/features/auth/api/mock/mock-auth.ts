@@ -293,6 +293,12 @@ export async function mockReset(resetToken: string, password: string): Promise<v
   revokeAll(user.id);
 }
 
+export async function mockVerifyPassword(accessToken: string, password: string): Promise<boolean> {
+  await wait(150);
+  const { user } = sessionUser(accessToken);
+  return Boolean(password) && user.password === password;
+}
+
 export async function mockChangePassword(
   accessToken: string,
   currentPassword: string,

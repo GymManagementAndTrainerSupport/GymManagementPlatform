@@ -49,18 +49,6 @@ export const deskPortalConfig: PortalConfig = {
       ],
     },
     {
-      slug: 'register-member',
-      label: 'Register Member',
-      icon: 'registration',
-      description:
-        'Walk-in member registration workflow with plan selection and initial membership sale. Coming soon.',
-      sections: [
-        'Member Registration Workflow',
-        'Membership Selection & Sale',
-        'Member Card Issuance',
-      ],
-    },
-    {
       slug: 'check-in',
       label: 'Check-in',
       icon: 'attendance',
@@ -88,41 +76,29 @@ export const deskPortalConfig: PortalConfig = {
       ],
     },
     {
-      slug: 'sales-payments',
-      label: 'Membership Sales & Payments',
+      slug: 'sales',
+      label: 'Sales',
       icon: 'payments',
       description:
-        'Handle front-desk membership sales, renewals, cash payments, payment records, and receipts in one workflow.',
+        'Handle front-desk membership sales, renewals, cash or Chapa payment collection, and receipts.',
       tabs: [
         portalTab(
           'sell',
-          'Sell Membership',
+          'New Sale',
           'memberships',
-          'Sell a new membership plan to an existing member at the front desk. Coming soon.'
+          'Sell a new membership plan to an existing or newly registered member.'
         ),
         portalTab(
           'renew',
           'Renew Membership',
           'progress',
-          'Renew expiring or lapsed member subscriptions quickly. Coming soon.'
+          'Renew expiring or lapsed member subscriptions quickly.'
         ),
         portalTab(
           'cash',
-          'Cash Payments',
+          'Payments',
           'payments',
-          'Record verified front-desk cash payments and link them to memberships. Coming soon.'
-        ),
-        portalTab(
-          'records',
-          'Payment Records',
-          'log',
-          'Review daily front-desk payment transactions and statuses. Coming soon.'
-        ),
-        portalTab(
-          'receipts',
-          'Receipts',
-          'voids',
-          'View, print, and reissue official receipts for member payments. Coming soon.'
+          'Record cash payments or confirm Chapa transactions and issue receipts.'
         ),
       ],
     },
@@ -131,52 +107,67 @@ export const deskPortalConfig: PortalConfig = {
       label: 'Appointments',
       icon: 'appointments',
       description:
-        'Coordinate front-desk appointment booking, view schedules, and manage session details.',
+        'Coordinate front-desk appointment booking and view upcoming sessions at your branches.',
       tabs: [
         portalTab(
           'overview',
           'Appointment Overview',
           'appointments',
-          'View upcoming trainer-member appointments at your branch. Coming soon.'
+          'View today and upcoming trainer-member appointments at your gym.'
         ),
         portalTab(
           'booking',
           'Appointment Booking',
           'schedule',
-          'Book consultations or coaching sessions on behalf of members. Coming soon.'
+          'Book consultations, assessments, or coaching sessions on behalf of members.'
         ),
         portalTab(
           'details',
           'Appointment Details',
           'log',
-          'Review session participants, trainer assignments, and status updates. Coming soon.'
+          'Review session participants, trainer assignments, and status updates.'
         ),
       ],
     },
     {
       slug: 'follow-ups',
-      label: 'Follow-ups & Inquiries',
+      label: 'Inquiries',
       icon: 'notifications',
       description:
-        'Stay on top of expiring memberships, scheduled front-desk follow-ups, and prospective join inquiries.',
+        'Manage prospective member inquiries, schedule follow-ups, and register new members.',
       tabs: [
         portalTab(
-          'expiring',
-          'Expiring Memberships',
-          'schedule',
-          'See memberships expiring soon so receptionists can reach out proactively. Coming soon.'
+          'inquiries',
+          'Inquiries',
+          'chat',
+          'Review prospective member inquiries, schedule follow-ups, and convert leads to members.'
         ),
         portalTab(
           'list',
-          'Follow-up List',
+          'Follow-ups',
           'notifications',
-          'Track scheduled calls and member check-ins assigned to the front desk. Coming soon.'
+          'Track pending and overdue front-desk follow-ups directly within Inquiries.'
         ),
         portalTab(
-          'inquiries',
-          'Join Inquiries',
-          'chat',
-          'Respond to prospective member inquiries submitted through the gym website. Coming soon.'
+          'expiring',
+          'Needs Attention',
+          'schedule',
+          'Identify prospective member inquiries requiring immediate follow-up.'
+        ),
+      ],
+    },
+    {
+      slug: 'lockers',
+      label: 'Lockers',
+      icon: 'lockers',
+      description:
+        'View the branch locker wall, assign lockers to active members, change lockers, and manage independent locker rentals.',
+      tabs: [
+        portalTab(
+          'wall',
+          'Locker Wall',
+          'lockers',
+          'Inspect available, occupied, and reserved lockers across the branch.'
         ),
       ],
     },
@@ -185,40 +176,13 @@ export const deskPortalConfig: PortalConfig = {
       label: 'Gym Information',
       icon: 'policies',
       description:
-        'Quick reference for published membership plans and branch equipment details when assisting guests.',
+        'Read-only reference for gym details, assigned branch information, operating hours, and staff contacts.',
       tabs: [
         portalTab(
-          'plans',
-          'Available Membership Plans',
-          'memberships',
-          'Compare active membership plans, pricing, and branch coverage rules for walk-in visitors. Coming soon.'
-        ),
-        portalTab(
-          'equipment',
-          'Equipment Information',
-          'equipment',
-          'Inspect available branch equipment and facility details. Coming soon.'
-        ),
-      ],
-    },
-    {
-      slug: 'profile',
-      label: 'My Profile',
-      icon: 'profile',
-      description:
-        'View your receptionist profile, branch assignment, and personal account settings.',
-      tabs: [
-        portalTab(
-          'info',
-          'Receptionist Profile',
-          'profile',
-          'Review your receptionist account details and assigned gym branch. Coming soon.'
-        ),
-        portalTab(
-          'settings',
-          'Account Settings',
-          'settings',
-          'Update password security and portal display preferences. Coming soon.'
+          'overview',
+          'Gym & Branch Details',
+          'policies',
+          'View gym overview, assigned branch facilities, weekly operating hours, and key contacts.'
         ),
       ],
     },
@@ -226,42 +190,48 @@ export const deskPortalConfig: PortalConfig = {
   aliases: [
     {
       slug: 'member-registration',
-      label: 'Register Member',
+      label: 'Members',
       icon: 'registration',
-      description: 'Member registration workflow and membership sale.',
-      activeNavSlug: 'register-member',
+      description: 'Member registration workflow and membership lookup.',
+      activeNavSlug: 'members',
+    },
+    {
+      slug: 'sales-payments',
+      label: 'Sales',
+      icon: 'payments',
+      description: 'Handle front-desk membership sales, renewals, payments, and receipts.',
+      activeNavSlug: 'sales',
     },
     {
       slug: 'membership-sales',
-      label: 'Membership Sales & Payments',
+      label: 'Sales',
       icon: 'memberships',
       description: 'Sell and renew memberships, record cash payments, and issue receipts.',
-      activeNavSlug: 'sales-payments',
+      activeNavSlug: 'sales',
       defaultTab: 'sell',
     },
     {
       slug: 'renewals',
-      label: 'Membership Sales & Payments',
+      label: 'Sales',
       icon: 'progress',
       description: 'Sell and renew memberships, record cash payments, and issue receipts.',
-      activeNavSlug: 'sales-payments',
+      activeNavSlug: 'sales',
       defaultTab: 'renew',
     },
     {
       slug: 'cash-payments',
-      label: 'Membership Sales & Payments',
+      label: 'Sales',
       icon: 'payments',
       description: 'Sell and renew memberships, record cash payments, and issue receipts.',
-      activeNavSlug: 'sales-payments',
+      activeNavSlug: 'sales',
       defaultTab: 'cash',
     },
     {
       slug: 'receipts',
-      label: 'Membership Sales & Payments',
+      label: 'Sales',
       icon: 'voids',
       description: 'Sell and renew memberships, record cash payments, and issue receipts.',
-      activeNavSlug: 'sales-payments',
-      defaultTab: 'receipts',
+      activeNavSlug: 'sales',
     },
     {
       slug: 'attendance',
@@ -273,17 +243,17 @@ export const deskPortalConfig: PortalConfig = {
     },
     {
       slug: 'expiring-memberships',
-      label: 'Follow-ups & Inquiries',
+      label: 'Inquiries',
       icon: 'schedule',
-      description: 'Expiring memberships, follow-ups, and join inquiries.',
+      description: 'Manage prospective member inquiries and scheduled follow-ups.',
       activeNavSlug: 'follow-ups',
       defaultTab: 'expiring',
     },
     {
       slug: 'join-inquiries',
-      label: 'Follow-ups & Inquiries',
+      label: 'Inquiries',
       icon: 'chat',
-      description: 'Expiring memberships, follow-ups, and join inquiries.',
+      description: 'Manage prospective member inquiries and scheduled follow-ups.',
       activeNavSlug: 'follow-ups',
       defaultTab: 'inquiries',
     },
@@ -310,14 +280,6 @@ export const deskPortalConfig: PortalConfig = {
       description: 'Member directory, member details, and membership information.',
       activeNavSlug: 'members',
       defaultTab: 'details',
-    },
-    {
-      slug: 'settings',
-      label: 'My Profile',
-      icon: 'settings',
-      description: 'Receptionist profile and account settings.',
-      activeNavSlug: 'profile',
-      defaultTab: 'settings',
     },
   ],
 };

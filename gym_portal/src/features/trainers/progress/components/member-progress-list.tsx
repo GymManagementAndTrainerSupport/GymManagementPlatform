@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import { ChevronRightIcon, CloseIcon, SearchIcon, UsersIcon } from '@/shared/ui/icons';
+import { ChevronRightIcon, CloseIcon, UsersIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import { field, quietButton } from '../../members/components/styles';
 import type { ProgressMemberSummary } from '../types/member-progress.types';
 
@@ -23,7 +24,6 @@ export function MemberProgressList({
   members: ProgressMemberSummary[];
   onSelectMember?: (memberId: string) => void;
 }) {
-  const searchId = useId();
   const [search, setSearch] = useState('');
   const [branch, setBranch] = useState('all');
   const [planFilter, setPlanFilter] = useState<'all' | 'with-plan' | 'without-plan'>('all');
@@ -88,24 +88,12 @@ export function MemberProgressList({
   return (
     <>
       <div className="mb-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_13rem_13rem]">
-        <div className="relative">
-          <label htmlFor={searchId} className="sr-only">
-            Search assigned members by name, code, or goal
-          </label>
-          <SearchIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-          />
-          <input
-            id={searchId}
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search name, member code, or goal"
-            autoComplete="off"
-            className={`${field} w-full pr-3 pl-9`}
-          />
-        </div>
+        <PortalSearchField
+          label="Search assigned members by name, code, or goal"
+          value={search}
+          onChange={setSearch}
+          placeholder="Search name, member code, or goal"
+        />
 
         <select
           aria-label="Filter by branch"

@@ -1,3 +1,4 @@
+import { matchesMemberCode } from '@/shared/utils/member-code';
 import type {
   MemberActivity,
   MemberListStatus,
@@ -21,15 +22,11 @@ export function activityOf(member: TrainerMemberListItem, inactivityDays: number
   return member.daysSinceLastCheckIn >= inactivityDays ? 'INACTIVE' : 'RECENT';
 }
 
-/** Letters and digits only, lower case: member codes match in any case and without the hyphen (FR-MEM-05). */
-const compact = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
-
 export function matchesSearch(member: TrainerMemberListItem, search: string): boolean {
   const term = search.trim().toLowerCase();
   if (!term) return true;
   if (member.fullName.toLowerCase().includes(term)) return true;
-  const code = compact(term);
-  return code.length > 0 && compact(member.memberCode).includes(code);
+  return matchesMemberCode(member.memberCode, term);
 }
 
 export function applyMembersQuery(

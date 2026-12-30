@@ -10,8 +10,10 @@ export const portalInteractiveCard =
 export const portalPageTitle =
   'font-heading text-3xl font-semibold tracking-[0.02em] text-white uppercase sm:text-4xl';
 
-export const portalField =
-  'h-10 border border-white/20 bg-black/40 text-sm text-white placeholder:text-white/45 [color-scheme:dark] focus-visible:border-brand-400 focus-visible:outline-none motion-safe:transition-colors';
+export const portalFieldSurface =
+  'border border-white/20 bg-black/40 text-white placeholder:text-white/45 [color-scheme:dark] focus-visible:border-brand-400 focus-visible:outline-none motion-safe:transition-colors';
+
+export const portalField = `h-10 text-sm ${portalFieldSurface}`;
 
 export const portalQuietButton =
   'focus-visible:outline-brand-400 inline-flex h-10 items-center justify-center gap-2 border border-white/20 bg-black/30 px-3.5 text-sm font-semibold text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 motion-safe:transition-colors';

@@ -46,3 +46,27 @@ export function MembershipStatusPill({ status }: { status: SharedMembershipStatu
     </span>
   );
 }
+
+const FLAG_DOTS: Partial<Record<SharedMembershipStatus, string>> = {
+  PENDING: 'bg-amber-400',
+  EXPIRED: 'bg-red-500',
+};
+
+/**
+ * Minimal unboxed status text flag for dense tables and lists.
+ * Only Pending (yellow dot) and Expired (pure red dot) display a leading indicator dot.
+ */
+export function MembershipStatusFlag({ status }: { status: SharedMembershipStatus }) {
+  const meta = MEMBERSHIP_STATUS_META[status];
+  const dotClass = FLAG_DOTS[status];
+  const textClass = status === 'CANCELLED' ? 'text-white/55' : 'text-white/85';
+
+  return (
+    <span className={`inline-flex items-center gap-2 text-sm whitespace-nowrap ${textClass}`}>
+      {dotClass && (
+        <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-full ${dotClass}`} />
+      )}
+      <span>{meta.label}</span>
+    </span>
+  );
+}

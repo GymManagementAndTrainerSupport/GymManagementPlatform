@@ -1,8 +1,8 @@
 'use client';
 
 import { PortalAvatar } from '@/shared/layout/portal/portal-avatar';
-import { portalField } from '@/shared/layout/portal/portal-styles';
-import { CloseIcon, MessageIcon, SearchIcon } from '@/shared/ui/icons';
+import { MessageIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import { filterSharedConversations, formatConversationTime } from '@/shared/utils/messages-rules';
 import type { MessageSenderRole, SharedConversationSummary } from '@/shared/utils/messaging.types';
 
@@ -51,33 +51,14 @@ export function SharedConversationList({
           )}
         </div>
 
-        <div className="relative">
-          <label htmlFor="messages-peer-search" className="sr-only">
-            {searchLabel}
-          </label>
-          <SearchIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-          />
-          <input
-            id="messages-peer-search"
-            type="search"
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder={searchPlaceholder}
-            className={`${portalField} h-9 w-full rounded-full pr-8 pl-9 text-xs [&::-webkit-search-cancel-button]:hidden`}
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => onSearchChange('')}
-              aria-label="Clear search"
-              className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-white/55 hover:text-white"
-            >
-              <CloseIcon className="size-3.5" />
-            </button>
-          )}
-        </div>
+        <PortalSearchField
+          id="messages-peer-search"
+          label={searchLabel}
+          value={search}
+          onChange={onSearchChange}
+          placeholder={searchPlaceholder}
+          size="sm"
+        />
       </div>
 
       {/* Conversation List Items */}

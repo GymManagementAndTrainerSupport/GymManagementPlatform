@@ -16,6 +16,7 @@ import {
   HeartPulseIcon,
   HelpCircleIcon,
   LayoutDashboardIcon,
+  LockIcon,
   MapPinIcon,
   MessageIcon,
   PackageIcon,
@@ -69,6 +70,7 @@ export const PORTAL_ICONS = {
   publicProfile: GlobeIcon,
   gym: BuildingIcon,
   limits: SlidersIcon,
+  lockers: LockIcon,
 } satisfies Record<string, IconComponent>;
 
 export type PortalIconName = keyof typeof PORTAL_ICONS;
