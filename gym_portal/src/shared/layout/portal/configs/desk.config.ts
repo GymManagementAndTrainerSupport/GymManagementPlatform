@@ -161,19 +161,13 @@ export const deskPortalConfig: PortalConfig = {
       label: 'Gym Information',
       icon: 'policies',
       description:
-        'Quick reference for published membership plans and branch equipment details when assisting guests.',
+        'Read-only reference for gym details, assigned branch information, operating hours, and staff contacts.',
       tabs: [
         portalTab(
-          'plans',
-          'Available Membership Plans',
-          'memberships',
-          'Compare active membership plans, pricing, and branch coverage rules for walk-in visitors. Coming soon.'
-        ),
-        portalTab(
-          'equipment',
-          'Equipment Information',
-          'equipment',
-          'Inspect available branch equipment and facility details. Coming soon.'
+          'overview',
+          'Gym & Branch Details',
+          'policies',
+          'View gym overview, assigned branch facilities, weekly operating hours, and key contacts.'
         ),
       ],
     },
