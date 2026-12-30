@@ -157,6 +157,21 @@ export const deskPortalConfig: PortalConfig = {
       ],
     },
     {
+      slug: 'lockers',
+      label: 'Lockers',
+      icon: 'lockers',
+      description:
+        'View the branch locker wall, assign lockers to active members, change lockers, and manage independent locker rentals.',
+      tabs: [
+        portalTab(
+          'wall',
+          'Locker Wall',
+          'lockers',
+          'Inspect available, occupied, and reserved lockers across the branch.'
+        ),
+      ],
+    },
+    {
       slug: 'gym-info',
       label: 'Gym Information',
       icon: 'policies',

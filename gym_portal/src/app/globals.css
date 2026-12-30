@@ -48,6 +48,7 @@
   --animate-notifications-up: notifications-up 0.2s cubic-bezier(0.4, 0, 1, 1) both;
   --animate-notifications-fade-in: notifications-fade-in 0.18s ease-out both;
   --animate-notifications-fade-out: notifications-fade-out 0.16s ease-in both;
+  --animate-sheet-up: sheet-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   /* Scroll-driven animations: no duration, the scroll position drives them. Use them behind the
      `scroll-driven:` variant (below) together with an `[animation-timeline:…]` class, plus
@@ -142,6 +143,16 @@
     to {
       opacity: 0;
       transform: translateY(-8px);
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 }
