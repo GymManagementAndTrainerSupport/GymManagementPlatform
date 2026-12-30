@@ -7,6 +7,7 @@ import {
   createFeatureTemplate,
   createMembershipPlan,
   deleteFeatureTemplate,
+  deleteMembershipPlan,
   duplicateFeatureTemplate,
   duplicateMembershipPlan,
   setMembershipPlanStatus,
@@ -14,6 +15,7 @@ import {
   updateMembershipPlan,
 } from './services/membership-plans.service';
 import type {
+  PlanDeleteResult,
   PlanMutationResult,
   PlanStatus,
   SavePlanInput,
@@ -73,6 +75,18 @@ export async function setMembershipPlanStatusAction(
     return await setMembershipPlanStatus({ gymId: session.gym?.id }, planId, nextStatus);
   } catch (error) {
     return { ok: false, message: errMsg(error, 'Unable to update plan status right now.') };
+  }
+}
+
+export async function deleteMembershipPlanAction(
+  locale: Locale,
+  planId: string
+): Promise<PlanDeleteResult> {
+  const session = await requirePortalSession(locale, 'manager');
+  try {
+    return await deleteMembershipPlan({ gymId: session.gym?.id }, planId);
+  } catch (error) {
+    return { ok: false, message: errMsg(error, 'Unable to delete membership plan right now.') };
   }
 }
 

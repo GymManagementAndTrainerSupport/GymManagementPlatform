@@ -12,6 +12,7 @@ import { AlertCircleIcon, BanIcon, CheckIcon, CloseIcon, PencilIcon } from '@/sh
 import { formatShortDate } from '@/shared/utils/format-date';
 import { formatPrice } from '@/shared/utils/format-price';
 import {
+  deleteMembershipPlanAction,
   duplicateMembershipPlanAction,
   setMembershipPlanStatusAction,
   updateMembershipPlanAction,
@@ -66,6 +67,7 @@ export function MembershipPlanDetailsModal({
   onClose,
   onPlanUpdated,
   onPlanDuplicated,
+  onPlanDeleted,
 }: {
   locale: Locale;
   plan: MembershipPlanRecord;
@@ -75,6 +77,7 @@ export function MembershipPlanDetailsModal({
   onClose: () => void;
   onPlanUpdated: (updated: MembershipPlanRecord, notice: string) => void;
   onPlanDuplicated: (copy: MembershipPlanRecord) => void;
+  onPlanDeleted: (deletedId: string, name: string) => void;
 }) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -85,6 +88,7 @@ export function MembershipPlanDetailsModal({
   const [templateNotice, setTemplateNotice] = useState<string | null>(null);
   const [errors, setErrors] = useState<SavePlanFieldErrors>({});
   const [confirmToggle, setConfirmToggle] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -95,6 +99,7 @@ export function MembershipPlanDetailsModal({
   }, []);
 
   const isActive = plan.status === 'ACTIVE';
+  const canDelete = !plan.hasHistoricalRecords && plan.activeMembersCount === 0;
   const includedCount = countIncludedFeatures(plan.features);
   const excludedCount = countExcludedFeatures(plan.features);
 
@@ -205,6 +210,19 @@ export function MembershipPlanDetailsModal({
         return;
       }
       onPlanDuplicated(result.plan);
+    });
+  };
+
+  const handleDelete = () => {
+    setActionError(null);
+    startTransition(async () => {
+      const result = await deleteMembershipPlanAction(locale, plan.id);
+      if (!result.ok) {
+        setActionError(result.message);
+        setConfirmDelete(false);
+        return;
+      }
+      onPlanDeleted(result.deletedId, plan.name);
     });
   };
 
@@ -533,6 +551,53 @@ export function MembershipPlanDetailsModal({
               </div>
             )}
 
+            {confirmDelete && (
+              <div className="space-y-2.5 border border-rose-400/35 bg-rose-500/10 p-3">
+                <div className="flex items-start gap-2 text-xs">
+                  <AlertCircleIcon className="mt-0.5 size-3.5 shrink-0 text-rose-300" />
+                  <p className="text-white/85">
+                    {canDelete
+                      ? `Delete "${plan.name}" permanently? This action cannot be undone.`
+                      : 'This plan has existing memberships or payment history and cannot be deleted. Deactivate it instead.'}
+                  </p>
+                </div>
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    disabled={pending}
+                    onClick={() => setConfirmDelete(false)}
+                    className={`${portalQuietButton} h-8 px-2.5 text-xs`}
+                  >
+                    {canDelete ? 'Cancel' : 'Close'}
+                  </button>
+                  {canDelete ? (
+                    <button
+                      type="button"
+                      disabled={pending}
+                      onClick={handleDelete}
+                      className="inline-flex h-8 items-center bg-rose-500 px-3 text-xs font-semibold text-white hover:bg-rose-400 disabled:opacity-50"
+                    >
+                      {pending ? 'Deleting...' : 'Delete'}
+                    </button>
+                  ) : (
+                    isActive && (
+                      <button
+                        type="button"
+                        disabled={pending}
+                        onClick={() => {
+                          setConfirmDelete(false);
+                          setConfirmToggle(true);
+                        }}
+                        className="inline-flex h-8 items-center border border-rose-400/40 bg-rose-500/20 px-3 text-xs font-semibold text-rose-100 hover:bg-rose-500/30"
+                      >
+                        Deactivate Instead
+                      </button>
+                    )
+                  )}
+                </div>
+              </div>
+            )}
+
             {plan.description && (
               <p className="text-xs leading-relaxed text-white/75">{plan.description}</p>
             )}
@@ -629,26 +694,36 @@ export function MembershipPlanDetailsModal({
               <PencilIcon className="size-3.5" />
               Edit Plan
             </button>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 disabled={pending}
                 onClick={handleDuplicate}
-                className={`${portalQuietButton} h-9 text-xs disabled:opacity-40`}
+                className="focus-visible:outline-brand-400 inline-flex h-9 items-center justify-center border border-white/20 bg-black/30 px-2.5 text-xs font-semibold text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 disabled:opacity-40 motion-safe:transition-colors"
               >
                 Duplicate
               </button>
               <button
                 type="button"
                 disabled={pending}
-                onClick={() => setConfirmToggle(true)}
-                className={`inline-flex h-9 items-center justify-center border text-xs font-semibold disabled:opacity-40 ${
-                  isActive
-                    ? 'border-rose-400/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20'
-                    : 'border-brand-400/35 bg-brand-400/10 text-brand-300 hover:bg-brand-400/20'
-                }`}
+                onClick={() => {
+                  setConfirmDelete(false);
+                  setConfirmToggle((open) => !open);
+                }}
+                className="focus-visible:outline-brand-400 inline-flex h-9 items-center justify-center border border-white/20 bg-black/30 px-2.5 text-xs font-semibold text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 disabled:opacity-40 motion-safe:transition-colors"
               >
                 {isActive ? 'Deactivate' : 'Activate'}
+              </button>
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => {
+                  setConfirmToggle(false);
+                  setConfirmDelete((open) => !open);
+                }}
+                className="focus-visible:outline-brand-400 inline-flex h-9 items-center justify-center border border-rose-400/35 bg-rose-500/10 px-2.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 focus-visible:outline-2 disabled:opacity-40 motion-safe:transition-colors"
+              >
+                Delete
               </button>
             </div>
           </div>

@@ -85,6 +85,9 @@ export type PlanMutationResult =
   | { ok: true; plan: MembershipPlanRecord; source: 'mock' | 'api' }
   | { ok: false; message: string; fieldErrors?: SavePlanFieldErrors };
 
+export type PlanDeleteResult =
+  { ok: true; deletedId: string; source: 'mock' | 'api' } | { ok: false; message: string };
+
 export type TemplateMutationResult =
   | { ok: true; template: FeatureTemplateRecord; source: 'mock' | 'api' }
   | { ok: false; message: string; fieldErrors?: SaveTemplateFieldErrors };

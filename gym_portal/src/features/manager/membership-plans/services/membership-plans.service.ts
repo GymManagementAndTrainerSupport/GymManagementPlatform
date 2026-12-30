@@ -19,6 +19,7 @@ import type {
   ManagerMembershipPlansData,
   MembershipPlanRecord,
   PlanBranchOption,
+  PlanDeleteResult,
   PlanMutationResult,
   PlanStatus,
   SavePlanInput,
@@ -244,6 +245,37 @@ export async function setMembershipPlanStatus(
     existing.map((plan) => (plan.id === planId ? updated : plan))
   );
   return { ok: true, plan: updated, source: 'mock' };
+}
+
+export async function deleteMembershipPlan(
+  context: { gymId?: string; referenceDate?: Date },
+  planId: string
+): Promise<PlanDeleteResult> {
+  if (!isMockDataEnabled()) {
+    throw new MembershipPlansUnavailableError();
+  }
+
+  const now = context.referenceDate ?? new Date();
+  const gymId = context.gymId ?? 'mock-gym-a';
+  const existing = getOrSeedMockPlans(gymId, now);
+  const target = existing.find((plan) => plan.id === planId && plan.gymId === gymId);
+  if (!target) {
+    return { ok: false, message: 'Membership plan not found in your authorized gym scope.' };
+  }
+
+  if (target.hasHistoricalRecords || target.activeMembersCount > 0) {
+    return {
+      ok: false,
+      message:
+        'This plan has existing memberships or payment history and cannot be deleted. Deactivate it instead.',
+    };
+  }
+
+  saveMockPlans(
+    gymId,
+    existing.filter((plan) => plan.id !== planId)
+  );
+  return { ok: true, deletedId: planId, source: 'mock' };
 }
 
 export async function createFeatureTemplate(

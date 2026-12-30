@@ -13,6 +13,7 @@ import {
   createFeatureTemplate,
   createMembershipPlan,
   deleteFeatureTemplate,
+  deleteMembershipPlan,
   duplicateFeatureTemplate,
   duplicateMembershipPlan,
   getManagerMembershipPlansData,
@@ -170,13 +171,38 @@ describe('manager membership plans and feature templates', () => {
     });
     expect(gymB.plans.some((plan) => plan.id === created.plan.id)).toBe(false);
 
+    // Unused plan can be deleted permanently
+    const deletedCopy = await deleteMembershipPlan(
+      { gymId: 'mock-gym-a', referenceDate: fixedNow },
+      dup.plan.id
+    );
+    expect(deletedCopy.ok).toBe(true);
+
+    // Historical seeded plan cannot be deleted
+    const historicalPlan = (
+      await getManagerMembershipPlansData({ gymId: 'mock-gym-a', referenceDate: fixedNow })
+    ).plans.find((plan) => plan.hasHistoricalRecords);
+    expect(historicalPlan).toBeDefined();
+    const blockedDelete = await deleteMembershipPlan(
+      { gymId: 'mock-gym-a', referenceDate: fixedNow },
+      historicalPlan!.id
+    );
+    expect(blockedDelete.ok).toBe(false);
+
+    // Cross-gym delete is rejected
+    const crossGymDelete = await deleteMembershipPlan(
+      { gymId: 'mock-gym-b', referenceDate: fixedNow },
+      created.plan.id
+    );
+    expect(crossGymDelete.ok).toBe(false);
+
     // Filter check
     const gymA = await getManagerMembershipPlansData({
       gymId: 'mock-gym-a',
       referenceDate: fixedNow,
     });
     const poolPlans = filterPlans(gymA.plans, 'swimming', 'all', 'all');
-    expect(poolPlans.length).toBe(2);
+    expect(poolPlans.length).toBe(1);
   });
 
   it('keeps plans isolated when a template is edited or deleted after being copied', async () => {

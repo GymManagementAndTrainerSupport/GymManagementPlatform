@@ -432,7 +432,7 @@ export function MembershipPlansExplorer({
                       <button
                         type="button"
                         onClick={() => setModalState({ planId: plan.id, startEditing: true })}
-                        className={`${portalQuietButton} h-8 w-full text-xs`}
+                        className="focus-visible:outline-brand-400 inline-flex h-8 w-full items-center justify-center border border-white/20 bg-black/30 px-3 text-xs font-semibold text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 motion-safe:transition-colors"
                       >
                         Edit Plan
                       </button>
@@ -441,7 +441,7 @@ export function MembershipPlansExplorer({
                           type="button"
                           disabled={pending}
                           onClick={() => handleQuickDuplicatePlan(plan)}
-                          className={`${portalQuietButton} h-8 text-[11px] disabled:opacity-40`}
+                          className="focus-visible:outline-brand-400 inline-flex h-8 items-center justify-center border border-white/20 bg-black/30 px-2 text-xs font-semibold text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 disabled:opacity-40 motion-safe:transition-colors"
                         >
                           Duplicate
                         </button>
@@ -449,11 +449,7 @@ export function MembershipPlansExplorer({
                           type="button"
                           disabled={pending}
                           onClick={() => handleQuickTogglePlanStatus(plan)}
-                          className={`inline-flex h-8 items-center justify-center border text-[11px] font-semibold disabled:opacity-40 ${
-                            isActive
-                              ? 'border-rose-400/30 text-rose-200 hover:bg-rose-500/15'
-                              : 'border-brand-400/35 text-brand-300 hover:bg-brand-400/15'
-                          }`}
+                          className="focus-visible:outline-brand-400 inline-flex h-8 items-center justify-center border border-white/20 bg-black/30 px-2 text-xs font-semibold text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 disabled:opacity-40 motion-safe:transition-colors"
                         >
                           {isActive ? 'Deactivate' : 'Activate'}
                         </button>
@@ -484,6 +480,11 @@ export function MembershipPlansExplorer({
             setPlans((current) => [copy, ...current]);
             setModalState({ planId: copy.id, startEditing: false });
             showNotice(`Created duplicate plan "${copy.name}" as inactive.`);
+          }}
+          onPlanDeleted={(deletedId, name) => {
+            setPlans((current) => current.filter((item) => item.id !== deletedId));
+            setModalState({ planId: null, startEditing: false });
+            showNotice(`Deleted membership plan "${name}".`);
           }}
         />
       )}
