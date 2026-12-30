@@ -8,11 +8,8 @@ import {
 } from '@/shared/layout/portal/portal-quick-detail-dialog';
 import { MembershipStatusFlag } from '@/shared/layout/portal/portal-status-pill';
 import { portalQuietButton } from '@/shared/layout/portal/portal-styles';
-import type {
-  DeskAccountStatus,
-  DeskMemberGender,
-  DeskMemberRecord,
-} from '../types/desk-members.types';
+import { ACCOUNT_STATUS_META, GENDER_LABELS } from '../lib/member-meta';
+import type { DeskMemberRecord } from '../types/desk-members.types';
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -20,18 +17,6 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric',
 });
 const formatDate = (iso: string | null) => (iso ? dateFormat.format(new Date(iso)) : null);
-
-const ACCOUNT_STATUS_META: Record<DeskAccountStatus, { label: string; className: string }> = {
-  ACTIVE: { label: 'Active account', className: 'text-brand-300' },
-  PENDING_FIRST_LOGIN: { label: 'Pending first login', className: 'text-amber-200' },
-  DEACTIVATED: { label: 'Deactivated', className: 'text-rose-300' },
-};
-
-const GENDER_LABELS: Record<DeskMemberGender, string> = {
-  FEMALE: 'Female',
-  MALE: 'Male',
-  NOT_SPECIFIED: 'Not specified',
-};
 
 /**
  * Receptionist member quick-look modal reusing PortalQuickDetailDialog.
