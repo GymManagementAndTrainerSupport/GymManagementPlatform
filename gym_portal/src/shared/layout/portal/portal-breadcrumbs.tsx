@@ -16,13 +16,13 @@ export function PortalBreadcrumbs({ locale, config }: { locale: Locale; config: 
     <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-400">
       <Link
         href={dashboardHref}
-        className="focus-visible:outline-brand-400 rounded font-medium hover:text-white focus-visible:outline-2 motion-safe:transition-colors"
+        className="focus-visible:outline-brand-400 shrink-0 rounded font-medium whitespace-nowrap hover:text-white focus-visible:outline-2 motion-safe:transition-colors"
       >
         {config.portalName}
       </Link>
       {!resolved?.isDashboard && (
         <>
-          <ChevronRightIcon className="size-3.5 text-zinc-500" />
+          <ChevronRightIcon className="size-3.5 shrink-0 text-zinc-500" />
           <span aria-current="page" className="truncate font-semibold text-white">
             {currentLabel}
           </span>
@@ -41,7 +41,10 @@ export function PortalBreadcrumbsFallback({
 }) {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-400">
-      <Link href={`/${locale}/${config.area}/dashboard`} className="font-medium text-zinc-400">
+      <Link
+        href={`/${locale}/${config.area}/dashboard`}
+        className="shrink-0 font-medium whitespace-nowrap text-zinc-400"
+      >
         {config.portalName}
       </Link>
     </nav>

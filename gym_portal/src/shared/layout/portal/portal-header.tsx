@@ -21,7 +21,9 @@ function PortalHeaderTitle({ config }: { config: PortalConfig }) {
   const pageTitle = resolved?.label ?? 'Dashboard';
 
   return (
-    <h1 className="truncate text-lg font-bold tracking-tight text-white sm:text-xl">{pageTitle}</h1>
+    <h1 className="truncate text-base font-bold tracking-tight text-white sm:text-xl">
+      {pageTitle}
+    </h1>
   );
 }
 
@@ -36,8 +38,8 @@ export function PortalHeader({
   headerUserSlot,
 }: PortalHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 flex min-h-16 shrink-0 items-center justify-between gap-4 border-b border-white/10 bg-black py-3 pr-3 pl-4 text-white backdrop-blur-sm sm:pr-4 sm:pl-6 lg:pr-5 lg:pl-8">
-      <div className="flex min-w-0 items-center gap-3">
+    <header className="sticky top-0 z-30 flex min-h-16 shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-black py-2.5 pr-3 pl-3.5 text-white backdrop-blur-sm sm:gap-4 sm:py-3 sm:pr-4 sm:pl-6 lg:pr-5 lg:pl-8">
+      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
@@ -48,10 +50,12 @@ export function PortalHeader({
         </button>
 
         <div className="min-w-0">
-          <Suspense fallback={<PortalBreadcrumbsFallback locale={locale} config={config} />}>
-            <PortalBreadcrumbs locale={locale} config={config} />
-          </Suspense>
-          <div className="mt-0.5 flex items-center gap-2.5">
+          <div className="hidden sm:block">
+            <Suspense fallback={<PortalBreadcrumbsFallback locale={locale} config={config} />}>
+              <PortalBreadcrumbs locale={locale} config={config} />
+            </Suspense>
+          </div>
+          <div className="flex items-center gap-2.5 sm:mt-0.5">
             <Suspense
               fallback={
                 <span className="inline-block h-6 w-32 rounded bg-white/10 text-lg font-bold text-transparent">
