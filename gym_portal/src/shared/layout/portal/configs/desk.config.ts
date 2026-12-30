@@ -186,27 +186,6 @@ export const deskPortalConfig: PortalConfig = {
         ),
       ],
     },
-    {
-      slug: 'profile',
-      label: 'My Profile',
-      icon: 'profile',
-      description:
-        'View your receptionist profile, branch assignment, and personal account settings.',
-      tabs: [
-        portalTab(
-          'info',
-          'Receptionist Profile',
-          'profile',
-          'Review your receptionist account details and assigned gym branch. Coming soon.'
-        ),
-        portalTab(
-          'settings',
-          'Account Settings',
-          'settings',
-          'Update password security and portal display preferences. Coming soon.'
-        ),
-      ],
-    },
   ],
   aliases: [
     {
@@ -301,14 +280,6 @@ export const deskPortalConfig: PortalConfig = {
       description: 'Member directory, member details, and membership information.',
       activeNavSlug: 'members',
       defaultTab: 'details',
-    },
-    {
-      slug: 'settings',
-      label: 'My Profile',
-      icon: 'settings',
-      description: 'Receptionist profile and account settings.',
-      activeNavSlug: 'profile',
-      defaultTab: 'settings',
     },
   ],
 };

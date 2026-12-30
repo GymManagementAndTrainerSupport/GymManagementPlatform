@@ -56,7 +56,6 @@ describe('consolidated portal navigation config and RBAC', () => {
         'Inquiries',
         'Lockers',
         'Gym Information',
-        'My Profile',
       ],
       trainer: [
         'Dashboard',
@@ -85,7 +84,7 @@ describe('consolidated portal navigation config and RBAC', () => {
 
       const slugs = config.nav.map((item) => item.slug);
       expect(new Set(slugs).size).toBe(slugs.length);
-      if (area === 'member') {
+      if (area === 'member' || area === 'desk') {
         expect(resolvePortalRoute(area, 'profile')).toBeNull();
       } else {
         expect(resolvePortalRoute(area, 'profile')).toMatchObject({

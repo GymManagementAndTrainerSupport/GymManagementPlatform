@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { SignOutButton, requirePortalSession } from '@/features/auth';
+import { DeskProfileModalHost, getDeskProfileData } from '@/features/desk/profile';
 import { getMemberProfileData, MemberProfileModalHost } from '@/features/members/profile';
 import { getUserNotifications, PortalNotificationsTrigger } from '@/features/notifications';
 import { defaultLocale, isLocale, type Locale } from '@/shared/i18n/config';
@@ -14,35 +15,60 @@ import type { PortalConfig } from './portal-config-shared';
 import { PortalShellClient } from './portal-shell-client';
 import { PortalHeaderProfileButton, PortalUserMenu } from './portal-user-menu';
 
+function usesModalProfile(area: Area): boolean {
+  return area === 'member' || area === 'desk';
+}
+
 async function resolveProfileDisplay(
   area: Area,
   session: Awaited<ReturnType<typeof requirePortalSession>>
 ) {
-  if (area !== 'member') {
-    return {
-      fullName: session.user.fullName,
-      avatarUrl: session.user.avatarUrl,
-    };
+  if (area === 'member') {
+    try {
+      const data = await getMemberProfileData({
+        memberId: session.user.id,
+        gymId: session.gym?.id,
+        gymName: session.gym?.name ?? null,
+        sessionFullName: session.user.fullName,
+        sessionAvatarUrl: session.user.avatarUrl,
+      });
+      return {
+        fullName: data.profile.personal.fullName,
+        avatarUrl: data.profile.avatarUrl,
+      };
+    } catch {
+      return {
+        fullName: session.user.fullName,
+        avatarUrl: session.user.avatarUrl,
+      };
+    }
   }
 
-  try {
-    const data = await getMemberProfileData({
-      memberId: session.user.id,
-      gymId: session.gym?.id,
-      gymName: session.gym?.name ?? null,
-      sessionFullName: session.user.fullName,
-      sessionAvatarUrl: session.user.avatarUrl,
-    });
-    return {
-      fullName: data.profile.personal.fullName,
-      avatarUrl: data.profile.avatarUrl,
-    };
-  } catch {
-    return {
-      fullName: session.user.fullName,
-      avatarUrl: session.user.avatarUrl,
-    };
+  if (area === 'desk') {
+    try {
+      const data = await getDeskProfileData({
+        receptionistId: session.user.id,
+        gymId: session.gym?.id,
+        gymName: session.gym?.name ?? null,
+        sessionFullName: session.user.fullName,
+        sessionAvatarUrl: session.user.avatarUrl,
+      });
+      return {
+        fullName: data.profile.personal.fullName,
+        avatarUrl: data.profile.avatarUrl,
+      };
+    } catch {
+      return {
+        fullName: session.user.fullName,
+        avatarUrl: session.user.avatarUrl,
+      };
+    }
   }
+
+  return {
+    fullName: session.user.fullName,
+    avatarUrl: session.user.avatarUrl,
+  };
 }
 
 async function SidebarUserSlot({
@@ -63,7 +89,7 @@ async function SidebarUserSlot({
   ]);
   const signOutLabel = dictionary.auth.signOut;
   const display = await resolveProfileDisplay(area, session);
-  const profileHref = area === 'member' ? undefined : `/${locale}/${area}/profile`;
+  const profileHref = usesModalProfile(area) ? undefined : `/${locale}/${area}/profile`;
 
   return (
     <PortalUserMenu
@@ -152,6 +178,26 @@ async function MemberProfileSlot({ locale }: { locale: Locale }) {
   return <MemberProfileModalHost locale={locale} initialData={initialData} />;
 }
 
+async function DeskProfileSlot({ locale }: { locale: Locale }) {
+  await connection();
+  const session = await requirePortalSession(locale, 'desk');
+
+  let initialData: Awaited<ReturnType<typeof getDeskProfileData>> | null = null;
+  try {
+    initialData = await getDeskProfileData({
+      receptionistId: session.user.id,
+      gymId: session.gym?.id,
+      gymName: session.gym?.name ?? null,
+      sessionFullName: session.user.fullName,
+      sessionAvatarUrl: session.user.avatarUrl,
+    });
+  } catch {
+    return null;
+  }
+
+  return <DeskProfileModalHost locale={locale} initialData={initialData} />;
+}
+
 async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) {
   await connection();
   const session = await requirePortalSession(locale, area);
@@ -168,7 +214,7 @@ async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) 
           <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 md:block" />
         </>
       )}
-      {area === 'member' ? (
+      {usesModalProfile(area) ? (
         <PortalHeaderProfileButton userName={display.fullName} avatarUrl={display.avatarUrl} />
       ) : (
         <Link
@@ -251,6 +297,10 @@ export function PortalLayout({
           area === 'member' ? (
             <Suspense fallback={null}>
               <MemberProfileSlot locale={locale} />
+            </Suspense>
+          ) : area === 'desk' ? (
+            <Suspense fallback={null}>
+              <DeskProfileSlot locale={locale} />
             </Suspense>
           ) : null
         }
