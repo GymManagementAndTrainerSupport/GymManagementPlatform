@@ -267,20 +267,108 @@ function toSite({ gym, branches, plans }: MockGym): GymSite {
   };
 }
 
-/** Template changes made from the dev template picker, kept in memory until restart. */
-const selectedTemplates = new Map<string, SiteTemplateId>();
+export interface GymSiteMockOverride {
+  template?: SiteTemplateId;
+  primaryColor?: string;
+  secondaryColor?: string;
+  name?: string;
+  tagline?: string | null;
+  description?: string | null;
+  story?: string | null;
+  logo?: SiteImage | null;
+  contact?: { phone: string | null; email: string | null; address?: string | null };
+  services?: string[];
+  gallery?: SiteImage[];
+  faqs?: GymSite['faqs'];
+  policies?: GymSite['policies'];
+}
+
+interface StoredPreviewDraft {
+  gymId: string;
+  site: GymSite;
+  expiresAt: number;
+}
+
+const PREVIEW_DRAFT_TTL_MS = 30 * 60 * 1000;
+
+/** Template & website overrides saved during development, kept across reloads on globalThis. */
+const siteOverridesStore: Map<string, GymSiteMockOverride> = ((
+  globalThis as { __mockGymSiteOverrides?: Map<string, GymSiteMockOverride> }
+).__mockGymSiteOverrides ??= new Map());
+
+const previewDraftsStore: Map<string, StoredPreviewDraft> = ((
+  globalThis as { __mockGymSitePreviewDrafts?: Map<string, StoredPreviewDraft> }
+).__mockGymSitePreviewDrafts ??= new Map());
+
+function applySiteOverride(site: GymSite, override: GymSiteMockOverride | undefined): GymSite {
+  if (!override) return site;
+  return {
+    ...site,
+    gym: {
+      ...site.gym,
+      name: override.name ?? site.gym.name,
+      tagline: override.tagline !== undefined ? override.tagline : site.gym.tagline,
+      description: override.description !== undefined ? override.description : site.gym.description,
+      story: override.story !== undefined ? override.story : site.gym.story,
+      logo: override.logo !== undefined ? override.logo : site.gym.logo,
+    },
+    website: {
+      ...site.website,
+      template: override.template ?? site.website.template,
+      primaryColor: override.primaryColor ?? site.website.primaryColor,
+      secondaryColor: override.secondaryColor ?? site.website.secondaryColor,
+    },
+    contact: override.contact ? { ...site.contact, ...override.contact } : site.contact,
+    services: override.services ?? site.services,
+    gallery: override.gallery ?? site.gallery,
+    faqs: override.faqs ?? site.faqs,
+    policies: override.policies ?? site.policies,
+  };
+}
 
 export async function mockGetGymSite(subdomain: string): Promise<GymSite | null> {
   const found = mockDirectoryGyms.find(({ gym }) => gym.slug === subdomain);
   // Inactive gyms have no public website.
   if (!found || !found.gym.isActive) return null;
   const site = toSite(found);
-  const chosen = selectedTemplates.get(subdomain);
-  return chosen ? { ...site, website: { ...site.website, template: chosen } } : site;
+  return applySiteOverride(site, siteOverridesStore.get(subdomain));
 }
 
 export async function mockSaveTemplate(subdomain: string, template: SiteTemplateId): Promise<void> {
-  selectedTemplates.set(subdomain, template);
+  const existing = siteOverridesStore.get(subdomain) ?? {};
+  siteOverridesStore.set(subdomain, { ...existing, template });
+}
+
+export function saveMockGymSiteOverride(subdomain: string, override: GymSiteMockOverride): void {
+  const existing = siteOverridesStore.get(subdomain) ?? {};
+  siteOverridesStore.set(subdomain, { ...existing, ...override });
+}
+
+export function saveMockPreviewDraft(draftId: string, gymId: string, site: GymSite): void {
+  const now = Date.now();
+  for (const [key, entry] of previewDraftsStore.entries()) {
+    if (entry.expiresAt <= now) previewDraftsStore.delete(key);
+  }
+  previewDraftsStore.set(draftId, {
+    gymId,
+    site,
+    expiresAt: now + PREVIEW_DRAFT_TTL_MS,
+  });
+}
+
+export function getMockPreviewDraft(draftId: string): { gymId: string; site: GymSite } | null {
+  const entry = previewDraftsStore.get(draftId);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    previewDraftsStore.delete(draftId);
+    return null;
+  }
+  return { gymId: entry.gymId, site: entry.site };
+}
+
+export function resetMockGymSiteOverridesForTest(): void {
+  siteOverridesStore.clear();
+  previewDraftsStore.clear();
 }
 
 export async function mockSubmitInquiry(subdomain: string, inquiry: unknown): Promise<void> {

@@ -60,7 +60,7 @@ export type GymSite = {
     /** Language of the gym's own content and the site's interface text. */
     locale: 'en' | 'am';
   };
-  contact: { phone: string | null; email: string | null };
+  contact: { phone: string | null; email: string | null; address?: string | null };
   /** Services offered by the gym as a whole. */
   services: string[];
   branches: SiteBranch[];
