@@ -143,17 +143,17 @@ describe('public/sw.js offline caching', () => {
 
     await sw.dispatchExtendable('install');
     expect(sw.skipWaiting).toHaveBeenCalledTimes(1);
-    expect(sw.caches.stores.get('gym-platform-static-v2')?.has(`${ORIGIN}/offline.html`)).toBe(
+    expect(sw.caches.stores.get('gym-platform-static-v3')?.has(`${ORIGIN}/offline.html`)).toBe(
       true
     );
     expect(
-      sw.caches.stores.get('gym-platform-static-v2')?.has(`${ORIGIN}/manifest.webmanifest`)
+      sw.caches.stores.get('gym-platform-static-v3')?.has(`${ORIGIN}/manifest.webmanifest`)
     ).toBe(true);
 
     await sw.dispatchExtendable('activate');
     expect(sw.claim).toHaveBeenCalledTimes(1);
     expect(sw.caches.stores.has('gym-platform-static-v1')).toBe(false);
-    expect(sw.caches.stores.has('gym-platform-static-v2')).toBe(true);
+    expect(sw.caches.stores.has('gym-platform-static-v3')).toBe(true);
   });
 
   it('caches visited HTML pages and serves them (and entry route /) offline', async () => {
@@ -193,7 +193,7 @@ describe('public/sw.js offline caching', () => {
     });
 
     await sw.dispatchFetch(makeNavRequest(`${ORIGIN}/en/member/training`));
-    expect(sw.caches.stores.get('gym-platform-pages-v2')?.size ?? 0).toBe(0);
+    expect(sw.caches.stores.get('gym-platform-pages-v3')?.size ?? 0).toBe(0);
   });
 
   it('caches full RSC payloads ignoring _rsc hash and skips partial prefetches', async () => {
@@ -211,14 +211,14 @@ describe('public/sw.js offline caching', () => {
       headers: { RSC: '1', 'Next-Router-Prefetch': '1' },
     });
     await sw.dispatchFetch(prefetchReq);
-    expect(sw.caches.stores.get('gym-platform-rsc-v2')?.size ?? 0).toBe(0);
+    expect(sw.caches.stores.get('gym-platform-rsc-v3')?.size ?? 0).toBe(0);
 
     // Full RSC navigation populates RSC cache.
     const fullReq = new Request(`${ORIGIN}/en/member/training?_rsc=hash1`, {
       headers: { RSC: '1' },
     });
     await sw.dispatchFetch(fullReq);
-    expect(sw.caches.stores.get('gym-platform-rsc-v2')?.size).toBe(1);
+    expect(sw.caches.stores.get('gym-platform-rsc-v3')?.size).toBe(1);
 
     // Offline client navigation with a different _rsc hash still hits the cached payload.
     online = false;
@@ -279,22 +279,22 @@ describe('public/sw.js offline caching', () => {
       },
     });
 
-    expect(sw.caches.stores.get('gym-platform-pages-v2')?.has(`${ORIGIN}/en/desk/dashboard`)).toBe(
+    expect(sw.caches.stores.get('gym-platform-pages-v3')?.has(`${ORIGIN}/en/desk/dashboard`)).toBe(
       true
     );
     expect(
-      sw.caches.stores.get('gym-platform-static-v2')?.has(`${ORIGIN}/_next/static/chunks/app.js`)
+      sw.caches.stores.get('gym-platform-static-v3')?.has(`${ORIGIN}/_next/static/chunks/app.js`)
     ).toBe(true);
 
-    await sw.caches.open('gym-platform-rsc-v2');
-    await sw.caches.open('gym-platform-data-v2');
+    await sw.caches.open('gym-platform-rsc-v3');
+    await sw.caches.open('gym-platform-data-v3');
     await sw.dispatchExtendable('message', { data: { type: 'CLEAR_PRIVATE_CACHES' } });
 
-    expect(sw.caches.stores.has('gym-platform-pages-v2')).toBe(false);
-    expect(sw.caches.stores.has('gym-platform-rsc-v2')).toBe(false);
-    expect(sw.caches.stores.has('gym-platform-data-v2')).toBe(false);
+    expect(sw.caches.stores.has('gym-platform-pages-v3')).toBe(false);
+    expect(sw.caches.stores.has('gym-platform-rsc-v3')).toBe(false);
+    expect(sw.caches.stores.has('gym-platform-data-v3')).toBe(false);
     expect(
-      sw.caches.stores.get('gym-platform-static-v2')?.has(`${ORIGIN}/_next/static/chunks/app.js`)
+      sw.caches.stores.get('gym-platform-static-v3')?.has(`${ORIGIN}/_next/static/chunks/app.js`)
     ).toBe(true);
   });
 });

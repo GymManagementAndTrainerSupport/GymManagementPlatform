@@ -109,21 +109,41 @@ export function PwaInstallPrompt() {
     };
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
-      navigator.serviceWorker
-        .register('/sw.js', { scope: '/', updateViaCache: 'none' })
-        .then((registration) => {
-          if (registration.waiting) {
-            registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-          }
-          return navigator.serviceWorker.ready;
-        })
-        .then((registration) => {
-          syncOnce(navigator.serviceWorker.controller ?? registration.active);
-        })
-        .catch(() => {
-          // Ignore registration errors in unsupported/private browsing contexts.
-        });
+      if (process.env.NODE_ENV !== 'production') {
+        // Never let cached dev chunks mask live code changes during `next dev`.
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((registrations) => Promise.all(registrations.map((reg) => reg.unregister())))
+          .catch(() => {});
+        if ('caches' in window) {
+          window.caches
+            .keys()
+            .then((keys) =>
+              Promise.all(
+                keys
+                  .filter((key) => key.startsWith('gym-platform-'))
+                  .map((key) => window.caches.delete(key))
+              )
+            )
+            .catch(() => {});
+        }
+      } else {
+        navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
+        navigator.serviceWorker
+          .register('/sw.js', { scope: '/', updateViaCache: 'none' })
+          .then((registration) => {
+            if (registration.waiting) {
+              registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
+            return navigator.serviceWorker.ready;
+          })
+          .then((registration) => {
+            syncOnce(navigator.serviceWorker.controller ?? registration.active);
+          })
+          .catch(() => {
+            // Ignore registration errors in unsupported/private browsing contexts.
+          });
+      }
     }
 
     const isStandalone =
