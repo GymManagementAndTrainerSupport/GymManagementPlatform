@@ -60,6 +60,7 @@ export function GalleryLightbox({
                 fill
                 sizes={sizes}
                 loading="lazy"
+                unoptimized={photo.url.startsWith('data:')}
                 className="object-cover group-hover:scale-[1.03] motion-safe:transition-transform motion-safe:duration-500"
               />
             </button>
@@ -97,6 +98,7 @@ export function GalleryLightbox({
                 alt={image.alt}
                 fill
                 sizes="100vw"
+                unoptimized={image.url.startsWith('data:')}
                 className="object-contain"
               />
             </figure>

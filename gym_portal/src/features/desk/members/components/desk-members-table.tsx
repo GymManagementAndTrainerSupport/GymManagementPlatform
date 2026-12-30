@@ -18,15 +18,19 @@ function formatExpiry(member: DeskMemberRecord): string {
 }
 
 /**
- * Desktop: scan-friendly front-desk lookup table.
+ * Desktop: scan-friendly member lookup table reused across Receptionist and Manager portals.
  * Mobile: compact interactive member cards.
  */
-export function DeskMembersTable({
+export function DeskMembersTable<T extends DeskMemberRecord = DeskMemberRecord>({
   members,
   onSelectMember,
+  showBranchColumn = false,
+  showTrainerColumn = false,
 }: {
-  members: DeskMemberRecord[];
-  onSelectMember: (member: DeskMemberRecord) => void;
+  members: T[];
+  onSelectMember: (member: T) => void;
+  showBranchColumn?: boolean;
+  showTrainerColumn?: boolean;
 }) {
   const head = portalTableClasses.headCell;
   const cell = portalTableClasses.bodyCell;
@@ -42,6 +46,11 @@ export function DeskMembersTable({
             <th scope="col" className={`${head} px-2.5`}>
               Phone number
             </th>
+            {showBranchColumn && (
+              <th scope="col" className={`${head} px-2.5`}>
+                Branch
+              </th>
+            )}
             <th scope="col" className={`${head} px-2.5`}>
               Membership plan
             </th>
@@ -51,6 +60,11 @@ export function DeskMembersTable({
             <th scope="col" className={`${head} px-2.5`}>
               Expiry date
             </th>
+            {showTrainerColumn && (
+              <th scope="col" className={`${head} px-2.5`}>
+                Trainer
+              </th>
+            )}
             <th scope="col" className={`${head} w-10 px-3.5 text-right`}>
               <span className="sr-only">Open details</span>
             </th>
@@ -88,6 +102,12 @@ export function DeskMembersTable({
                 {member.phone}
               </td>
 
+              {showBranchColumn && (
+                <td className={`${cell} px-2.5 py-3 text-sm whitespace-nowrap text-white/80`}>
+                  {member.branchName}
+                </td>
+              )}
+
               <td className={`${cell} px-2.5 py-3 text-sm text-white/85`}>
                 {member.membershipPlanName ?? <span className="text-white/45">No plan</span>}
               </td>
@@ -101,6 +121,12 @@ export function DeskMembersTable({
               >
                 {formatExpiry(member)}
               </td>
+
+              {showTrainerColumn && (
+                <td className={`${cell} px-2.5 py-3 text-sm whitespace-nowrap text-white/80`}>
+                  {member.assignedTrainerName ?? <span className="text-white/45">Unassigned</span>}
+                </td>
+              )}
 
               <td className={`${cell} w-10 px-3.5 py-3 text-right`}>
                 <button
@@ -146,13 +172,20 @@ export function DeskMembersTable({
                   </span>
                 </span>
                 <span className="mt-0.5 block truncate text-xs text-white/65">
-                  {member.phone} · {member.membershipPlanName ?? 'No plan'}
+                  {member.phone}
+                  {showBranchColumn && ` · ${member.branchName}`}
+                  {` · ${member.membershipPlanName ?? 'No plan'}`}
                 </span>
                 <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <MembershipStatusFlag status={member.membershipStatus} />
                   <span className="text-xs text-white/65 tabular-nums">
                     Expires: {formatExpiry(member)}
                   </span>
+                  {showTrainerColumn && member.assignedTrainerName && (
+                    <span className="text-xs text-white/60">
+                      Trainer: {member.assignedTrainerName}
+                    </span>
+                  )}
                 </span>
               </span>
               <ChevronRightIcon className="size-4 shrink-0 text-white/50" />

@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { SignOutButton, requirePortalSession } from '@/features/auth';
 import { DeskProfileModalHost, getDeskProfileData } from '@/features/desk/profile';
+import { getManagerProfileData, ManagerProfileModalHost } from '@/features/manager/profile';
 import { getMemberProfileData, MemberProfileModalHost } from '@/features/members/profile';
 import { getUserNotifications, PortalNotificationsTrigger } from '@/features/notifications';
 import { defaultLocale, isLocale, type Locale } from '@/shared/i18n/config';
@@ -16,7 +17,7 @@ import { PortalShellClient } from './portal-shell-client';
 import { PortalHeaderProfileButton, PortalUserMenu } from './portal-user-menu';
 
 function usesModalProfile(area: Area): boolean {
-  return area === 'member' || area === 'desk';
+  return area === 'member' || area === 'desk' || area === 'manager';
 }
 
 async function resolveProfileDisplay(
@@ -48,6 +49,27 @@ async function resolveProfileDisplay(
     try {
       const data = await getDeskProfileData({
         receptionistId: session.user.id,
+        gymId: session.gym?.id,
+        gymName: session.gym?.name ?? null,
+        sessionFullName: session.user.fullName,
+        sessionAvatarUrl: session.user.avatarUrl,
+      });
+      return {
+        fullName: data.profile.personal.fullName,
+        avatarUrl: data.profile.avatarUrl,
+      };
+    } catch {
+      return {
+        fullName: session.user.fullName,
+        avatarUrl: session.user.avatarUrl,
+      };
+    }
+  }
+
+  if (area === 'manager') {
+    try {
+      const data = await getManagerProfileData({
+        managerId: session.user.id,
         gymId: session.gym?.id,
         gymName: session.gym?.name ?? null,
         sessionFullName: session.user.fullName,
@@ -198,6 +220,26 @@ async function DeskProfileSlot({ locale }: { locale: Locale }) {
   return <DeskProfileModalHost locale={locale} initialData={initialData} />;
 }
 
+async function ManagerProfileSlot({ locale }: { locale: Locale }) {
+  await connection();
+  const session = await requirePortalSession(locale, 'manager');
+
+  let initialData: Awaited<ReturnType<typeof getManagerProfileData>> | null = null;
+  try {
+    initialData = await getManagerProfileData({
+      managerId: session.user.id,
+      gymId: session.gym?.id,
+      gymName: session.gym?.name ?? null,
+      sessionFullName: session.user.fullName,
+      sessionAvatarUrl: session.user.avatarUrl,
+    });
+  } catch {
+    return null;
+  }
+
+  return <ManagerProfileModalHost locale={locale} initialData={initialData} />;
+}
+
 async function HeaderUserSlot({ area, locale }: { area: Area; locale: Locale }) {
   await connection();
   const session = await requirePortalSession(locale, area);
@@ -301,6 +343,10 @@ export function PortalLayout({
           ) : area === 'desk' ? (
             <Suspense fallback={null}>
               <DeskProfileSlot locale={locale} />
+            </Suspense>
+          ) : area === 'manager' ? (
+            <Suspense fallback={null}>
+              <ManagerProfileSlot locale={locale} />
             </Suspense>
           ) : null
         }

@@ -153,27 +153,6 @@ export const managerPortalConfig: PortalConfig = {
       ],
     },
     {
-      slug: 'appointments',
-      label: 'Appointments',
-      icon: 'appointments',
-      description:
-        'Oversee coaching appointments, booking visibility, and schedule utilization across branches.',
-      tabs: [
-        portalTab(
-          'overview',
-          'Appointment Overview',
-          'appointments',
-          'View scheduled trainer-member appointments across your gym. Coming soon.'
-        ),
-        portalTab(
-          'management',
-          'Booking & Scheduling',
-          'schedule',
-          'Manage booking rules, rescheduling, and branch scheduling visibility. Coming soon.'
-        ),
-      ],
-    },
-    {
       slug: 'payments',
       label: 'Payments',
       icon: 'payments',

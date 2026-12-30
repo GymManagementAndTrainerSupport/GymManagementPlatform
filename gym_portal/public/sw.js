@@ -5,7 +5,7 @@
 // Private caches (pages, RSC, API data) are cleared automatically on sign-out
 // or session expiration via CLEAR_PRIVATE_CACHES / end-session requests.
 
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const STATIC_CACHE = `gym-platform-static-${CACHE_VERSION}`;
 const IMAGE_CACHE = `gym-platform-images-${CACHE_VERSION}`;
 const PAGE_CACHE = `gym-platform-pages-${CACHE_VERSION}`;

@@ -32,7 +32,7 @@ export function BrandMark({
           alt=""
           width={80}
           height={80}
-          unoptimized={logo.url.endsWith('.svg')}
+          unoptimized={logo.url.endsWith('.svg') || logo.url.startsWith('data:')}
           className={logoClassName}
         />
       )}
