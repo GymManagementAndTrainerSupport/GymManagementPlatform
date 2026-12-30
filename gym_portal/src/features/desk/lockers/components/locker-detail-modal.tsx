@@ -19,9 +19,9 @@ import {
   EyeIcon,
   EyeOffIcon,
   LockIcon,
-  SearchIcon,
   UnlockIcon,
 } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import { formatShortDate } from '@/shared/utils/format-date';
 import { formatPrice } from '@/shared/utils/format-price';
 import {
@@ -649,16 +649,12 @@ export function LockerDetailModal({
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <div className="relative">
-                    <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50" />
-                    <input
-                      type="search"
-                      value={memberSearch}
-                      onChange={(e) => setMemberSearch(e.target.value)}
-                      placeholder="Search registered member by name, code, or phone"
-                      className={`${portalField} w-full pr-3 pl-9`}
-                    />
-                  </div>
+                  <PortalSearchField
+                    label="Search registered member by name, code, or phone"
+                    value={memberSearch}
+                    onChange={setMemberSearch}
+                    placeholder="Search registered member by name, code, or phone"
+                  />
                   <ul className="max-h-44 divide-y divide-white/10 overflow-y-auto border border-white/15 bg-black/45">
                     {filteredMembers.map((m) => {
                       const eligible = isMemberEligibleForNewLocker(m);

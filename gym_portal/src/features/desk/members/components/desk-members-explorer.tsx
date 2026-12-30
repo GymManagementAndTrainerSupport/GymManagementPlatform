@@ -11,7 +11,8 @@ import {
   portalQuietButton,
 } from '@/shared/layout/portal/portal-styles';
 import { PortalPagination, PortalSelectField } from '@/shared/layout/portal/portal-table-parts';
-import { CloseIcon, SearchIcon, UserPlusIcon, UsersIcon } from '@/shared/ui/icons';
+import { CloseIcon, UserPlusIcon, UsersIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import { useMediaQuery } from '@/shared/ui/use-media-query';
 import {
   applyDeskMembersQuery,
@@ -45,7 +46,6 @@ const SORT_LABELS: Record<DeskMemberSort, string> = {
  * Searchable, filterable, paginated front-desk member lookup for Receptionist Portal.
  */
 export function DeskMembersExplorer({ locale, data }: { locale: Locale; data: DeskMembersData }) {
-  const searchId = useId();
   const panelId = useId();
   const isDesktop = useMediaQuery('(min-width: 48rem)');
   const [syncedMembers, setSyncedMembers] = useState(data.members);
@@ -153,24 +153,13 @@ export function DeskMembersExplorer({ locale, data }: { locale: Locale; data: De
       ) : (
         <>
           <div className="mb-4 flex gap-2 lg:max-w-lg">
-            <div className="relative min-w-0 flex-1">
-              <label htmlFor={searchId} className="sr-only">
-                Search members by name, phone number, or member code
-              </label>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-              />
-              <input
-                id={searchId}
-                type="search"
-                value={query.search}
-                onChange={(event) => updateFilter('search', event.target.value)}
-                placeholder="Search name, phone, or member code"
-                autoComplete="off"
-                className={`${portalField} w-full pr-3 pl-9`}
-              />
-            </div>
+            <PortalSearchField
+              label="Search members by name, phone number, or member code"
+              value={query.search}
+              onChange={(value) => updateFilter('search', value)}
+              placeholder="Search name, phone, or member code"
+              className="min-w-0 flex-1"
+            />
             <button
               type="button"
               aria-expanded={filtersOpen}

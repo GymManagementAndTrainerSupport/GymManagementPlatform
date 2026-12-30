@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { useId, useMemo, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import { ChevronRightIcon, CloseIcon, LockIcon, PlusIcon, SearchIcon } from '@/shared/ui/icons';
-import { field, quietButton } from '../../members/components/styles';
+import { ChevronRightIcon, CloseIcon, LockIcon, PlusIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
+import { quietButton } from '../../members/components/styles';
 import type { ClientNote, NotesMemberOption } from '../types/notes-followups.types';
 import { formatShortDate, primaryButton } from './notes-status';
 
@@ -29,7 +30,6 @@ export function ClientNotesPanel({
   notes: ClientNote[];
   members: NotesMemberOption[];
 }) {
-  const searchId = useId();
   const filterPanelId = useId();
   const [search, setSearch] = useState('');
   const [memberFilter, setMemberFilter] = useState('all');
@@ -58,24 +58,13 @@ export function ClientNotesPanel({
       {/* Search + Filter toggle + New Note link */}
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="flex flex-1 gap-2">
-          <div className="relative min-w-0 flex-1">
-            <label htmlFor={searchId} className="sr-only">
-              Search private notes by title, content, or member name
-            </label>
-            <SearchIcon
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-            />
-            <input
-              id={searchId}
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search note title, content, or member"
-              autoComplete="off"
-              className={`${field} w-full pr-3 pl-9`}
-            />
-          </div>
+          <PortalSearchField
+            label="Search private notes by title, content, or member name"
+            value={search}
+            onChange={setSearch}
+            placeholder="Search note title, content, or member"
+            className="min-w-0 flex-1"
+          />
 
           <button
             type="button"

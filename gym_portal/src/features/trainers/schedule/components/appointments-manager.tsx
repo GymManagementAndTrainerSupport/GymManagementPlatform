@@ -1,7 +1,8 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
-import { ChevronRightIcon, CloseIcon, SearchIcon } from '@/shared/ui/icons';
+import { useMemo, useState } from 'react';
+import { ChevronRightIcon, CloseIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import type { AppointmentStatus } from '../../dashboard/types/trainer-dashboard.types';
 import { field, quietButton } from '../../members/components/styles';
 import type { ScheduleMemberOption, ScheduledAppointment } from '../types/trainer-schedule.types';
@@ -25,7 +26,6 @@ export function AppointmentsManager({
   members: ScheduleMemberOption[];
   onOpenAppointment: (apt: ScheduledAppointment) => void;
 }) {
-  const searchId = useId();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<AppointmentStatus | 'all'>('all');
   const [memberFilter, setMemberFilter] = useState('all');
@@ -53,24 +53,12 @@ export function AppointmentsManager({
   return (
     <div>
       <div className="mb-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_13rem_13rem]">
-        <div className="relative">
-          <label htmlFor={searchId} className="sr-only">
-            Search appointments by member or branch
-          </label>
-          <SearchIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-          />
-          <input
-            id={searchId}
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search member or branch"
-            autoComplete="off"
-            className={`${field} w-full pr-3 pl-9`}
-          />
-        </div>
+        <PortalSearchField
+          label="Search appointments by member or branch"
+          value={search}
+          onChange={setSearch}
+          placeholder="Search member or branch"
+        />
 
         <select
           aria-label="Filter by status"

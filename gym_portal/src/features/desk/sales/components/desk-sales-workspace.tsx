@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo, useRef, useState, useTransition } from 'react';
+import { useMemo, useRef, useState, useTransition } from 'react';
 import {
   DeskMemberRegistrationFullPage,
   DeskMemberRegistrationSidePanel,
@@ -15,7 +15,8 @@ import {
 } from '@/shared/layout/portal/portal-styles';
 import { PortalPagination } from '@/shared/layout/portal/portal-table-parts';
 import { paginate } from '@/shared/lib/paginate';
-import { CloseIcon, PlusIcon, ReceiptIcon, RefreshCwIcon, SearchIcon } from '@/shared/ui/icons';
+import { CloseIcon, PlusIcon, ReceiptIcon, RefreshCwIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import { useMediaQuery } from '@/shared/ui/use-media-query';
 import { matchesMemberCode } from '@/shared/utils/member-code';
 import { collectDeskPaymentAction, initiateDeskSaleAction } from '../actions';
@@ -106,7 +107,6 @@ export function DeskSalesWorkspace({
   initialMemberCode?: string;
   initialStatus?: string;
 }) {
-  const searchId = useId();
   const isDesktop = useMediaQuery('(min-width: 48rem)');
 
   const resolvedInit = resolveInitialState(initialData, {
@@ -370,24 +370,13 @@ export function DeskSalesWorkspace({
           </h3>
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative min-w-0 sm:w-64">
-              <label htmlFor={searchId} className="sr-only">
-                Search transactions by member, code, plan, or receipt
-              </label>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-              />
-              <input
-                id={searchId}
-                type="search"
-                value={query.search}
-                onChange={(event) => updateFilter('search', event.target.value)}
-                placeholder="Member, code, plan, or receipt"
-                autoComplete="off"
-                className={`${portalField} w-full pr-3 pl-9`}
-              />
-            </div>
+            <PortalSearchField
+              label="Search transactions by member, code, plan, or receipt"
+              value={query.search}
+              onChange={(value) => updateFilter('search', value)}
+              placeholder="Member, code, plan, or receipt"
+              className="min-w-0 sm:w-64"
+            />
 
             <div className="flex gap-2">
               <select

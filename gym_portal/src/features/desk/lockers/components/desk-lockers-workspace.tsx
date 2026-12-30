@@ -1,14 +1,14 @@
 'use client';
 
-import { useId, useMemo, useState, useTransition } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import {
-  portalField,
   portalGlassPanel,
   portalPrimaryButton,
   portalQuietButton,
 } from '@/shared/layout/portal/portal-styles';
-import { CloseIcon, PlusIcon, SearchIcon } from '@/shared/ui/icons';
+import { CloseIcon, PlusIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import {
   addDeskLockerAction,
   assignDeskLockerAction,
@@ -52,7 +52,6 @@ export function DeskLockersWorkspace({
   locale: Locale;
   initialData: DeskLockersPageData;
 }) {
-  const searchId = useId();
   const [syncedData, setSyncedData] = useState(initialData);
   const [lockers, setLockers] = useState<DeskLockerRecord[]>(initialData.lockers);
   const [assignmentHistory, setAssignmentHistory] = useState<DeskLockerAssignmentRecord[]>(
@@ -188,24 +187,13 @@ export function DeskLockersWorkspace({
           })}
         </div>
 
-        <div className="relative min-w-0 lg:w-80">
-          <label htmlFor={searchId} className="sr-only">
-            Search lockers by number, member name, or member code
-          </label>
-          <SearchIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/50"
-          />
-          <input
-            id={searchId}
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search locker or member"
-            autoComplete="off"
-            className={`${portalField} w-full !rounded-full pr-4 pl-10`}
-          />
-        </div>
+        <PortalSearchField
+          label="Search lockers by number, member name, or member code"
+          value={search}
+          onChange={setSearch}
+          placeholder="Search locker or member"
+          className="min-w-0 lg:w-80"
+        />
       </div>
 
       {/* Physical Locker Wall */}

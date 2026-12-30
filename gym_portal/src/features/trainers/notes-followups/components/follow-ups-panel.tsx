@@ -2,8 +2,9 @@
 
 import { useId, useMemo, useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import { CheckIcon, CloseIcon, PlusIcon, SearchIcon } from '@/shared/ui/icons';
-import { field, quietButton } from '../../members/components/styles';
+import { CheckIcon, CloseIcon, PlusIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
+import { quietButton } from '../../members/components/styles';
 import { changeFollowUpStatusAction } from '../actions';
 import { isFollowUpEditable, isFollowUpOverdue } from '../lib/notes-followups-rules';
 import type {
@@ -50,7 +51,6 @@ export function FollowUpsPanel({
   onEditFollowUp: (task: FollowUpTask) => void;
   onUpdatedFollowUp: (task: FollowUpTask, notice: string) => void;
 }) {
-  const searchId = useId();
   const filterPanelId = useId();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<FollowUpFilterStatus>('all');
@@ -141,24 +141,13 @@ export function FollowUpsPanel({
 
       {/* Search + Member filter button (no select dropdown) */}
       <div className="mb-4 flex gap-2">
-        <div className="relative min-w-0 flex-1">
-          <label htmlFor={searchId} className="sr-only">
-            Search follow-ups by action or member name
-          </label>
-          <SearchIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-          />
-          <input
-            id={searchId}
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search action description or member name"
-            autoComplete="off"
-            className={`${field} w-full pr-3 pl-9`}
-          />
-        </div>
+        <PortalSearchField
+          label="Search follow-ups by action or member name"
+          value={search}
+          onChange={setSearch}
+          placeholder="Search action description or member name"
+          className="min-w-0 flex-1"
+        />
 
         <button
           type="button"

@@ -3,7 +3,8 @@
 import { useId, useMemo, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import { PortalSelectField } from '@/shared/layout/portal/portal-table-parts';
-import { CloseIcon, SearchIcon, UsersIcon } from '@/shared/ui/icons';
+import { CloseIcon, UsersIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import {
   ACTIVITY_ORDER,
   DEFAULT_QUERY,
@@ -35,7 +36,6 @@ const SORT_LABELS: Record<MemberSort, string> = {
  * removed everyone else); every count comes from that list.
  */
 export function MembersExplorer({ locale, data }: { locale: Locale; data: TrainerMembersData }) {
-  const searchId = useId();
   const panelId = useId();
   const [query, setQuery] = useState<MembersQuery>(DEFAULT_QUERY);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -77,24 +77,13 @@ export function MembersExplorer({ locale, data }: { locale: Locale; data: Traine
         </div>
         {total > 0 && (
           <div className="flex gap-2 lg:w-[28rem]">
-            <div className="relative min-w-0 flex-1">
-              <label htmlFor={searchId} className="sr-only">
-                Search members by name or member code
-              </label>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-              />
-              <input
-                id={searchId}
-                type="search"
-                value={query.search}
-                onChange={(event) => set('search', event.target.value)}
-                placeholder="Search name or member code"
-                autoComplete="off"
-                className={`${field} w-full pr-3 pl-9`}
-              />
-            </div>
+            <PortalSearchField
+              label="Search members by name or member code"
+              value={query.search}
+              onChange={(value) => set('search', value)}
+              placeholder="Search name or member code"
+              className="min-w-0 flex-1"
+            />
             <button
               type="button"
               aria-expanded={filtersOpen}

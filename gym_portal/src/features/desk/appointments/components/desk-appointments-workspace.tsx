@@ -1,16 +1,16 @@
 'use client';
 
-import { useId, useMemo, useState, useTransition } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
 import {
-  portalField,
   portalGlassPanel,
   portalPrimaryButton,
   portalQuietButton,
 } from '@/shared/layout/portal/portal-styles';
 import { PortalPagination } from '@/shared/layout/portal/portal-table-parts';
 import { paginate } from '@/shared/lib/paginate';
-import { CalendarIcon, CloseIcon, PlusIcon, SearchIcon } from '@/shared/ui/icons';
+import { CalendarIcon, CloseIcon, PlusIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import { useMediaQuery } from '@/shared/ui/use-media-query';
 import { bookDeskAppointmentAction } from '../actions';
 import {
@@ -59,7 +59,6 @@ export function DeskAppointmentsWorkspace({
   initialData: DeskAppointmentsPageData;
   initialFilter?: string;
 }) {
-  const searchId = useId();
   const isDesktop = useMediaQuery('(min-width: 48rem)');
 
   const [syncedData, setSyncedData] = useState(initialData);
@@ -258,24 +257,13 @@ export function DeskAppointmentsWorkspace({
           })}
         </div>
 
-        <div className="relative min-w-0 lg:w-72">
-          <label htmlFor={searchId} className="sr-only">
-            Search appointments by member, code, trainer, or purpose
-          </label>
-          <SearchIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-          />
-          <input
-            id={searchId}
-            type="search"
-            value={query.search}
-            onChange={(event) => updateFilter('search', event.target.value)}
-            placeholder="Member, code, trainer, or purpose"
-            autoComplete="off"
-            className={`${portalField} w-full pr-3 pl-9`}
-          />
-        </div>
+        <PortalSearchField
+          label="Search appointments by member, code, trainer, or purpose"
+          value={query.search}
+          onChange={(value) => updateFilter('search', value)}
+          placeholder="Member, code, trainer, or purpose"
+          className="min-w-0 lg:w-72"
+        />
       </div>
 
       {/* Appointments Table / Empty State */}

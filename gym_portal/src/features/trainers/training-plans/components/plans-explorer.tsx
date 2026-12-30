@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import { ChevronRightIcon, CloseIcon, PlusIcon, SearchIcon } from '@/shared/ui/icons';
+import { ChevronRightIcon, CloseIcon, PlusIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import { field, quietButton } from '../../members/components/styles';
 import { trainingDays } from '../lib/plan-rules';
 import {
@@ -27,7 +28,6 @@ export const plansPath = (locale: Locale, rest = '') => `/${locale}/trainer/trai
 
 /** Search, filters, the list of the trainer's plans and paging. */
 export function PlansExplorer({ locale, data }: { locale: Locale; data: TrainingPlansData }) {
-  const searchId = useId();
   const [query, setQuery] = useState<PlansQuery>(DEFAULT_PLANS_QUERY);
   const [page, setPage] = useState(1);
   const { plans, members, pendingDraftLinks = [] } = data;
@@ -84,24 +84,13 @@ export function PlansExplorer({ locale, data }: { locale: Locale; data: Training
       ) : (
         <>
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative w-full sm:w-72">
-              <label htmlFor={searchId} className="sr-only">
-                Search by plan or member name
-              </label>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/50"
-              />
-              <input
-                id={searchId}
-                type="search"
-                value={query.search}
-                onChange={(event) => set('search', event.target.value)}
-                placeholder="Search plan or member name"
-                autoComplete="off"
-                className={`${field} w-full rounded-full pr-4 pl-10`}
-              />
-            </div>
+            <PortalSearchField
+              label="Search by plan or member name"
+              value={query.search}
+              onChange={(value) => set('search', value)}
+              placeholder="Search plan or member name"
+              className="w-full sm:w-72"
+            />
             <select
               aria-label="Filter by status"
               value={query.status}

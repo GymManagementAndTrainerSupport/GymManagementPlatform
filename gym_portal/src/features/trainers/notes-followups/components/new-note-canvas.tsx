@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState, useTransition } from 'react';
 import type { Locale } from '@/shared/i18n/config';
-import { LockIcon, SearchIcon } from '@/shared/ui/icons';
-import { field, quietButton } from '../../members/components/styles';
+import { LockIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
+import { quietButton } from '../../members/components/styles';
 import { saveClientNoteAction } from '../actions';
 import { NOTES_LIMITS, validateClientNoteInput } from '../lib/notes-followups-rules';
 import type { ClientNoteFieldErrors, NotesMemberOption } from '../types/notes-followups.types';
@@ -129,23 +130,15 @@ export function NewNoteCanvas({
         <div className="border-b border-white/15 pb-5">
           <div className="mb-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <span className={labelCls}>Assigned Member</span>
-            <div className="relative sm:w-64">
-              <label htmlFor={`${id}-msearch`} className="sr-only">
-                Filter assigned members
-              </label>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-white/50"
-              />
-              <input
-                id={`${id}-msearch`}
-                type="search"
-                value={memberSearch}
-                onChange={(e) => setMemberSearch(e.target.value)}
-                placeholder="Filter members"
-                className={`${field} h-8 w-full pr-2.5 pl-8 text-xs`}
-              />
-            </div>
+            <PortalSearchField
+              id={`${id}-msearch`}
+              label="Filter assigned members"
+              value={memberSearch}
+              onChange={setMemberSearch}
+              placeholder="Filter members"
+              size="xs"
+              className="sm:w-64"
+            />
           </div>
 
           {matchingMembers.length === 0 ? (

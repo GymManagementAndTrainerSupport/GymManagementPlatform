@@ -20,7 +20,8 @@ import {
   portalPrimaryButton,
   portalQuietButton,
 } from '@/shared/layout/portal/portal-styles';
-import { ChevronLeftIcon, CloseIcon, SearchIcon, UserPlusIcon } from '@/shared/ui/icons';
+import { ChevronLeftIcon, CloseIcon, UserPlusIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import { formatShortDate } from '@/shared/utils/format-date';
 import { formatPrice } from '@/shared/utils/format-price';
 import { computeSaleCoverageDates, evaluateDeskRenewalEligibility } from '../lib/sales-rules';
@@ -241,24 +242,15 @@ function SalesWorkflowFormBody({
 
         {!selectedMember ? (
           <div className="space-y-2.5">
-            <div className="relative">
-              <label htmlFor={`${id}-member-search`} className="sr-only">
-                Find member by name, phone, or member code
-              </label>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-              />
-              <input
-                id={`${id}-member-search`}
-                type="search"
-                value={memberSearch}
-                onChange={(event) => setMemberSearch(event.target.value)}
-                placeholder="Search name, phone, or member code (e.g. SGA-4821)"
-                autoComplete="off"
-                className={`${portalField} !h-9 w-full pr-3 pl-9 text-sm`}
-              />
-            </div>
+            <PortalSearchField
+              id={`${id}-member-search`}
+              label="Find member by name, phone, or member code"
+              value={memberSearch}
+              onChange={setMemberSearch}
+              placeholder="Search name, phone, or member code (e.g. SGA-4821)"
+              size="sm"
+              inputClassName="text-sm"
+            />
 
             <ul className="max-h-52 divide-y divide-white/10 overflow-y-auto border border-white/15 bg-black/35">
               {matchingMembers.length === 0 ? (

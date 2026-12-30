@@ -13,13 +13,8 @@ import {
   portalPrimaryButton,
   portalQuietButton,
 } from '@/shared/layout/portal/portal-styles';
-import {
-  AlertCircleIcon,
-  CheckIcon,
-  ChevronLeftIcon,
-  CloseIcon,
-  SearchIcon,
-} from '@/shared/ui/icons';
+import { AlertCircleIcon, CheckIcon, ChevronLeftIcon, CloseIcon } from '@/shared/ui/icons';
+import { PortalSearchField } from '@/shared/ui/portal-search-field';
 import {
   APPOINTMENT_DURATION_OPTIONS,
   APPOINTMENT_TYPE_LABELS,
@@ -343,24 +338,13 @@ function BookingFormBody({
           </div>
         ) : (
           <div className="space-y-2">
-            <div className="relative">
-              <label htmlFor={`${id}-member-search`} className="sr-only">
-                Search members by name, code, or phone
-              </label>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50"
-              />
-              <input
-                id={`${id}-member-search`}
-                type="search"
-                value={memberSearch}
-                onChange={(event) => setMemberSearch(event.target.value)}
-                placeholder="Search member by name, code (SGA-1937), or phone"
-                autoComplete="off"
-                className={`${portalField} w-full pr-3 pl-9`}
-              />
-            </div>
+            <PortalSearchField
+              id={`${id}-member-search`}
+              label="Search members by name, code, or phone"
+              value={memberSearch}
+              onChange={setMemberSearch}
+              placeholder="Search member by name, code (SGA-1937), or phone"
+            />
 
             <ul className="max-h-48 divide-y divide-white/10 overflow-y-auto border border-white/15 bg-black/45">
               {filteredMembers.length === 0 ? (
